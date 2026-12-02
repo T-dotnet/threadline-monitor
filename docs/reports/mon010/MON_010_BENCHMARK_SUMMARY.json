@@ -1,0 +1,45 @@
+{
+  "reconciledAsOf": "2026-12-01",
+  "rowCount": 269,
+  "outstandingCount": 37,
+  "counts": {
+    "Decision required": 1,
+    "Deferred": 6,
+    "Excluded": 33,
+    "Not started": 1,
+    "Partial": 29,
+    "Verified": 199
+  },
+  "changed": [
+    {
+      "id": "09.13",
+      "status": "Deferred",
+      "change": "Partial to Deferred by explicit product-owner sequencing decision"
+    },
+    {
+      "id": "09.14",
+      "status": "Deferred",
+      "change": "Partial to Deferred by explicit product-owner sequencing decision"
+    },
+    {
+      "id": "10.15",
+      "status": "Verified",
+      "change": "Decision required to Verified after product-owner decision"
+    },
+    {
+      "id": "13.01",
+      "status": "Deferred",
+      "change": "Partial to Deferred by explicit product-owner decision"
+    },
+    {
+      "id": "13.02",
+      "status": "Deferred",
+      "change": "Partial to Deferred by explicit product-owner decision"
+    },
+    {
+      "id": "14.13",
+      "status": "Verified",
+      "change": "Partial to Verified after product-owner permission confirmation"
+    }
+  ]
+}

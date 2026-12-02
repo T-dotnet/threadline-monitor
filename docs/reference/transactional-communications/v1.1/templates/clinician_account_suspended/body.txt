@@ -1,0 +1,9 @@
+Your access has been paused
+
+Hello {{display_name}},
+
+Your access to Monitor has been suspended, so you cannot sign in at the moment.
+
+If you were not expecting this, please contact us at support@threadline.com.au.
+
+The Threadline team

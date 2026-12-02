@@ -1,0 +1,63 @@
+{
+  "schema": "threadline.monitor.goal-b.report-examples.v1",
+  "generatedFor": "synthetic engineering verification",
+  "approvalStatus": "draft examples only",
+  "patient": {
+    "displayName": "Priya",
+    "synthetic": true
+  },
+  "examples": [
+    {
+      "documentType": "school_monitoring_summary",
+      "templateKey": "school-monitoring-summary",
+      "templateVersion": 1,
+      "audience": "clinician",
+      "title": "School Monitoring Summary",
+      "sections": {
+        "purpose": "Summarise source-attributed monitoring information for a school discussion.",
+        "schoolContext": "Synthetic school context, including recorded holiday and literacy-support periods.",
+        "teacherContributions": "Teacher measurements remain separate from parent measurements and retain dates and source identity.",
+        "reportedFunctioning": "Clinician-authored factual summary awaiting review.",
+        "agreedSupports": "Clinician-authored agreed actions only. No educational classification or autonomous recommendation."
+      },
+      "scopeBoundary": "Measurement-based care summary, not a full school, educational or diagnostic assessment."
+    },
+    {
+      "documentType": "primary_care_update",
+      "templateKey": "primary-care-update",
+      "templateVersion": 1,
+      "audience": "clinician",
+      "title": "Primary Care Update",
+      "sections": {
+        "reasonForUpdate": "Synthetic review update.",
+        "measurements": "Original dated measurement series retained by instrument, version and informant.",
+        "physicalHealth": "Raw recorded values and approved provenance only.",
+        "treatment": "Clinician-authored factual history.",
+        "tolerability": "Reported observations with explicit missingness and no medication-causality inference.",
+        "agreedActions": "Clinician-authored agreed actions awaiting approval."
+      },
+      "scopeBoundary": "Factual approved correspondence foundation. No live external delivery is enabled."
+    },
+    {
+      "documentType": "diagnostic_background_summary",
+      "templateKey": "diagnostic-background-summary",
+      "templateVersion": 1,
+      "audience": "clinician",
+      "title": "Diagnostic Background Summary",
+      "sections": {
+        "reportedHistory": "Source-attributed reported history.",
+        "assessmentCoverage": "Recorded and not-recorded coverage, not diagnostic-criteria completeness.",
+        "diagnosisHistory": "Clinician-confirmed, reported or unknown existing history.",
+        "cooccurringInformation": "Source-attributed factual information.",
+        "sourceLimitations": "Monitor does not diagnose or determine whether criteria are met."
+      },
+      "scopeBoundary": "Background summary only, not a diagnostic assessment or classification."
+    }
+  ],
+  "provenance": {
+    "preparationMethod": "controlled_template_preparation",
+    "externalService": false,
+    "approvalArchitecture": "existing review report approval, immutable artifact and amendment controls",
+    "clinicalApproval": "provisional pending review"
+  }
+}

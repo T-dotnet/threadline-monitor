@@ -1,0 +1,16 @@
+id,file,viewport,role,fixture,result,notes
+01,qa-01-zero-client-home.png,1440x900,clinician,zero accessible clients,Passed,Hosted isolated environment
+02,qa-02-zero-client-list.png,1440x900,clinician,zero accessible clients,Passed,Empty patient list
+03,qa-03-one-client-home.png,1440x900,clinician,one accessible client,Passed,Hosted isolated environment
+04,qa-04-one-client-list.png,1440x900,clinician,one accessible client,Passed,Exact one-client list
+05,qa-05-failed-save.png,1440x900,clinician,controlled offline save,Passed,Failure shown and entered value retained
+06,qa-06-save-recovery.png,1440x900,clinician,retry after offline save,Passed,Successful persisted retry
+07,qa-07-fifty-client-home.png,1440x900,clinician,fifty accessible clients,Passed,Hosted isolated environment
+08,qa-08-fifty-client-list.png,1440x900,clinician,fifty accessible clients,Passed,Exact fifty-client list
+09,qa-09-pending-clinician.png,1440x900,pending clinician,unapproved access boundary,Passed,No patient features available
+10,qa-10-administrator.png,1440x900,administrator,administration shell,Passed,Governed administrator sections visible
+11,qa-11-review-seven.png,1440x900,clinician,seven-section clinical review,Passed,Configuration rendered seven sections
+12,qa-12-review-eight.png,1440x900,clinician,eight-section clinical review,Passed,Configuration rendered eight sections
+13,qa-13-review-unknown.png,1440x900,clinician,unknown controlled review section,Passed,Additional controlled section rendered
+14,clinician-flag-off.png,local 1440 desktop,clinician,feature flag false,Passed,Pre-MON-004 clinician home restored without hosted deployment
+15,family-flag-off.png,local 1440 desktop,family,feature flag false,Passed,Pre-MON-004 family home restored without hosted deployment

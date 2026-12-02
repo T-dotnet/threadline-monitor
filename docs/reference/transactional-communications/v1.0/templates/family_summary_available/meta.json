@@ -1,0 +1,21 @@
+{
+ "template_key": "family_summary_available",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Reports",
+ "audience": "family",
+ "trigger": "Clinician explicitly shares an approved Family Review Summary with notification (public.share_family_review_report)",
+ "recipient": "Parent or carer on the care team",
+ "mandatory": false,
+ "subject": "Your review summary is ready",
+ "preview_text": "Your clinician has shared a summary of your child's recent review.",
+ "variables_required": [
+  "action_url"
+ ],
+ "variables_optional": [],
+ "variables_used": [
+  "action_url"
+ ],
+ "cta_label": "Read summary",
+ "cta_destination": "{{action_url}}"
+}

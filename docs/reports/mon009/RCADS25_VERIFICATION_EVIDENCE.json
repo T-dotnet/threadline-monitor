@@ -1,0 +1,51 @@
+{
+  "verifiedAt": "2026-12-01T01:12:36.882Z",
+  "scope": "restricted RCADS-25 synthetic evaluation package",
+  "activationStatus": "not_activated",
+  "youthDefinitionSha256": "12b40e44e0c70bc9844f528f5f901a7bafaa3a306f532105768cac7aa76c9373",
+  "caregiverDefinitionSha256": "830fed5d0033e55648e5cbd0ff49a99fc88584e470124666c4249e75fca4d575",
+  "checks": [
+    {
+      "label": "Youth item count",
+      "expected": 25,
+      "actual": 25,
+      "passed": true
+    },
+    {
+      "label": "Caregiver item count",
+      "expected": 25,
+      "actual": 25,
+      "passed": true
+    },
+    {
+      "label": "UCLA manual example, Youth boys grades 7-8 depression raw 13",
+      "expected": 65,
+      "actual": 65,
+      "passed": true
+    },
+    {
+      "label": "Youth boys grades 3-4 depression raw 10",
+      "expected": 50,
+      "actual": 50,
+      "passed": true
+    },
+    {
+      "label": "Caregiver boys grades 3-4 depression raw 0",
+      "expected": 37,
+      "actual": 37,
+      "passed": true
+    },
+    {
+      "label": "Caregiver girls grades 11-12 combined raw 75",
+      "expected": 148,
+      "actual": 148,
+      "passed": true
+    }
+  ],
+  "boundaries": [
+    "Raw scores and T-scores remain distinct.",
+    "Missing responses are not treated as zero.",
+    "No clinical threshold or alert is introduced.",
+    "The published reference table is selected explicitly and recorded in calculation provenance."
+  ]
+}

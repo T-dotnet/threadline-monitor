@@ -1,0 +1,41 @@
+{
+  "schema": "threadline.monitor.rcads25.inactive-staging-verification.v1",
+  "generatedAt": "2026-12-01T01:10:29.449Z",
+  "stagingSqlSha256": "e2149eb80f159d667b4bc69fd8a9d99f7f771fef7f21c5314cb34bff0d84250d",
+  "containmentSqlSha256": "08d020695a964ccb6bd9fa8d8ec96bb8f815cecd13b4a3e1b79e7d52e19c83c1",
+  "checks": [
+    {
+      "name": "two definitions staged",
+      "passed": true
+    },
+    {
+      "name": "all definitions inactive",
+      "passed": true
+    },
+    {
+      "name": "all definitions unavailable",
+      "passed": true
+    },
+    {
+      "name": "all definitions technically validated",
+      "passed": true
+    },
+    {
+      "name": "catalogue remains unavailable",
+      "passed": true
+    },
+    {
+      "name": "ordinary authenticated user cannot read inactive definitions",
+      "passed": true
+    },
+    {
+      "name": "forward containment preserves definitions",
+      "passed": true
+    },
+    {
+      "name": "forward containment leaves definitions inactive",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

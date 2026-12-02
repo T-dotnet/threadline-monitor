@@ -1,0 +1,2938 @@
+{
+  "metadata": {
+    "schemaVersion": "threadline.monitor.clinical-review-snapshot.v1",
+    "generatedAt": "2026-11-26T04:37:22.675Z",
+    "dataClassification": "synthetic demonstration data",
+    "clinicalStatus": "Not clinically approved or suitable for patient care",
+    "subjectLabel": "Priya",
+    "exclusions": [
+      "credentials",
+      "authentication identifiers",
+      "deployment configuration",
+      "secrets"
+    ]
+  },
+  "subject": {
+    "pseudonym": "Priya",
+    "dateOfBirth": "2017-04-18",
+    "growthReferenceSex": "female",
+    "synthetic": true
+  },
+  "review": {
+    "sourceId": "eb55550d-ea21-471f-b64e-dab0cfbfb14f",
+    "type": "continuing_care",
+    "status": "amended",
+    "scheduledOn": "2026-11-26",
+    "startedAt": "2026-11-26T03:41:20.195784+00:00",
+    "approvedAt": "2026-11-26T03:41:20.773532+00:00",
+    "configuration": {
+      "key": "paediatric_adhd_review",
+      "version": 1
+    },
+    "sections": [
+      {
+        "key": "preparation",
+        "status": "reviewed",
+        "content": {
+          "note": "Source-linked evidence reviewed."
+        },
+        "sourceReferences": [],
+        "updatedAt": "2026-11-26T03:41:20.276708+00:00"
+      },
+      {
+        "key": "symptoms",
+        "status": "reviewed",
+        "content": {
+          "progress": "Parent and teacher perspectives were reviewed separately.",
+          "perspectives": "Synthetic family perspective discussed."
+        },
+        "sourceReferences": [],
+        "updatedAt": "2026-11-26T03:41:20.335256+00:00"
+      },
+      {
+        "key": "treatment",
+        "status": "reviewed",
+        "content": {
+          "treatmentDiscussion": "Recorded treatment, adherence and tolerability were reviewed without automated recommendations."
+        },
+        "sourceReferences": [],
+        "updatedAt": "2026-11-26T03:41:20.377955+00:00"
+      },
+      {
+        "key": "physical",
+        "status": "reviewed",
+        "content": {
+          "physicalDiscussion": "Available raw physical health measurements were reviewed without thresholds or clinical interpretation."
+        },
+        "sourceReferences": [],
+        "updatedAt": "2026-11-26T03:41:20.423738+00:00"
+      },
+      {
+        "key": "goals",
+        "status": "reviewed",
+        "content": {
+          "goalsDiscussion": "Homework goal progress and strengths were discussed."
+        },
+        "sourceReferences": [],
+        "updatedAt": "2026-11-26T03:41:20.475576+00:00"
+      },
+      {
+        "key": "findings",
+        "status": "reviewed",
+        "content": {
+          "findings": "Synthetic clinical review finding recorded by the clinician.",
+          "decisions": "Continue the recorded care plan for demonstration and collect the next scheduled measurements.",
+          "familyDiscussion": "Progress, strengths, tolerability and next steps were discussed with the synthetic family."
+        },
+        "sourceReferences": [],
+        "updatedAt": "2026-11-26T03:41:20.526187+00:00"
+      },
+      {
+        "key": "actions",
+        "status": "reviewed",
+        "content": {
+          "actions": "Collect parent and teacher contributions before the next review.",
+          "nextReviewDate": "2027-02-24",
+          "familyNextSteps": "Complete the next parent measure and continue the agreed routine.",
+          "responsibilities": "Family records observations; clinician reviews submitted measures.",
+          "supportStrategies": "Continue the recorded visual first-step routine."
+        },
+        "sourceReferences": [],
+        "updatedAt": "2026-11-26T03:41:20.593404+00:00"
+      }
+    ]
+  },
+  "longitudinalMeasurements": [
+    {
+      "sourceId": "ecd8b549-8a3d-4d2c-a123-8efe0ad60d2a",
+      "sessionId": "012b999c-6f81-4cb2-ad73-978c12af211d",
+      "instrument": {
+        "key": "swan",
+        "version": "phenx-px121502"
+      },
+      "informant": "parent",
+      "observedOn": "2026-07-14",
+      "scoring": {
+        "key": "swan_domain_mean",
+        "version": "phenx-px121502-domain-mean-v1",
+        "values": {
+          "inattention": 1.56,
+          "hyperactivity_impulsivity": 0.67
+        },
+        "answeredCounts": {
+          "inattention": 9,
+          "hyperactivity_impulsivity": 9
+        },
+        "provenance": {
+          "method": "domain_mean",
+          "session_id": "012b999c-6f81-4cb2-ad73-978c12af211d",
+          "calculated_at": "2026-11-26T02:54:37.995057+00:00",
+          "definition_hash": "de0b805c121089661c98ecf5148a04cfff89d1364fd748dbf8920d873aea93e0",
+          "missing_as_zero": false
+        }
+      },
+      "originalResponses": [
+        {
+          "itemKey": "swan_01",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:37.081725+00:00"
+        },
+        {
+          "itemKey": "swan_02",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:37.12929+00:00"
+        },
+        {
+          "itemKey": "swan_03",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:37.179862+00:00"
+        },
+        {
+          "itemKey": "swan_04",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:37.236496+00:00"
+        },
+        {
+          "itemKey": "swan_05",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:37.281278+00:00"
+        },
+        {
+          "itemKey": "swan_06",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:37.325876+00:00"
+        },
+        {
+          "itemKey": "swan_07",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:37.379196+00:00"
+        },
+        {
+          "itemKey": "swan_08",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:37.422658+00:00"
+        },
+        {
+          "itemKey": "swan_09",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:37.479786+00:00"
+        },
+        {
+          "itemKey": "swan_10",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:37.519448+00:00"
+        },
+        {
+          "itemKey": "swan_11",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:37.577358+00:00"
+        },
+        {
+          "itemKey": "swan_12",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:37.637838+00:00"
+        },
+        {
+          "itemKey": "swan_13",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:37.703135+00:00"
+        },
+        {
+          "itemKey": "swan_14",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:37.74329+00:00"
+        },
+        {
+          "itemKey": "swan_15",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:37.782409+00:00"
+        },
+        {
+          "itemKey": "swan_16",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:37.825777+00:00"
+        },
+        {
+          "itemKey": "swan_17",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:37.875165+00:00"
+        },
+        {
+          "itemKey": "swan_18",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:37.943172+00:00"
+        }
+      ]
+    },
+    {
+      "sourceId": "544531ac-71e5-46a1-aa8c-34b78b237c2f",
+      "sessionId": "46e588d8-bd34-4269-ab1c-8a419e40145e",
+      "instrument": {
+        "key": "swan",
+        "version": "phenx-px121502"
+      },
+      "informant": "parent",
+      "observedOn": "2026-07-14",
+      "scoring": {
+        "key": "swan_domain_mean",
+        "version": "phenx-px121502-domain-mean-v1",
+        "values": {
+          "inattention": 1.56,
+          "hyperactivity_impulsivity": 0.67
+        },
+        "answeredCounts": {
+          "inattention": 9,
+          "hyperactivity_impulsivity": 9
+        },
+        "provenance": {
+          "method": "domain_mean",
+          "session_id": "46e588d8-bd34-4269-ab1c-8a419e40145e",
+          "calculated_at": "2026-11-26T02:54:16.741628+00:00",
+          "definition_hash": "de0b805c121089661c98ecf5148a04cfff89d1364fd748dbf8920d873aea93e0",
+          "missing_as_zero": false
+        }
+      },
+      "originalResponses": [
+        {
+          "itemKey": "swan_01",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:15.756737+00:00"
+        },
+        {
+          "itemKey": "swan_02",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:15.811141+00:00"
+        },
+        {
+          "itemKey": "swan_03",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:15.854753+00:00"
+        },
+        {
+          "itemKey": "swan_04",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:15.930326+00:00"
+        },
+        {
+          "itemKey": "swan_05",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:15.983935+00:00"
+        },
+        {
+          "itemKey": "swan_06",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:16.036731+00:00"
+        },
+        {
+          "itemKey": "swan_07",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:16.090737+00:00"
+        },
+        {
+          "itemKey": "swan_08",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:16.154643+00:00"
+        },
+        {
+          "itemKey": "swan_09",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:16.223864+00:00"
+        },
+        {
+          "itemKey": "swan_10",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:16.267617+00:00"
+        },
+        {
+          "itemKey": "swan_11",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:16.310116+00:00"
+        },
+        {
+          "itemKey": "swan_12",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:16.378432+00:00"
+        },
+        {
+          "itemKey": "swan_13",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:16.427275+00:00"
+        },
+        {
+          "itemKey": "swan_14",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:16.481529+00:00"
+        },
+        {
+          "itemKey": "swan_15",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:16.543113+00:00"
+        },
+        {
+          "itemKey": "swan_16",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:16.596119+00:00"
+        },
+        {
+          "itemKey": "swan_17",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:16.638623+00:00"
+        },
+        {
+          "itemKey": "swan_18",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:16.696261+00:00"
+        }
+      ]
+    },
+    {
+      "sourceId": "3ee3399c-6bfc-494c-8abc-181feb6c4802",
+      "sessionId": "eeb31cb0-1a03-4e8b-bd8a-cd07beb786d8",
+      "instrument": {
+        "key": "swan",
+        "version": "phenx-px121502"
+      },
+      "informant": "teacher",
+      "observedOn": "2026-07-15",
+      "scoring": {
+        "key": "swan_domain_mean",
+        "version": "phenx-px121502-domain-mean-v1",
+        "values": {
+          "inattention": 1.78,
+          "hyperactivity_impulsivity": 0.89
+        },
+        "answeredCounts": {
+          "inattention": 9,
+          "hyperactivity_impulsivity": 9
+        },
+        "provenance": {
+          "method": "domain_mean",
+          "source": "scoped_invitation",
+          "session_id": "eeb31cb0-1a03-4e8b-bd8a-cd07beb786d8",
+          "calculated_at": "2026-11-26T02:54:39.092521+00:00",
+          "definition_hash": "de0b805c121089661c98ecf5148a04cfff89d1364fd748dbf8920d873aea93e0",
+          "missing_as_zero": false
+        }
+      },
+      "originalResponses": [
+        {
+          "itemKey": "swan_01",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:38.263698+00:00"
+        },
+        {
+          "itemKey": "swan_02",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:38.31196+00:00"
+        },
+        {
+          "itemKey": "swan_03",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:38.356493+00:00"
+        },
+        {
+          "itemKey": "swan_04",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:38.400446+00:00"
+        },
+        {
+          "itemKey": "swan_05",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:38.440792+00:00"
+        },
+        {
+          "itemKey": "swan_06",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:38.499477+00:00"
+        },
+        {
+          "itemKey": "swan_07",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:38.544319+00:00"
+        },
+        {
+          "itemKey": "swan_08",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:38.599096+00:00"
+        },
+        {
+          "itemKey": "swan_09",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:38.640731+00:00"
+        },
+        {
+          "itemKey": "swan_10",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:38.686029+00:00"
+        },
+        {
+          "itemKey": "swan_11",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:38.736403+00:00"
+        },
+        {
+          "itemKey": "swan_12",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:38.778283+00:00"
+        },
+        {
+          "itemKey": "swan_13",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:38.817932+00:00"
+        },
+        {
+          "itemKey": "swan_14",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:38.86521+00:00"
+        },
+        {
+          "itemKey": "swan_15",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:38.916961+00:00"
+        },
+        {
+          "itemKey": "swan_16",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:38.960736+00:00"
+        },
+        {
+          "itemKey": "swan_17",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:39.002711+00:00"
+        },
+        {
+          "itemKey": "swan_18",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:39.049745+00:00"
+        }
+      ]
+    },
+    {
+      "sourceId": "48818225-fda7-4cc6-9d06-d4a2ffa66f23",
+      "sessionId": "893e5c41-bc0c-4633-94e3-8697ffd538e4",
+      "instrument": {
+        "key": "swan",
+        "version": "phenx-px121502"
+      },
+      "informant": "parent",
+      "observedOn": "2026-09-16",
+      "scoring": {
+        "key": "swan_domain_mean",
+        "version": "phenx-px121502-domain-mean-v1",
+        "values": {
+          "inattention": 0.78,
+          "hyperactivity_impulsivity": 0.11
+        },
+        "answeredCounts": {
+          "inattention": 9,
+          "hyperactivity_impulsivity": 9
+        },
+        "provenance": {
+          "method": "domain_mean",
+          "session_id": "893e5c41-bc0c-4633-94e3-8697ffd538e4",
+          "calculated_at": "2026-11-26T02:54:40.126801+00:00",
+          "definition_hash": "de0b805c121089661c98ecf5148a04cfff89d1364fd748dbf8920d873aea93e0",
+          "missing_as_zero": false
+        }
+      },
+      "originalResponses": [
+        {
+          "itemKey": "swan_01",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:39.302358+00:00"
+        },
+        {
+          "itemKey": "swan_02",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:39.353552+00:00"
+        },
+        {
+          "itemKey": "swan_03",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:39.403983+00:00"
+        },
+        {
+          "itemKey": "swan_04",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:39.443841+00:00"
+        },
+        {
+          "itemKey": "swan_05",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:39.49491+00:00"
+        },
+        {
+          "itemKey": "swan_06",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:39.555034+00:00"
+        },
+        {
+          "itemKey": "swan_07",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:39.600079+00:00"
+        },
+        {
+          "itemKey": "swan_08",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:39.641668+00:00"
+        },
+        {
+          "itemKey": "swan_09",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:39.683852+00:00"
+        },
+        {
+          "itemKey": "swan_10",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:39.728566+00:00"
+        },
+        {
+          "itemKey": "swan_11",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:39.777317+00:00"
+        },
+        {
+          "itemKey": "swan_12",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:39.830409+00:00"
+        },
+        {
+          "itemKey": "swan_13",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:39.876035+00:00"
+        },
+        {
+          "itemKey": "swan_14",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:39.914476+00:00"
+        },
+        {
+          "itemKey": "swan_15",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:39.959543+00:00"
+        },
+        {
+          "itemKey": "swan_16",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:40.004239+00:00"
+        },
+        {
+          "itemKey": "swan_17",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:40.048836+00:00"
+        },
+        {
+          "itemKey": "swan_18",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:40.087395+00:00"
+        }
+      ]
+    },
+    {
+      "sourceId": "193e1f99-2c2d-48e5-8ee6-9995a86170ee",
+      "sessionId": "d7ac9bc7-18e4-49e5-a6d9-3ac82f066803",
+      "instrument": {
+        "key": "swan",
+        "version": "phenx-px121502"
+      },
+      "informant": "teacher",
+      "observedOn": "2026-09-17",
+      "scoring": {
+        "key": "swan_domain_mean",
+        "version": "phenx-px121502-domain-mean-v1",
+        "values": {
+          "inattention": 1.33,
+          "hyperactivity_impulsivity": 0.44
+        },
+        "answeredCounts": {
+          "inattention": 9,
+          "hyperactivity_impulsivity": 9
+        },
+        "provenance": {
+          "method": "domain_mean",
+          "source": "scoped_invitation",
+          "session_id": "d7ac9bc7-18e4-49e5-a6d9-3ac82f066803",
+          "calculated_at": "2026-11-26T02:54:41.192505+00:00",
+          "definition_hash": "de0b805c121089661c98ecf5148a04cfff89d1364fd748dbf8920d873aea93e0",
+          "missing_as_zero": false
+        }
+      },
+      "originalResponses": [
+        {
+          "itemKey": "swan_01",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:40.357267+00:00"
+        },
+        {
+          "itemKey": "swan_02",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:40.394842+00:00"
+        },
+        {
+          "itemKey": "swan_03",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:40.436396+00:00"
+        },
+        {
+          "itemKey": "swan_04",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:40.500049+00:00"
+        },
+        {
+          "itemKey": "swan_05",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:40.552279+00:00"
+        },
+        {
+          "itemKey": "swan_06",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:40.591715+00:00"
+        },
+        {
+          "itemKey": "swan_07",
+          "state": "answered",
+          "rawValue": 2,
+          "savedAt": "2026-11-26T02:54:40.635669+00:00"
+        },
+        {
+          "itemKey": "swan_08",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:40.687112+00:00"
+        },
+        {
+          "itemKey": "swan_09",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:40.735368+00:00"
+        },
+        {
+          "itemKey": "swan_10",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:40.77795+00:00"
+        },
+        {
+          "itemKey": "swan_11",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:40.816621+00:00"
+        },
+        {
+          "itemKey": "swan_12",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:40.867955+00:00"
+        },
+        {
+          "itemKey": "swan_13",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:40.908725+00:00"
+        },
+        {
+          "itemKey": "swan_14",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:40.958645+00:00"
+        },
+        {
+          "itemKey": "swan_15",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:54:41.000407+00:00"
+        },
+        {
+          "itemKey": "swan_16",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:41.043394+00:00"
+        },
+        {
+          "itemKey": "swan_17",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:41.08474+00:00"
+        },
+        {
+          "itemKey": "swan_18",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:54:41.146223+00:00"
+        }
+      ]
+    },
+    {
+      "sourceId": "fe4a6479-1022-4129-a7a0-90e3e669e183",
+      "sessionId": "9c042408-d143-4ba9-ba7b-ed2e1280c1a2",
+      "instrument": {
+        "key": "swan",
+        "version": "phenx-px121502"
+      },
+      "informant": "parent",
+      "observedOn": "2026-11-26",
+      "scoring": {
+        "key": "swan_domain_mean",
+        "version": "phenx-px121502-domain-mean-v1",
+        "values": {
+          "inattention": 0,
+          "hyperactivity_impulsivity": -1
+        },
+        "answeredCounts": {
+          "inattention": 9,
+          "hyperactivity_impulsivity": 9
+        },
+        "provenance": {
+          "method": "domain_mean",
+          "session_id": "9c042408-d143-4ba9-ba7b-ed2e1280c1a2",
+          "calculated_at": "2026-11-26T03:55:51.081555+00:00",
+          "definition_hash": "de0b805c121089661c98ecf5148a04cfff89d1364fd748dbf8920d873aea93e0",
+          "missing_as_zero": false
+        }
+      },
+      "originalResponses": [
+        {
+          "itemKey": "swan_01",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:49.892569+00:00"
+        },
+        {
+          "itemKey": "swan_02",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:50.13137+00:00"
+        },
+        {
+          "itemKey": "swan_03",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:50.19287+00:00"
+        },
+        {
+          "itemKey": "swan_04",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:50.250503+00:00"
+        },
+        {
+          "itemKey": "swan_05",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:50.320925+00:00"
+        },
+        {
+          "itemKey": "swan_06",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:50.36696+00:00"
+        },
+        {
+          "itemKey": "swan_07",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:50.416135+00:00"
+        },
+        {
+          "itemKey": "swan_08",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:50.46143+00:00"
+        },
+        {
+          "itemKey": "swan_09",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:50.515446+00:00"
+        },
+        {
+          "itemKey": "swan_10",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:55:50.580062+00:00"
+        },
+        {
+          "itemKey": "swan_11",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:55:50.625663+00:00"
+        },
+        {
+          "itemKey": "swan_12",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:55:50.664798+00:00"
+        },
+        {
+          "itemKey": "swan_13",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:55:50.721816+00:00"
+        },
+        {
+          "itemKey": "swan_14",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:55:50.766242+00:00"
+        },
+        {
+          "itemKey": "swan_15",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:55:50.829758+00:00"
+        },
+        {
+          "itemKey": "swan_16",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:55:50.893161+00:00"
+        },
+        {
+          "itemKey": "swan_17",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:55:50.963481+00:00"
+        },
+        {
+          "itemKey": "swan_18",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:55:51.032383+00:00"
+        }
+      ]
+    },
+    {
+      "sourceId": "a54803d0-dd9f-4b68-92c1-495d58e3e458",
+      "sessionId": "b480691c-58f3-45b0-a40c-cb442bdbbe64",
+      "instrument": {
+        "key": "swan",
+        "version": "phenx-px121502"
+      },
+      "informant": "teacher",
+      "observedOn": "2026-11-26",
+      "scoring": {
+        "key": "swan_domain_mean",
+        "version": "phenx-px121502-domain-mean-v1",
+        "values": {
+          "inattention": 1,
+          "hyperactivity_impulsivity": 0
+        },
+        "answeredCounts": {
+          "inattention": 9,
+          "hyperactivity_impulsivity": 9
+        },
+        "provenance": {
+          "method": "domain_mean",
+          "source": "scoped_invitation",
+          "session_id": "b480691c-58f3-45b0-a40c-cb442bdbbe64",
+          "calculated_at": "2026-11-26T03:55:52.948976+00:00",
+          "definition_hash": "de0b805c121089661c98ecf5148a04cfff89d1364fd748dbf8920d873aea93e0",
+          "missing_as_zero": false
+        }
+      },
+      "originalResponses": [
+        {
+          "itemKey": "swan_01",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:55:51.441829+00:00"
+        },
+        {
+          "itemKey": "swan_02",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:55:51.715286+00:00"
+        },
+        {
+          "itemKey": "swan_03",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:55:51.794225+00:00"
+        },
+        {
+          "itemKey": "swan_04",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:55:51.890067+00:00"
+        },
+        {
+          "itemKey": "swan_05",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:55:51.965619+00:00"
+        },
+        {
+          "itemKey": "swan_06",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:55:52.010009+00:00"
+        },
+        {
+          "itemKey": "swan_07",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:55:52.086639+00:00"
+        },
+        {
+          "itemKey": "swan_08",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:55:52.132912+00:00"
+        },
+        {
+          "itemKey": "swan_09",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:55:52.193618+00:00"
+        },
+        {
+          "itemKey": "swan_10",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:52.247429+00:00"
+        },
+        {
+          "itemKey": "swan_11",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:52.314594+00:00"
+        },
+        {
+          "itemKey": "swan_12",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:52.362289+00:00"
+        },
+        {
+          "itemKey": "swan_13",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:52.417217+00:00"
+        },
+        {
+          "itemKey": "swan_14",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:52.454956+00:00"
+        },
+        {
+          "itemKey": "swan_15",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:52.513966+00:00"
+        },
+        {
+          "itemKey": "swan_16",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:52.625002+00:00"
+        },
+        {
+          "itemKey": "swan_17",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:52.776899+00:00"
+        },
+        {
+          "itemKey": "swan_18",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:55:52.874829+00:00"
+        }
+      ]
+    },
+    {
+      "sourceId": "e80e8bc6-9b61-4bdd-b785-5510c8038ef3",
+      "sessionId": "fb76fc5a-6a15-4800-a22e-d3d1cb145ef4",
+      "instrument": {
+        "key": "wfirs-p",
+        "version": "2011-10"
+      },
+      "informant": "parent",
+      "observedOn": "2026-11-26",
+      "scoring": {
+        "key": "wfirs_p_configured_aggregates",
+        "version": "2012-05-v1",
+        "values": {
+          "family_mean": 0,
+          "family_total": 0,
+          "overall_mean": 0,
+          "overall_total": 0,
+          "life_skills_mean": 0,
+          "life_skills_total": 0,
+          "self_concept_mean": 0,
+          "self_concept_total": 0,
+          "family_count_2_or_3": 0,
+          "overall_count_2_or_3": 0,
+          "school_combined_mean": 0,
+          "school_learning_mean": 0,
+          "risky_activities_mean": 0,
+          "school_behaviour_mean": 0,
+          "school_combined_total": 0,
+          "school_learning_total": 0,
+          "risky_activities_total": 0,
+          "school_behaviour_total": 0,
+          "social_activities_mean": 0,
+          "social_activities_total": 0,
+          "life_skills_count_2_or_3": 0,
+          "self_concept_count_2_or_3": 0,
+          "school_combined_count_2_or_3": 0,
+          "school_learning_count_2_or_3": 0,
+          "risky_activities_count_2_or_3": 0,
+          "school_behaviour_count_2_or_3": 0,
+          "social_activities_count_2_or_3": 0
+        },
+        "answeredCounts": {
+          "family_mean": 9,
+          "family_total": 9,
+          "overall_mean": 49,
+          "overall_total": 49,
+          "life_skills_mean": 10,
+          "life_skills_total": 10,
+          "self_concept_mean": 3,
+          "self_concept_total": 3,
+          "family_count_2_or_3": 9,
+          "overall_count_2_or_3": 49,
+          "school_combined_mean": 10,
+          "school_learning_mean": 4,
+          "risky_activities_mean": 10,
+          "school_behaviour_mean": 6,
+          "school_combined_total": 10,
+          "school_learning_total": 4,
+          "risky_activities_total": 10,
+          "school_behaviour_total": 6,
+          "social_activities_mean": 7,
+          "social_activities_total": 7,
+          "life_skills_count_2_or_3": 10,
+          "self_concept_count_2_or_3": 3,
+          "school_combined_count_2_or_3": 10,
+          "school_learning_count_2_or_3": 4,
+          "risky_activities_count_2_or_3": 10,
+          "school_behaviour_count_2_or_3": 6,
+          "social_activities_count_2_or_3": 7
+        },
+        "provenance": {
+          "method": "configured_aggregates",
+          "session_id": "fb76fc5a-6a15-4800-a22e-d3d1cb145ef4",
+          "calculated_at": "2026-11-26T04:29:40.686793+00:00",
+          "definition_hash": "e93a0e1119a4643c0503b7df6816e6fdbd61ccbeab93252452fe36c4d5c7a126",
+          "missing_as_zero": false
+        }
+      },
+      "originalResponses": [
+        {
+          "itemKey": "wfirsp_family_01",
+          "state": "answered",
+          "rawValue": "na",
+          "savedAt": "2026-11-26T04:29:37.946247+00:00"
+        },
+        {
+          "itemKey": "wfirsp_family_02",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.018508+00:00"
+        },
+        {
+          "itemKey": "wfirsp_family_03",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.091102+00:00"
+        },
+        {
+          "itemKey": "wfirsp_family_04",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.144027+00:00"
+        },
+        {
+          "itemKey": "wfirsp_family_05",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.240022+00:00"
+        },
+        {
+          "itemKey": "wfirsp_family_06",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.291025+00:00"
+        },
+        {
+          "itemKey": "wfirsp_family_07",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.362217+00:00"
+        },
+        {
+          "itemKey": "wfirsp_family_08",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.42217+00:00"
+        },
+        {
+          "itemKey": "wfirsp_family_09",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.48905+00:00"
+        },
+        {
+          "itemKey": "wfirsp_family_10",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.560611+00:00"
+        },
+        {
+          "itemKey": "wfirsp_school_learning_01",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.663509+00:00"
+        },
+        {
+          "itemKey": "wfirsp_school_learning_02",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.707171+00:00"
+        },
+        {
+          "itemKey": "wfirsp_school_learning_03",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.758408+00:00"
+        },
+        {
+          "itemKey": "wfirsp_school_learning_04",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.807346+00:00"
+        },
+        {
+          "itemKey": "wfirsp_school_behaviour_01",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.854472+00:00"
+        },
+        {
+          "itemKey": "wfirsp_school_behaviour_02",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.91309+00:00"
+        },
+        {
+          "itemKey": "wfirsp_school_behaviour_03",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.960959+00:00"
+        },
+        {
+          "itemKey": "wfirsp_school_behaviour_04",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:38.999785+00:00"
+        },
+        {
+          "itemKey": "wfirsp_school_behaviour_05",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.040131+00:00"
+        },
+        {
+          "itemKey": "wfirsp_school_behaviour_06",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.11123+00:00"
+        },
+        {
+          "itemKey": "wfirsp_life_skills_01",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.153466+00:00"
+        },
+        {
+          "itemKey": "wfirsp_life_skills_02",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.204058+00:00"
+        },
+        {
+          "itemKey": "wfirsp_life_skills_03",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.250042+00:00"
+        },
+        {
+          "itemKey": "wfirsp_life_skills_04",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.292099+00:00"
+        },
+        {
+          "itemKey": "wfirsp_life_skills_05",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.369946+00:00"
+        },
+        {
+          "itemKey": "wfirsp_life_skills_06",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.416237+00:00"
+        },
+        {
+          "itemKey": "wfirsp_life_skills_07",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.511606+00:00"
+        },
+        {
+          "itemKey": "wfirsp_life_skills_08",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.564275+00:00"
+        },
+        {
+          "itemKey": "wfirsp_life_skills_09",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.626952+00:00"
+        },
+        {
+          "itemKey": "wfirsp_life_skills_10",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.677353+00:00"
+        },
+        {
+          "itemKey": "wfirsp_self_concept_01",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.723428+00:00"
+        },
+        {
+          "itemKey": "wfirsp_self_concept_02",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.766281+00:00"
+        },
+        {
+          "itemKey": "wfirsp_self_concept_03",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.805439+00:00"
+        },
+        {
+          "itemKey": "wfirsp_social_activities_01",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.862436+00:00"
+        },
+        {
+          "itemKey": "wfirsp_social_activities_02",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.905221+00:00"
+        },
+        {
+          "itemKey": "wfirsp_social_activities_03",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:39.953784+00:00"
+        },
+        {
+          "itemKey": "wfirsp_social_activities_04",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:40.020644+00:00"
+        },
+        {
+          "itemKey": "wfirsp_social_activities_05",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:40.067018+00:00"
+        },
+        {
+          "itemKey": "wfirsp_social_activities_06",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:40.124398+00:00"
+        },
+        {
+          "itemKey": "wfirsp_social_activities_07",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:40.172416+00:00"
+        },
+        {
+          "itemKey": "wfirsp_risky_activities_01",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:40.228407+00:00"
+        },
+        {
+          "itemKey": "wfirsp_risky_activities_02",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:40.272051+00:00"
+        },
+        {
+          "itemKey": "wfirsp_risky_activities_03",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:40.315362+00:00"
+        },
+        {
+          "itemKey": "wfirsp_risky_activities_04",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:40.361435+00:00"
+        },
+        {
+          "itemKey": "wfirsp_risky_activities_05",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:40.425367+00:00"
+        },
+        {
+          "itemKey": "wfirsp_risky_activities_06",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:40.475299+00:00"
+        },
+        {
+          "itemKey": "wfirsp_risky_activities_07",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:40.516861+00:00"
+        },
+        {
+          "itemKey": "wfirsp_risky_activities_08",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:40.557996+00:00"
+        },
+        {
+          "itemKey": "wfirsp_risky_activities_09",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:40.598912+00:00"
+        },
+        {
+          "itemKey": "wfirsp_risky_activities_10",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T04:29:40.642499+00:00"
+        }
+      ]
+    },
+    {
+      "sourceId": "d5019be5-eebf-48c5-b3ec-412f6ced00b5",
+      "sessionId": "b051858e-e94e-4d1c-8374-8dcc031106e1",
+      "instrument": {
+        "key": "swan",
+        "version": "phenx-px121502"
+      },
+      "informant": "teacher",
+      "observedOn": "2026-11-26",
+      "scoring": {
+        "key": "swan_domain_mean",
+        "version": "phenx-px121502-domain-mean-v1",
+        "values": {
+          "inattention": 1,
+          "hyperactivity_impulsivity": -1
+        },
+        "answeredCounts": {
+          "inattention": 9,
+          "hyperactivity_impulsivity": 9
+        },
+        "provenance": {
+          "method": "domain_mean",
+          "session_id": "b051858e-e94e-4d1c-8374-8dcc031106e1",
+          "calculated_at": "2026-11-25T23:47:00.637881+00:00",
+          "definition_hash": "de0b805c121089661c98ecf5148a04cfff89d1364fd748dbf8920d873aea93e0",
+          "missing_as_zero": false
+        }
+      },
+      "originalResponses": [
+        {
+          "itemKey": "swan_01",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-25T23:46:59.416113+00:00"
+        },
+        {
+          "itemKey": "swan_02",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-25T23:46:59.722882+00:00"
+        },
+        {
+          "itemKey": "swan_03",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-25T23:46:59.767654+00:00"
+        },
+        {
+          "itemKey": "swan_04",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-25T23:46:59.821163+00:00"
+        },
+        {
+          "itemKey": "swan_05",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-25T23:46:59.890739+00:00"
+        },
+        {
+          "itemKey": "swan_06",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-25T23:46:59.932146+00:00"
+        },
+        {
+          "itemKey": "swan_07",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-25T23:46:59.975442+00:00"
+        },
+        {
+          "itemKey": "swan_08",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-25T23:47:00.027719+00:00"
+        },
+        {
+          "itemKey": "swan_09",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-25T23:47:00.104193+00:00"
+        },
+        {
+          "itemKey": "swan_10",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-25T23:47:00.163368+00:00"
+        },
+        {
+          "itemKey": "swan_11",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-25T23:47:00.231149+00:00"
+        },
+        {
+          "itemKey": "swan_12",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-25T23:47:00.276738+00:00"
+        },
+        {
+          "itemKey": "swan_13",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-25T23:47:00.326737+00:00"
+        },
+        {
+          "itemKey": "swan_14",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-25T23:47:00.370575+00:00"
+        },
+        {
+          "itemKey": "swan_15",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-25T23:47:00.448948+00:00"
+        },
+        {
+          "itemKey": "swan_16",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-25T23:47:00.49752+00:00"
+        },
+        {
+          "itemKey": "swan_17",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-25T23:47:00.548734+00:00"
+        },
+        {
+          "itemKey": "swan_18",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-25T23:47:00.593969+00:00"
+        }
+      ]
+    },
+    {
+      "sourceId": "82993956-33fa-4343-9055-a85e1c15e1a4",
+      "sessionId": "bd550442-d7f8-4193-8d87-fa7397d299cb",
+      "instrument": {
+        "key": "cgi-s",
+        "version": "guy-1976"
+      },
+      "informant": "clinician",
+      "observedOn": "2026-11-26",
+      "scoring": {
+        "key": "cgi-s_direct_value",
+        "version": "Guy 1976",
+        "values": {
+          "score": 4
+        },
+        "answeredCounts": {
+          "score": 1
+        },
+        "provenance": {
+          "method": "configured_aggregates",
+          "session_id": "bd550442-d7f8-4193-8d87-fa7397d299cb",
+          "calculated_at": "2026-11-26T04:29:40.996722+00:00",
+          "definition_hash": "b3abc7ec80876e50ae84401114ae119fbef83bafb897f390c0128b040f162a4e",
+          "missing_as_zero": false
+        }
+      },
+      "originalResponses": [
+        {
+          "itemKey": "cgi_s",
+          "state": "answered",
+          "rawValue": 4,
+          "savedAt": "2026-11-26T04:29:40.952393+00:00"
+        }
+      ]
+    },
+    {
+      "sourceId": "fdf2e983-e3ee-4b3e-9f8a-690d12e64d7a",
+      "sessionId": "d709bf80-6147-41f0-b157-e824976908f2",
+      "instrument": {
+        "key": "swan",
+        "version": "phenx-px121502"
+      },
+      "informant": "parent",
+      "observedOn": "2026-11-26",
+      "scoring": {
+        "key": "swan_domain_mean",
+        "version": "phenx-px121502-domain-mean-v1",
+        "values": {
+          "inattention": 0,
+          "hyperactivity_impulsivity": -1
+        },
+        "answeredCounts": {
+          "inattention": 9,
+          "hyperactivity_impulsivity": 9
+        },
+        "provenance": {
+          "method": "domain_mean",
+          "session_id": "d709bf80-6147-41f0-b157-e824976908f2",
+          "calculated_at": "2026-11-26T02:18:19.456628+00:00",
+          "definition_hash": "de0b805c121089661c98ecf5148a04cfff89d1364fd748dbf8920d873aea93e0",
+          "missing_as_zero": false
+        }
+      },
+      "originalResponses": [
+        {
+          "itemKey": "swan_01",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:18.329421+00:00"
+        },
+        {
+          "itemKey": "swan_02",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:18.546255+00:00"
+        },
+        {
+          "itemKey": "swan_03",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:18.600622+00:00"
+        },
+        {
+          "itemKey": "swan_04",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:18.643463+00:00"
+        },
+        {
+          "itemKey": "swan_05",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:18.69365+00:00"
+        },
+        {
+          "itemKey": "swan_06",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:18.738503+00:00"
+        },
+        {
+          "itemKey": "swan_07",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:18.793129+00:00"
+        },
+        {
+          "itemKey": "swan_08",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:18.849944+00:00"
+        },
+        {
+          "itemKey": "swan_09",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:18.90139+00:00"
+        },
+        {
+          "itemKey": "swan_10",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T02:18:18.959999+00:00"
+        },
+        {
+          "itemKey": "swan_11",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T02:18:19.015581+00:00"
+        },
+        {
+          "itemKey": "swan_12",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T02:18:19.063705+00:00"
+        },
+        {
+          "itemKey": "swan_13",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T02:18:19.103793+00:00"
+        },
+        {
+          "itemKey": "swan_14",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T02:18:19.179422+00:00"
+        },
+        {
+          "itemKey": "swan_15",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T02:18:19.2219+00:00"
+        },
+        {
+          "itemKey": "swan_16",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T02:18:19.261328+00:00"
+        },
+        {
+          "itemKey": "swan_17",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T02:18:19.318389+00:00"
+        },
+        {
+          "itemKey": "swan_18",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T02:18:19.415282+00:00"
+        }
+      ]
+    },
+    {
+      "sourceId": "7d2962ee-6328-46c9-9741-82ec439c9f9d",
+      "sessionId": "c14b18bd-8eb5-4f47-8a48-61ff6027ad6f",
+      "instrument": {
+        "key": "swan",
+        "version": "phenx-px121502"
+      },
+      "informant": "teacher",
+      "observedOn": "2026-11-26",
+      "scoring": {
+        "key": "swan_domain_mean",
+        "version": "phenx-px121502-domain-mean-v1",
+        "values": {
+          "inattention": 1,
+          "hyperactivity_impulsivity": 0
+        },
+        "answeredCounts": {
+          "inattention": 9,
+          "hyperactivity_impulsivity": 9
+        },
+        "provenance": {
+          "method": "domain_mean",
+          "source": "scoped_invitation",
+          "session_id": "c14b18bd-8eb5-4f47-8a48-61ff6027ad6f",
+          "calculated_at": "2026-11-26T02:18:20.945104+00:00",
+          "definition_hash": "de0b805c121089661c98ecf5148a04cfff89d1364fd748dbf8920d873aea93e0",
+          "missing_as_zero": false
+        }
+      },
+      "originalResponses": [
+        {
+          "itemKey": "swan_01",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:18:19.863901+00:00"
+        },
+        {
+          "itemKey": "swan_02",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:18:20.001869+00:00"
+        },
+        {
+          "itemKey": "swan_03",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:18:20.061863+00:00"
+        },
+        {
+          "itemKey": "swan_04",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:18:20.126975+00:00"
+        },
+        {
+          "itemKey": "swan_05",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:18:20.209545+00:00"
+        },
+        {
+          "itemKey": "swan_06",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:18:20.307373+00:00"
+        },
+        {
+          "itemKey": "swan_07",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:18:20.402556+00:00"
+        },
+        {
+          "itemKey": "swan_08",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:18:20.440846+00:00"
+        },
+        {
+          "itemKey": "swan_09",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T02:18:20.485891+00:00"
+        },
+        {
+          "itemKey": "swan_10",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:20.547433+00:00"
+        },
+        {
+          "itemKey": "swan_11",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:20.607447+00:00"
+        },
+        {
+          "itemKey": "swan_12",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:20.664559+00:00"
+        },
+        {
+          "itemKey": "swan_13",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:20.704224+00:00"
+        },
+        {
+          "itemKey": "swan_14",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:20.747893+00:00"
+        },
+        {
+          "itemKey": "swan_15",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:20.789018+00:00"
+        },
+        {
+          "itemKey": "swan_16",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:20.825303+00:00"
+        },
+        {
+          "itemKey": "swan_17",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:20.864215+00:00"
+        },
+        {
+          "itemKey": "swan_18",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T02:18:20.90584+00:00"
+        }
+      ]
+    },
+    {
+      "sourceId": "bfbffed4-c6d1-4d2f-8b61-0340a56ec8f2",
+      "sessionId": "cb359703-2503-4687-834a-749c3f8c1c1a",
+      "instrument": {
+        "key": "swan",
+        "version": "phenx-px121502"
+      },
+      "informant": "parent",
+      "observedOn": "2026-11-26",
+      "scoring": {
+        "key": "swan_domain_mean",
+        "version": "phenx-px121502-domain-mean-v1",
+        "values": {
+          "inattention": 0,
+          "hyperactivity_impulsivity": -1
+        },
+        "answeredCounts": {
+          "inattention": 9,
+          "hyperactivity_impulsivity": 9
+        },
+        "provenance": {
+          "method": "domain_mean",
+          "session_id": "cb359703-2503-4687-834a-749c3f8c1c1a",
+          "calculated_at": "2026-11-26T03:41:13.753422+00:00",
+          "definition_hash": "de0b805c121089661c98ecf5148a04cfff89d1364fd748dbf8920d873aea93e0",
+          "missing_as_zero": false
+        }
+      },
+      "originalResponses": [
+        {
+          "itemKey": "swan_01",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:12.653445+00:00"
+        },
+        {
+          "itemKey": "swan_02",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:12.866384+00:00"
+        },
+        {
+          "itemKey": "swan_03",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:12.92978+00:00"
+        },
+        {
+          "itemKey": "swan_04",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:13.002225+00:00"
+        },
+        {
+          "itemKey": "swan_05",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:13.045932+00:00"
+        },
+        {
+          "itemKey": "swan_06",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:13.089406+00:00"
+        },
+        {
+          "itemKey": "swan_07",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:13.129166+00:00"
+        },
+        {
+          "itemKey": "swan_08",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:13.197823+00:00"
+        },
+        {
+          "itemKey": "swan_09",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:13.247995+00:00"
+        },
+        {
+          "itemKey": "swan_10",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:41:13.313821+00:00"
+        },
+        {
+          "itemKey": "swan_11",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:41:13.356734+00:00"
+        },
+        {
+          "itemKey": "swan_12",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:41:13.412296+00:00"
+        },
+        {
+          "itemKey": "swan_13",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:41:13.466573+00:00"
+        },
+        {
+          "itemKey": "swan_14",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:41:13.511463+00:00"
+        },
+        {
+          "itemKey": "swan_15",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:41:13.55555+00:00"
+        },
+        {
+          "itemKey": "swan_16",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:41:13.597453+00:00"
+        },
+        {
+          "itemKey": "swan_17",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:41:13.648919+00:00"
+        },
+        {
+          "itemKey": "swan_18",
+          "state": "answered",
+          "rawValue": -1,
+          "savedAt": "2026-11-26T03:41:13.7072+00:00"
+        }
+      ]
+    },
+    {
+      "sourceId": "4ca7af82-c310-4afe-bbc5-cdf6b33323e7",
+      "sessionId": "02b41980-5fde-4a64-8ca4-4d006b133ab7",
+      "instrument": {
+        "key": "swan",
+        "version": "phenx-px121502"
+      },
+      "informant": "teacher",
+      "observedOn": "2026-11-26",
+      "scoring": {
+        "key": "swan_domain_mean",
+        "version": "phenx-px121502-domain-mean-v1",
+        "values": {
+          "inattention": 1,
+          "hyperactivity_impulsivity": 0
+        },
+        "answeredCounts": {
+          "inattention": 9,
+          "hyperactivity_impulsivity": 9
+        },
+        "provenance": {
+          "method": "domain_mean",
+          "source": "scoped_invitation",
+          "session_id": "02b41980-5fde-4a64-8ca4-4d006b133ab7",
+          "calculated_at": "2026-11-26T03:41:15.075455+00:00",
+          "definition_hash": "de0b805c121089661c98ecf5148a04cfff89d1364fd748dbf8920d873aea93e0",
+          "missing_as_zero": false
+        }
+      },
+      "originalResponses": [
+        {
+          "itemKey": "swan_01",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:41:14.168986+00:00"
+        },
+        {
+          "itemKey": "swan_02",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:41:14.26794+00:00"
+        },
+        {
+          "itemKey": "swan_03",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:41:14.308193+00:00"
+        },
+        {
+          "itemKey": "swan_04",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:41:14.352526+00:00"
+        },
+        {
+          "itemKey": "swan_05",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:41:14.393129+00:00"
+        },
+        {
+          "itemKey": "swan_06",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:41:14.433109+00:00"
+        },
+        {
+          "itemKey": "swan_07",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:41:14.472904+00:00"
+        },
+        {
+          "itemKey": "swan_08",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:41:14.513764+00:00"
+        },
+        {
+          "itemKey": "swan_09",
+          "state": "answered",
+          "rawValue": 1,
+          "savedAt": "2026-11-26T03:41:14.553522+00:00"
+        },
+        {
+          "itemKey": "swan_10",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:14.595796+00:00"
+        },
+        {
+          "itemKey": "swan_11",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:14.652762+00:00"
+        },
+        {
+          "itemKey": "swan_12",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:14.692299+00:00"
+        },
+        {
+          "itemKey": "swan_13",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:14.733666+00:00"
+        },
+        {
+          "itemKey": "swan_14",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:14.773568+00:00"
+        },
+        {
+          "itemKey": "swan_15",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:14.814969+00:00"
+        },
+        {
+          "itemKey": "swan_16",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:14.879821+00:00"
+        },
+        {
+          "itemKey": "swan_17",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:14.957921+00:00"
+        },
+        {
+          "itemKey": "swan_18",
+          "state": "answered",
+          "rawValue": 0,
+          "savedAt": "2026-11-26T03:41:15.011724+00:00"
+        }
+      ]
+    }
+  ],
+  "baselines": [
+    {
+      "sourceId": "e807f12d-7c4f-4e42-a7f8-71bab62a04ce",
+      "type": "historical_reference",
+      "resultId": null,
+      "measurementImportId": "f1851d15-5365-45f3-a3d4-ba16afd33f0e",
+      "confirmedAt": "2026-11-25T23:47:00.904957+00:00",
+      "note": "Synthetic historical reference confirmed for Phase 2 testing."
+    }
+  ],
+  "medicationHistory": [
+    {
+      "sourceId": "2663b701-0a15-4f3b-9891-d5dd34390aaa",
+      "eventType": "started",
+      "medicationName": "Synthetic medicine A",
+      "formulation": "synthetic tablet",
+      "doseValue": 5,
+      "doseUnit": "mg",
+      "schedule": "morning",
+      "adherence": null,
+      "reason": "Synthetic demonstration start",
+      "occurredOn": "2026-07-20",
+      "sourceKind": "clinician_entry",
+      "sourceRecordKey": "36b88629-0810-425d-a722-b4a671551533"
+    },
+    {
+      "sourceId": "91b10a23-22fe-4eaa-8a6d-0866cfe193a5",
+      "eventType": "dose_changed",
+      "medicationName": "Synthetic medicine A",
+      "formulation": "synthetic tablet",
+      "doseValue": 10,
+      "doseUnit": "mg",
+      "schedule": "morning",
+      "adherence": null,
+      "reason": "Synthetic demonstration change",
+      "occurredOn": "2026-09-20",
+      "sourceKind": "clinician_entry",
+      "sourceRecordKey": "b0b9f2ae-7a0a-425b-9888-f6c243e20fa9"
+    }
+  ],
+  "physicalHealth": [
+    {
+      "sourceId": "af5f7e24-946e-4420-873f-25aeca954f07",
+      "observedOn": "2026-07-20",
+      "heightCm": 137.2,
+      "weightKg": 32.4,
+      "systolicBp": 101,
+      "diastolicBp": 64,
+      "heartRate": 78,
+      "bmi": 17.21,
+      "ageMonths": null,
+      "heightZ": null,
+      "heightPercentile": null,
+      "weightZ": null,
+      "weightPercentile": null,
+      "bmiZ": null,
+      "bmiPercentile": null,
+      "growthReference": {},
+      "calculationProvenance": {
+        "inputs": {
+          "heightCm": 137.2,
+          "weightKg": 32.4
+        },
+        "method": "weight_kg / height_m^2",
+        "interpretation": "none"
+      },
+      "context": "Synthetic baseline",
+      "sourceKind": "clinician_entry",
+      "sourceRecordKey": "cdf716b1-1c80-46b4-accb-b9b8e69874bc"
+    },
+    {
+      "sourceId": "f757e2e3-2acb-45ce-8e15-7b291e42e427",
+      "observedOn": "2026-10-20",
+      "heightCm": 138.1,
+      "weightKg": 32.1,
+      "systolicBp": 103,
+      "diastolicBp": 65,
+      "heartRate": 80,
+      "bmi": 16.83,
+      "ageMonths": null,
+      "heightZ": null,
+      "heightPercentile": null,
+      "weightZ": null,
+      "weightPercentile": null,
+      "bmiZ": null,
+      "bmiPercentile": null,
+      "growthReference": {},
+      "calculationProvenance": {
+        "inputs": {
+          "heightCm": 138.1,
+          "weightKg": 32.1
+        },
+        "method": "weight_kg / height_m^2",
+        "interpretation": "none"
+      },
+      "context": "Synthetic follow-up",
+      "sourceKind": "clinician_entry",
+      "sourceRecordKey": "a963e117-4f44-4a7e-8c0a-18b0f456a5ea"
+    },
+    {
+      "sourceId": "e56e36d4-6bf3-4e32-b998-122800c22631",
+      "observedOn": "2026-11-26",
+      "heightCm": 138,
+      "weightKg": 31.48,
+      "systolicBp": 104,
+      "diastolicBp": 66,
+      "heartRate": 78,
+      "bmi": 16.53,
+      "ageMonths": 115.27,
+      "heightZ": 0.1,
+      "heightPercentile": 53.98,
+      "weightZ": 0.2,
+      "weightPercentile": 57.93,
+      "bmiZ": 0.15,
+      "bmiPercentile": 55.96,
+      "growthReference": {
+        "bmi": {
+          "z": 0.15,
+          "value": 16.53,
+          "method": "lms-linear-interpolation",
+          "percentile": 55.96,
+          "referenceId": "cdc-2022-extended-bmi",
+          "referenceVersion": "CDC 2000 LMS with December 2022 extended BMI",
+          "referenceChecksum": "7f416a213157a5209bb6cbfd1b19292510248f3f31fe43c9ff63f6d8e39f7890"
+        },
+        "height": {
+          "z": 0.1,
+          "method": "lms-linear-interpolation",
+          "percentile": 53.98,
+          "referenceId": "cdc-2000",
+          "referenceVersion": "CDC 2000 LMS",
+          "referenceChecksum": "45130d2a9d7c50c54a47e7ba626b66c61d4554bc2d901198cedd9419a53f7251"
+        },
+        "weight": {
+          "z": 0.2,
+          "method": "lms-linear-interpolation",
+          "percentile": 57.93,
+          "referenceId": "cdc-2000",
+          "referenceVersion": "CDC 2000 LMS",
+          "referenceChecksum": "3406c9d125bcb69c062a9e84eb8c0209bfe9346542bdc1d308643750dcc241b7"
+        },
+        "ageMonths": 115.27
+      },
+      "calculationProvenance": {
+        "growth": {
+          "bmi": {
+            "z": 0.15,
+            "value": 16.53,
+            "method": "lms-linear-interpolation",
+            "percentile": 55.96,
+            "referenceId": "cdc-2022-extended-bmi",
+            "referenceVersion": "CDC 2000 LMS with December 2022 extended BMI",
+            "referenceChecksum": "7f416a213157a5209bb6cbfd1b19292510248f3f31fe43c9ff63f6d8e39f7890"
+          },
+          "height": {
+            "z": 0.1,
+            "method": "lms-linear-interpolation",
+            "percentile": 53.98,
+            "referenceId": "cdc-2000",
+            "referenceVersion": "CDC 2000 LMS",
+            "referenceChecksum": "45130d2a9d7c50c54a47e7ba626b66c61d4554bc2d901198cedd9419a53f7251"
+          },
+          "weight": {
+            "z": 0.2,
+            "method": "lms-linear-interpolation",
+            "percentile": 57.93,
+            "referenceId": "cdc-2000",
+            "referenceVersion": "CDC 2000 LMS",
+            "referenceChecksum": "3406c9d125bcb69c062a9e84eb8c0209bfe9346542bdc1d308643750dcc241b7"
+          },
+          "ageMonths": 115.27
+        },
+        "bmiMethod": "weight_kg / height_m^2",
+        "interpretation": "none"
+      },
+      "context": "Synthetic Phase 5.1 acceptance",
+      "sourceKind": "clinician_entry",
+      "sourceRecordKey": "4d4e3da5-5968-434f-95ae-44372acb2112"
+    }
+  ],
+  "tolerability": [
+    {
+      "sourceId": "4b5476e8-e579-46fb-bce4-72e06d887cef",
+      "symptom": "Reduced appetite at lunch",
+      "severity": "mild",
+      "observedOn": "2026-09-25",
+      "informant": "parent",
+      "treatmentContext": "After synthetic dose change",
+      "isBaseline": false,
+      "originalResponse": {
+        "symptom": "Reduced appetite at lunch",
+        "severity": "mild",
+        "informant": "parent",
+        "isBaseline": false,
+        "treatmentContext": "After synthetic dose change"
+      },
+      "sourceKind": "structured_observation",
+      "sourceRecordKey": "95991563-4c61-4ebd-ad00-29249e37a8df"
+    },
+    {
+      "sourceId": "d5ffe43a-b5a4-4c5c-b2c2-0b428d01497f",
+      "symptom": "Difficulty settling to sleep",
+      "severity": "none",
+      "observedOn": "2026-10-12",
+      "informant": "parent",
+      "treatmentContext": "Routine monitoring",
+      "isBaseline": false,
+      "originalResponse": {
+        "symptom": "Difficulty settling to sleep",
+        "severity": "none",
+        "informant": "parent",
+        "isBaseline": false,
+        "treatmentContext": "Routine monitoring"
+      },
+      "sourceKind": "structured_observation",
+      "sourceRecordKey": "0be62649-2a4b-43b5-9187-e093a6597ab6"
+    }
+  ],
+  "goals": [
+    {
+      "sourceId": "11447b4d-8940-4bc1-b507-2ee9fd374952",
+      "title": "Start homework with one reminder",
+      "description": "Synthetic family-defined routine goal",
+      "ownerType": "family_defined",
+      "measurementType": "count",
+      "unit": "reminders",
+      "targetDate": "2026-12-10",
+      "status": "active",
+      "sourceKind": "family_entry",
+      "sourceRecordKey": "fb9b7554-c45c-4670-b76d-1f8ed002796f",
+      "progress": [
+        {
+          "sourceId": "bb8ad983-1b43-4892-87d0-083d08c4fa93",
+          "observedOn": "2026-10-05",
+          "value": {
+            "count": 2
+          },
+          "note": "Needed two reminders on three synthetic evenings.",
+          "sourceKind": "family_entry",
+          "sourceRecordKey": "e2d21409-74f9-4378-8826-1690203ee22f"
+        },
+        {
+          "sourceId": "6ceb079a-4e62-4bd4-addb-acdbf89f53a8",
+          "observedOn": "2026-11-12",
+          "value": {
+            "count": 1
+          },
+          "note": "Started with one reminder on four synthetic evenings.",
+          "sourceKind": "family_entry",
+          "sourceRecordKey": "58996c0f-814b-471c-b418-18854ac4da08"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "sourceId": "373e32e4-6ad9-40c9-92b9-7ca9bc66386f",
+      "category": "home routine",
+      "observationDate": "2026-10-05",
+      "observation": "Homework started after two reminders on three synthetic evenings.",
+      "informant": "parent",
+      "version": 1,
+      "supersedesId": null,
+      "correctionReason": "",
+      "sourceKind": "family_entry",
+      "sourceRecordKey": "4b55b276-9a64-4725-8e16-3187fd091985"
+    },
+    {
+      "sourceId": "76431054-5cf0-4246-903f-0fa308bed56c",
+      "category": "home routine",
+      "observationDate": "2026-11-12",
+      "observation": "Homework started after one reminder on four synthetic evenings.",
+      "informant": "parent",
+      "version": 1,
+      "supersedesId": null,
+      "correctionReason": "",
+      "sourceKind": "family_entry",
+      "sourceRecordKey": "bd6444dc-314c-458c-a61c-ce9860615540"
+    }
+  ],
+  "strengths": [
+    {
+      "sourceId": "a368b6fe-232f-4d1a-a20e-3730882b8b2f",
+      "category": "strength",
+      "reflection": "Priya stayed curious and explained a science project to the family.",
+      "observedOn": "2026-10-18",
+      "informant": "parent",
+      "sourceKind": "family_entry",
+      "sourceRecordKey": "1afe6a20-eaeb-4266-9427-791ea277fd57"
+    },
+    {
+      "sourceId": "3ceb8cc7-ebd1-4e3d-87a2-b31be0df9daa",
+      "category": "what_helps",
+      "reflection": "A written first step and a quiet start helped with homework.",
+      "observedOn": "2026-11-08",
+      "informant": "parent",
+      "sourceKind": "family_entry",
+      "sourceRecordKey": "da4d9d76-4323-4915-905b-64d0603f6e68"
+    }
+  ],
+  "clinicianFindings": {
+    "findings": "Synthetic clinical review finding recorded by the clinician.",
+    "decisions": "Continue the recorded care plan for demonstration and collect the next scheduled measurements.",
+    "familyDiscussion": "Progress, strengths, tolerability and next steps were discussed with the synthetic family.",
+    "sourceReviewId": "eb55550d-ea21-471f-b64e-dab0cfbfb14f"
+  },
+  "agreedActions": {
+    "actions": "Collect parent and teacher contributions before the next review.",
+    "supportStrategies": "Continue the recorded visual first-step routine.",
+    "responsibilities": "Family records observations; clinician reviews submitted measures.",
+    "familyNextSteps": "Complete the next parent measure and continue the agreed routine."
+  },
+  "nextReview": {
+    "date": "2027-02-24",
+    "arrangements": "Family records observations; clinician reviews submitted measures."
+  },
+  "carePlans": [
+    {
+      "sourceId": "29fc600a-d069-454b-b512-9a36ce42557c",
+      "reviewId": "dfbcecc7-91a1-452a-b137-8f98d5b20b9f",
+      "version": 1,
+      "status": "approved",
+      "content": {
+        "goals": [
+          "Start homework with one reminder"
+        ],
+        "agreedActions": "Collect parent and teacher contributions before the next review.",
+        "nextReviewDate": "2027-02-24",
+        "currentTreatment": "Synthetic medicine A",
+        "sourceReferences": []
+      },
+      "sourceSnapshot": {
+        "goalIds": [
+          "11447b4d-8940-4bc1-b507-2ee9fd374952"
+        ],
+        "patientId": "f5a8c6bf-a2ee-47d1-bfd7-8d7c22071433",
+        "assembledAt": "2026-11-26T03:32:51.525979+00:00",
+        "observationIds": [
+          "373e32e4-6ad9-40c9-92b9-7ca9bc66386f",
+          "76431054-5cf0-4246-903f-0fa308bed56c"
+        ],
+        "tolerabilityIds": [
+          "4b5476e8-e579-46fb-bce4-72e06d887cef",
+          "d5ffe43a-b5a4-4c5c-b2c2-0b428d01497f"
+        ],
+        "physicalHealthIds": [
+          "af5f7e24-946e-4420-873f-25aeca954f07",
+          "f757e2e3-2acb-45ce-8e15-7b291e42e427"
+        ],
+        "medicationEventIds": [
+          "2663b701-0a15-4f3b-9891-d5dd34390aaa",
+          "91b10a23-22fe-4eaa-8a6d-0866cfe193a5"
+        ],
+        "interventionEventIds": [
+          "83e23f77-b36f-4405-832a-658df5fef21c",
+          "1d973c23-a211-45d3-a08a-0da9e40024a8"
+        ],
+        "measurementResultIds": [
+          "544531ac-71e5-46a1-aa8c-34b78b237c2f",
+          "3ee3399c-6bfc-494c-8abc-181feb6c4802",
+          "48818225-fda7-4cc6-9d06-d4a2ffa66f23",
+          "193e1f99-2c2d-48e5-8ee6-9995a86170ee",
+          "fdf2e983-e3ee-4b3e-9f8a-690d12e64d7a",
+          "7d2962ee-6328-46c9-9741-82ec439c9f9d",
+          "d5019be5-eebf-48c5-b3ec-412f6ced00b5"
+        ],
+        "measurementRequestIds": []
+      },
+      "approvedAt": "2026-11-26T03:32:52.110048+00:00",
+      "supersedesId": null
+    },
+    {
+      "sourceId": "d4a9694b-04d0-44e3-8fe8-9c83202e0329",
+      "reviewId": "44d1c3cc-5343-4a86-99f5-91fcb356b03f",
+      "version": 2,
+      "status": "approved",
+      "content": {
+        "goals": [
+          "Start homework with one reminder"
+        ],
+        "agreedActions": "Collect parent and teacher contributions before the next review.",
+        "nextReviewDate": "2027-02-24",
+        "currentTreatment": "Synthetic medicine A",
+        "sourceReferences": []
+      },
+      "sourceSnapshot": {
+        "goalIds": [
+          "11447b4d-8940-4bc1-b507-2ee9fd374952"
+        ],
+        "patientId": "f5a8c6bf-a2ee-47d1-bfd7-8d7c22071433",
+        "assembledAt": "2026-11-26T03:32:52.2148+00:00",
+        "observationIds": [
+          "373e32e4-6ad9-40c9-92b9-7ca9bc66386f",
+          "76431054-5cf0-4246-903f-0fa308bed56c"
+        ],
+        "tolerabilityIds": [
+          "4b5476e8-e579-46fb-bce4-72e06d887cef",
+          "d5ffe43a-b5a4-4c5c-b2c2-0b428d01497f"
+        ],
+        "physicalHealthIds": [
+          "af5f7e24-946e-4420-873f-25aeca954f07",
+          "f757e2e3-2acb-45ce-8e15-7b291e42e427"
+        ],
+        "medicationEventIds": [
+          "2663b701-0a15-4f3b-9891-d5dd34390aaa",
+          "91b10a23-22fe-4eaa-8a6d-0866cfe193a5"
+        ],
+        "interventionEventIds": [
+          "83e23f77-b36f-4405-832a-658df5fef21c",
+          "1d973c23-a211-45d3-a08a-0da9e40024a8"
+        ],
+        "measurementResultIds": [
+          "544531ac-71e5-46a1-aa8c-34b78b237c2f",
+          "3ee3399c-6bfc-494c-8abc-181feb6c4802",
+          "48818225-fda7-4cc6-9d06-d4a2ffa66f23",
+          "193e1f99-2c2d-48e5-8ee6-9995a86170ee",
+          "fdf2e983-e3ee-4b3e-9f8a-690d12e64d7a",
+          "7d2962ee-6328-46c9-9741-82ec439c9f9d",
+          "d5019be5-eebf-48c5-b3ec-412f6ced00b5"
+        ],
+        "measurementRequestIds": []
+      },
+      "approvedAt": "2026-11-26T03:32:52.750092+00:00",
+      "supersedesId": null
+    },
+    {
+      "sourceId": "b0c5bace-5bac-4f21-acf8-2c9cc9100712",
+      "reviewId": "bcab75cb-4555-472d-a117-fcf1ef45f77c",
+      "version": 3,
+      "status": "approved",
+      "content": {
+        "goals": [
+          "Start homework with one reminder"
+        ],
+        "agreedActions": "Collect parent and teacher contributions before the next review.",
+        "nextReviewDate": "2027-02-24",
+        "currentTreatment": "Synthetic medicine A",
+        "sourceReferences": []
+      },
+      "sourceSnapshot": {
+        "goalIds": [
+          "11447b4d-8940-4bc1-b507-2ee9fd374952"
+        ],
+        "patientId": "f5a8c6bf-a2ee-47d1-bfd7-8d7c22071433",
+        "assembledAt": "2026-11-26T03:32:52.849416+00:00",
+        "observationIds": [
+          "373e32e4-6ad9-40c9-92b9-7ca9bc66386f",
+          "76431054-5cf0-4246-903f-0fa308bed56c"
+        ],
+        "tolerabilityIds": [
+          "4b5476e8-e579-46fb-bce4-72e06d887cef",
+          "d5ffe43a-b5a4-4c5c-b2c2-0b428d01497f"
+        ],
+        "physicalHealthIds": [
+          "af5f7e24-946e-4420-873f-25aeca954f07",
+          "f757e2e3-2acb-45ce-8e15-7b291e42e427"
+        ],
+        "medicationEventIds": [
+          "2663b701-0a15-4f3b-9891-d5dd34390aaa",
+          "91b10a23-22fe-4eaa-8a6d-0866cfe193a5"
+        ],
+        "interventionEventIds": [
+          "83e23f77-b36f-4405-832a-658df5fef21c",
+          "1d973c23-a211-45d3-a08a-0da9e40024a8"
+        ],
+        "measurementResultIds": [
+          "544531ac-71e5-46a1-aa8c-34b78b237c2f",
+          "3ee3399c-6bfc-494c-8abc-181feb6c4802",
+          "48818225-fda7-4cc6-9d06-d4a2ffa66f23",
+          "193e1f99-2c2d-48e5-8ee6-9995a86170ee",
+          "fdf2e983-e3ee-4b3e-9f8a-690d12e64d7a",
+          "7d2962ee-6328-46c9-9741-82ec439c9f9d",
+          "d5019be5-eebf-48c5-b3ec-412f6ced00b5"
+        ],
+        "measurementRequestIds": []
+      },
+      "approvedAt": "2026-11-26T03:32:53.319504+00:00",
+      "supersedesId": null
+    },
+    {
+      "sourceId": "54c32519-77fb-48a5-844c-e3b047432230",
+      "reviewId": "eb55550d-ea21-471f-b64e-dab0cfbfb14f",
+      "version": 4,
+      "status": "approved",
+      "content": {
+        "goals": [
+          "Start homework with one reminder"
+        ],
+        "agreedActions": "Collect parent and teacher contributions before the next review.",
+        "nextReviewDate": "2027-02-24",
+        "currentTreatment": "Synthetic medicine A",
+        "sourceReferences": []
+      },
+      "sourceSnapshot": {
+        "goalIds": [
+          "11447b4d-8940-4bc1-b507-2ee9fd374952"
+        ],
+        "patientId": "f5a8c6bf-a2ee-47d1-bfd7-8d7c22071433",
+        "assembledAt": "2026-11-26T03:41:20.195784+00:00",
+        "observationIds": [
+          "373e32e4-6ad9-40c9-92b9-7ca9bc66386f",
+          "76431054-5cf0-4246-903f-0fa308bed56c"
+        ],
+        "tolerabilityIds": [
+          "4b5476e8-e579-46fb-bce4-72e06d887cef",
+          "d5ffe43a-b5a4-4c5c-b2c2-0b428d01497f"
+        ],
+        "physicalHealthIds": [
+          "af5f7e24-946e-4420-873f-25aeca954f07",
+          "f757e2e3-2acb-45ce-8e15-7b291e42e427"
+        ],
+        "medicationEventIds": [
+          "2663b701-0a15-4f3b-9891-d5dd34390aaa",
+          "91b10a23-22fe-4eaa-8a6d-0866cfe193a5"
+        ],
+        "interventionEventIds": [
+          "83e23f77-b36f-4405-832a-658df5fef21c",
+          "1d973c23-a211-45d3-a08a-0da9e40024a8"
+        ],
+        "measurementResultIds": [
+          "544531ac-71e5-46a1-aa8c-34b78b237c2f",
+          "3ee3399c-6bfc-494c-8abc-181feb6c4802",
+          "48818225-fda7-4cc6-9d06-d4a2ffa66f23",
+          "193e1f99-2c2d-48e5-8ee6-9995a86170ee",
+          "d5019be5-eebf-48c5-b3ec-412f6ced00b5",
+          "4ca7af82-c310-4afe-bbc5-cdf6b33323e7",
+          "fdf2e983-e3ee-4b3e-9f8a-690d12e64d7a",
+          "7d2962ee-6328-46c9-9741-82ec439c9f9d",
+          "bfbffed4-c6d1-4d2f-8b61-0340a56ec8f2"
+        ],
+        "measurementRequestIds": [
+          "a5200ee5-3975-4c2b-b838-142cd5929aae"
+        ]
+      },
+      "approvedAt": "2026-11-26T03:41:20.773532+00:00",
+      "supersedesId": null
+    }
+  ],
+  "reports": [
+    {
+      "sourceId": "a2d74c85-4e38-49d6-91da-8bbfa76d315c",
+      "reviewId": "bcab75cb-4555-472d-a117-fcf1ef45f77c",
+      "audience": "clinician",
+      "version": 1,
+      "status": "revoked",
+      "title": "Clinical review report",
+      "approvedAt": "2026-11-26T03:32:53.272902+00:00",
+      "supersedesId": null,
+      "generationProvenance": {
+        "method": "deterministic_structured_synthesis",
+        "version": "phase5-v1",
+        "generatedAt": "2026-11-26T03:32:53.215207+00:00",
+        "externalService": false,
+        "reviewConfiguration": {
+          "key": "paediatric_adhd_review",
+          "version": 1
+        }
+      }
+    },
+    {
+      "sourceId": "d8d31b3b-e639-4a81-98a2-3717b9f7d6ce",
+      "reviewId": "dfbcecc7-91a1-452a-b137-8f98d5b20b9f",
+      "audience": "family",
+      "version": 1,
+      "status": "approved",
+      "title": "Family review summary",
+      "approvedAt": "2026-11-26T03:32:52.110048+00:00",
+      "supersedesId": null,
+      "generationProvenance": {
+        "method": "deterministic_structured_synthesis",
+        "version": "phase5-v1",
+        "generatedAt": "2026-11-26T03:32:51.984265+00:00",
+        "externalService": false,
+        "reviewConfiguration": {
+          "key": "paediatric_adhd_review",
+          "version": 1
+        }
+      }
+    },
+    {
+      "sourceId": "73570e21-5155-4f7d-a64b-35cb9d1f6b5a",
+      "reviewId": "44d1c3cc-5343-4a86-99f5-91fcb356b03f",
+      "audience": "clinician",
+      "version": 1,
+      "status": "approved",
+      "title": "Clinical review report",
+      "approvedAt": "2026-11-26T03:32:52.682502+00:00",
+      "supersedesId": null,
+      "generationProvenance": {
+        "method": "deterministic_structured_synthesis",
+        "version": "phase5-v1",
+        "generatedAt": "2026-11-26T03:32:52.638906+00:00",
+        "externalService": false,
+        "reviewConfiguration": {
+          "key": "paediatric_adhd_review",
+          "version": 1
+        }
+      }
+    },
+    {
+      "sourceId": "2c39b1e8-0d81-4bc7-add5-82f17637bd06",
+      "reviewId": "44d1c3cc-5343-4a86-99f5-91fcb356b03f",
+      "audience": "family",
+      "version": 1,
+      "status": "approved",
+      "title": "Family review summary",
+      "approvedAt": "2026-11-26T03:32:52.750092+00:00",
+      "supersedesId": null,
+      "generationProvenance": {
+        "method": "deterministic_structured_synthesis",
+        "version": "phase5-v1",
+        "generatedAt": "2026-11-26T03:32:52.638906+00:00",
+        "externalService": false,
+        "reviewConfiguration": {
+          "key": "paediatric_adhd_review",
+          "version": 1
+        }
+      }
+    },
+    {
+      "sourceId": "1b5b4ed9-06fc-46b6-bd9e-01062e2aa107",
+      "reviewId": "bcab75cb-4555-472d-a117-fcf1ef45f77c",
+      "audience": "family",
+      "version": 1,
+      "status": "revoked",
+      "title": "Family review summary",
+      "approvedAt": "2026-11-26T03:32:53.319504+00:00",
+      "supersedesId": null,
+      "generationProvenance": {
+        "method": "deterministic_structured_synthesis",
+        "version": "phase5-v1",
+        "generatedAt": "2026-11-26T03:32:53.215207+00:00",
+        "externalService": false,
+        "reviewConfiguration": {
+          "key": "paediatric_adhd_review",
+          "version": 1
+        }
+      }
+    },
+    {
+      "sourceId": "c91dbe38-f26d-4a29-9f8d-9805b7400a4d",
+      "reviewId": "dfbcecc7-91a1-452a-b137-8f98d5b20b9f",
+      "audience": "clinician",
+      "version": 1,
+      "status": "approved",
+      "title": "Clinical review report",
+      "approvedAt": "2026-11-26T03:32:52.064154+00:00",
+      "supersedesId": null,
+      "generationProvenance": {
+        "method": "deterministic_structured_synthesis",
+        "version": "phase5-v1",
+        "generatedAt": "2026-11-26T03:32:51.984265+00:00",
+        "externalService": false,
+        "reviewConfiguration": {
+          "key": "paediatric_adhd_review",
+          "version": 1
+        }
+      }
+    },
+    {
+      "sourceId": "705327fb-842e-46d6-8f16-df947d10715c",
+      "reviewId": "eb55550d-ea21-471f-b64e-dab0cfbfb14f",
+      "audience": "clinician",
+      "version": 1,
+      "status": "approved",
+      "title": "Clinical review report",
+      "approvedAt": "2026-11-26T03:41:20.707135+00:00",
+      "supersedesId": null,
+      "generationProvenance": {
+        "method": "deterministic_structured_synthesis",
+        "version": "phase5-v1",
+        "generatedAt": "2026-11-26T03:41:20.653787+00:00",
+        "externalService": false,
+        "reviewConfiguration": {
+          "key": "paediatric_adhd_review",
+          "version": 1
+        }
+      }
+    },
+    {
+      "sourceId": "23d34ded-91e1-4718-9615-9446bf0dcee5",
+      "reviewId": "eb55550d-ea21-471f-b64e-dab0cfbfb14f",
+      "audience": "family",
+      "version": 1,
+      "status": "approved",
+      "title": "Family review summary",
+      "approvedAt": "2026-11-26T03:41:20.773532+00:00",
+      "supersedesId": null,
+      "generationProvenance": {
+        "method": "deterministic_structured_synthesis",
+        "version": "phase5-v1",
+        "generatedAt": "2026-11-26T03:41:20.653787+00:00",
+        "externalService": false,
+        "reviewConfiguration": {
+          "key": "paediatric_adhd_review",
+          "version": 1
+        }
+      }
+    },
+    {
+      "sourceId": "9d9735ce-8fbc-4a1c-b5cc-a167931dcf62",
+      "reviewId": "bcab75cb-4555-472d-a117-fcf1ef45f77c",
+      "audience": "clinician",
+      "version": 2,
+      "status": "draft",
+      "title": "Clinical review report",
+      "approvedAt": null,
+      "supersedesId": "a2d74c85-4e38-49d6-91da-8bbfa76d315c",
+      "generationProvenance": {
+        "method": "deterministic_structured_synthesis",
+        "version": "phase5-v1",
+        "generatedAt": "2026-11-26T03:32:53.215207+00:00",
+        "externalService": false,
+        "amendmentCreatedAt": "2026-11-26T03:32:53.509165+00:00",
+        "reviewConfiguration": {
+          "key": "paediatric_adhd_review",
+          "version": 1
+        }
+      }
+    },
+    {
+      "sourceId": "c1e0079f-5320-4f44-8777-4ad956e80d2e",
+      "reviewId": "eb55550d-ea21-471f-b64e-dab0cfbfb14f",
+      "audience": "clinician",
+      "version": 2,
+      "status": "draft",
+      "title": "Clinical review report",
+      "approvedAt": null,
+      "supersedesId": "705327fb-842e-46d6-8f16-df947d10715c",
+      "generationProvenance": {
+        "method": "deterministic_structured_synthesis",
+        "version": "phase5-v1",
+        "generatedAt": "2026-11-26T03:41:20.653787+00:00",
+        "externalService": false,
+        "amendmentCreatedAt": "2026-11-26T03:41:20.987463+00:00",
+        "reviewConfiguration": {
+          "key": "paediatric_adhd_review",
+          "version": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "threadline.monitor.approved-report-design.v2",
+  "generatedAt": "2026-12-01T14:31:25.927Z",
+  "designVersion": "2.0",
+  "rendererVersion": "phase75f-v1",
+  "normalWorkflow": true,
+  "approvedArtifactsPersisted": true,
+  "externalDelivery": false,
+  "syntheticOnly": true,
+  "reports": [
+    {
+      "reportId": "cc0b7873-629f-47d8-ab84-fbdd990cf2db",
+      "title": "Clinical review report",
+      "documentType": "clinical_review",
+      "version": 1,
+      "sha256": "543cae444004a69a1a984e24c351ea87f1916525d08a9d4d83abfefafb09abf1",
+      "bytes": 58599,
+      "file": "01_Clinical_Review_Report_Noah.pdf"
+    },
+    {
+      "reportId": "9b199a67-55b8-4b3b-b11d-e7b34faa7000",
+      "title": "GP Progress Letter",
+      "documentType": "primary_care_update",
+      "version": 2,
+      "sha256": "9095f74f8362c7d4ff63d53b610e0f1b8b2363a6b6dd6d6595d38efecfde2274",
+      "bytes": 33915,
+      "file": "03_GP_Progress_Report_Noah.pdf"
+    },
+    {
+      "reportId": "52547ff5-6526-4fb9-a701-12a2350e48ca",
+      "title": "Family review summary",
+      "documentType": "family_summary",
+      "version": 1,
+      "sha256": "1d77d76c4b9a720ed86c2d7e6d7486d086bd64963575474f11d378391d5851fa",
+      "bytes": 33307,
+      "file": "02_Family_Review_Summary_Priya.pdf"
+    },
+    {
+      "reportId": "8bfc1207-72a1-43f8-aaaf-b08914de638d",
+      "title": "Transfer of Care Summary",
+      "documentType": "discharge_summary",
+      "version": 2,
+      "sha256": "9a4990f06e31d13e43e8c927695c86b83bad7e527be3bc9c05698dd2f80db518",
+      "bytes": 34916,
+      "file": "04_Transfer_of_Care_Summary_Kai.pdf"
+    },
+    {
+      "reportId": "bf16d776-6b01-41b7-99f3-5c286f02043e",
+      "title": "School Progress Summary",
+      "documentType": "school_monitoring_summary",
+      "version": 2,
+      "sha256": "96961b05fd707d106f355d8aaece8705df7ea7f49f463c7f1b1f209af71a75f2",
+      "bytes": 33345,
+      "file": "05_School_Progress_Summary_Zoe.pdf"
+    }
+  ]
+}

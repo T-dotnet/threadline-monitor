@@ -1,0 +1,31 @@
+{
+  "schema": "threadline.monitor.mon012.rcads25-caregiver-hosted/1.0",
+  "generatedAt": "2026-12-01T06:56:04.692Z",
+  "syntheticOnly": true,
+  "patient": "Maya",
+  "definition": {
+    "key": "rcads-25-caregiver",
+    "version": "ucla-digital-en-us-2024-07",
+    "contentHash": "830fed5d0033e55648e5cbd0ff49a99fc88584e470124666c4249e75fca4d575",
+    "availabilityScope": "synthetic_only"
+  },
+  "collection": {
+    "requestCreated": true,
+    "sessionCreated": true,
+    "autosaveAndResumePassed": true,
+    "submitted": true,
+    "responseCount": 25,
+    "allResponsesExplicit": true
+  },
+  "scoring": {
+    "scoringKey": "rcads25_caregiver_ucla_us",
+    "scoringVersion": "3.1-us-norms-2023-12",
+    "scoreKeysPresent": true,
+    "missingAsZero": false,
+    "rawAndStandardisedSeparated": true
+  },
+  "permissions": {
+    "familyCanReadOwnCaregiverResult": true
+  },
+  "passed": true
+}

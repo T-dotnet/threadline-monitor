@@ -1,0 +1,43 @@
+Requirement,Product,Disposition,Evidence,Outstanding
+M-01,Monitor,Implemented and database-verified locally,"external_subject_links plus 48-migration and pgTAP execution",Configured application journey pending
+M-02,Monitor,Implemented locally,"origin-key duplicate rule in commit_thread_item",Migration execution pending
+M-03,Monitor,Implemented locally,"family_provided_history clinical status",Hosted journey pending
+M-04,Monitor,Implemented and component-verified locally,"partner_request_nonces HMAC tests and source durable replay execution",Provisioned direction tests pending
+M-05,Monitor,Implemented locally,"product_connections and invitation establishment route",Cross-app journey pending
+M-06,Monitor,Implemented locally,"received result excluded until confirmation",Hosted clinical journey pending
+M-07,Monitor,Implemented and automated-accessibility tested,"Your Thread progressive disclosure and axe check",Seeded mobile screen-reader contrast and owner acceptance pending
+M-08,Monitor,Partial,"Actual Worker receiver and source contract tests",Three actual apps not yet available
+M-09,Monitor,Implemented locally,"Cron puller, durable inbox, leases, retry and dead letter",Hosted outage tests pending
+M-10,Monitor,Implemented and byte-tested locally,"private storage actual synthetic bytes hash MIME EICAR and authenticated download",Authorised Navigator source and security acceptance pending
+M-11,Monitor,Implemented locally,"receiver export-permission enforcement",Hosted negative tests pending
+M-12,Monitor,Implemented locally,"identity mismatch and resolution records",Hosted journey pending
+M-13,Monitor,Implemented locally,"supersession and derivative review flag",Withdrawal application requires hosted test
+M-14,Monitor,Implemented locally,"authority-loss trigger, local disconnect, remote revoke delivery and durable retry result",Hosted cross-product verification pending
+M-15,Monitor,Implemented locally,"fresh source assertion and transaction checks",Distributed race tests pending
+M-16,Monitor,Implemented locally,"gap event, sync-age warning, suspended failure and stale-cursor manifest reconciliation",Hosted reconciliation verification pending
+M-17,Monitor,Partial,"family and clinician connection request RPC",Source request-code redemption remains to implement
+M-18,Monitor,Partial,"strict compatible-series confirmation",Clinician-joining-history journey pending
+M-19,Monitor,Implemented locally,"Your Thread copy and source attribution",Cross-product consistency review pending
+N-01,Navigator,Pending Jesse,"Read-only inspection only",Jesse J-02 review required
+N-02,Navigator,Pending Jesse,"Read-only inspection only",Jesse J-01 and J-03 review required
+N-03,Navigator,Pending Jesse,"Read-only inspection only",Jesse J-01 J-03 and J-04 review required
+N-04,Navigator,Pending Jesse,"Read-only inspection only",Jesse J-01 J-03 and J-06 review required
+N-05,Navigator,Pending Jesse,"Read-only inspection only",Jesse J-02 review required
+N-06,Navigator,Pending Jesse,"Read-only inspection only",Jesse J-01 and J-04 review required
+N-07,Navigator,Pending Jesse,"Read-only inspection only",Jesse J-07 review required
+N-08,Navigator,Pending Jesse,"Read-only inspection only",Jesse J-02 review required
+N-09,Navigator,Pending Jesse,"Acceptance scenarios and contracts prepared",Repository tests cannot be changed before review
+N-10,Navigator,Pending Jesse,"Read-only inspection only",Jesse J-02 and J-04 review required
+N-11,Navigator,Pending Jesse,"Read-only inspection only",Jesse J-02 review required
+N-12,Navigator,Pending Jesse,"Read-only inspection only",Jesse J-01 review required
+N-13,Navigator,Pending Jesse,"Read-only inspection only",Jesse J-05 and J-07 review required
+N-14,Navigator,Pending Jesse,"Read-only inspection only",Jesse J-03 and J-06 review required
+S-00,SNAP-5,Verified,"GOAL_D3_S00_REPOSITORY_INSPECTION.md",None
+S-01,SNAP-5,Implemented locally,"Measurement Exchange 1.1 and Evidence Package 1.1 source snapshots",Database execution and cross-app test pending
+S-02,SNAP-5,Implemented and database-verified locally,"invitation connection immutable grants concurrency expiry revoke replay and authority tests",Configured application journey and Navigator approval pending
+S-03,SNAP-5,Implemented and database-verified locally,"transactional outbox signed routes durable nonce and native migration tests",Hosted recovery tests pending
+S-04,SNAP-5,Implemented locally,"direction-specific interim SWAN export permission records",Formal instrument rights remain external
+S-05,SNAP-5,Implemented with accessibility foundations,"family Connected Products UI status focus touch and reduced-motion checks",Seeded mobile screen-reader contrast and owner acceptance pending
+S-06,SNAP-5,Partial,"106 tests and production build pass",Actual cross-product acceptance pending
+S-07,SNAP-5,Partial,"Monitor request family approval implemented; onward sharing fields retained",Navigator clinician initiation and report inclusion pending
+S-08,SNAP-5,Implemented and database-verified locally,"status manifest current-item filtering withdrawal and no-purge outbox",Hosted reconciliation test pending

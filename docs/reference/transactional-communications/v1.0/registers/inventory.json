@@ -1,0 +1,550 @@
+{
+ "rows": [
+  {
+   "template_key": "clinician_registration",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Account",
+   "audience": "clinician",
+   "trigger": "profiles insert where role = clinician (private.queue_profile_communication)",
+   "recipient": "Newly registered clinician",
+   "mandatory": true,
+   "subject": "Your Threadline Monitor account has been created",
+   "preview_text": "Your access will be ready after approval. We'll email you when it is.",
+   "variables_required": [],
+   "variables_optional": [
+    "display_name",
+    "action_url"
+   ],
+   "variables_used": [
+    "display_name"
+   ],
+   "cta_label": null,
+   "cta_destination": null
+  },
+  {
+   "template_key": "clinician_access_request",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Account",
+   "audience": "clinician",
+   "trigger": "public.submit_clinician_access_request",
+   "recipient": "Clinician who requested access",
+   "mandatory": true,
+   "subject": "We've received your Monitor access request",
+   "preview_text": "An administrator will review it and let you know.",
+   "variables_required": [],
+   "variables_optional": [],
+   "variables_used": [],
+   "cta_label": null,
+   "cta_destination": null
+  },
+  {
+   "template_key": "clinician_account_approved",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Account",
+   "audience": "clinician",
+   "trigger": "profiles.status changes to approved for a clinician",
+   "recipient": "Approved clinician",
+   "mandatory": true,
+   "subject": "Your Threadline Monitor access is ready",
+   "preview_text": "You can now sign in and see the children in your care.",
+   "variables_required": [
+    "action_url"
+   ],
+   "variables_optional": [
+    "display_name"
+   ],
+   "variables_used": [
+    "action_url",
+    "display_name"
+   ],
+   "cta_label": "Open Monitor",
+   "cta_destination": "{{action_url}}"
+  },
+  {
+   "template_key": "clinician_account_rejected",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Account",
+   "audience": "clinician",
+   "trigger": "profiles.status changes to rejected for a clinician",
+   "recipient": "Clinician whose request was declined",
+   "mandatory": true,
+   "subject": "An update on your Monitor access request",
+   "preview_text": "Your request wasn't approved. Contact us if you think this is a mistake.",
+   "variables_required": [],
+   "variables_optional": [
+    "display_name"
+   ],
+   "variables_used": [
+    "display_name"
+   ],
+   "cta_label": null,
+   "cta_destination": null
+  },
+  {
+   "template_key": "clinician_account_suspended",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Account",
+   "audience": "clinician",
+   "trigger": "profiles.status changes to suspended for a clinician",
+   "recipient": "Suspended clinician",
+   "mandatory": true,
+   "subject": "Your Threadline Monitor access has been paused",
+   "preview_text": "You can't sign in at the moment. Contact us for help.",
+   "variables_required": [],
+   "variables_optional": [
+    "display_name"
+   ],
+   "variables_used": [
+    "display_name"
+   ],
+   "cta_label": null,
+   "cta_destination": null
+  },
+  {
+   "template_key": "care_team_invitation",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Care team",
+   "audience": "clinician",
+   "trigger": "public.create_patient_invitation with relationship_role = clinician",
+   "recipient": "Invited clinician",
+   "mandatory": true,
+   "subject": "You've been invited to join a care team",
+   "preview_text": "Sign in with this email address to review the invitation.",
+   "variables_required": [
+    "action_url"
+   ],
+   "variables_optional": [],
+   "variables_used": [
+    "action_url"
+   ],
+   "cta_label": "Review invitation",
+   "cta_destination": "{{action_url}}"
+  },
+  {
+   "template_key": "clinical_report_available",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Reports",
+   "audience": "clinician",
+   "trigger": "public.queue_report_availability_notification for a clinician-audience approved report",
+   "recipient": "The approving clinician",
+   "mandatory": false,
+   "subject": "An approved report is ready in Monitor",
+   "preview_text": "Sign in to view it. Reports are never sent by email.",
+   "variables_required": [
+    "action_url"
+   ],
+   "variables_optional": [],
+   "variables_used": [
+    "action_url"
+   ],
+   "cta_label": "View in Monitor",
+   "cta_destination": "{{action_url}}"
+  },
+  {
+   "template_key": "family_registration",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Account",
+   "audience": "family",
+   "trigger": "profiles insert where role = family (private.queue_profile_communication)",
+   "recipient": "Newly registered parent or carer",
+   "mandatory": true,
+   "subject": "Welcome to Threadline Monitor",
+   "preview_text": "Your account is ready. Your child's story starts here.",
+   "variables_required": [
+    "action_url"
+   ],
+   "variables_optional": [
+    "display_name"
+   ],
+   "variables_used": [
+    "action_url",
+    "display_name"
+   ],
+   "cta_label": "Open Monitor",
+   "cta_destination": "{{action_url}}"
+  },
+  {
+   "template_key": "family_invitation",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Care team",
+   "audience": "family",
+   "trigger": "public.create_patient_invitation with relationship_role = guardian",
+   "recipient": "Invited parent or carer",
+   "mandatory": true,
+   "subject": "Your child's care team has invited you to Threadline Monitor",
+   "preview_text": "Accept the invitation to see requests and share updates securely.",
+   "variables_required": [
+    "action_url"
+   ],
+   "variables_optional": [],
+   "variables_used": [
+    "action_url"
+   ],
+   "cta_label": "Accept invitation",
+   "cta_destination": "{{action_url}}"
+  },
+  {
+   "template_key": "measurement_request",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Questionnaires",
+   "audience": "family",
+   "trigger": "measurement_requests insert, respondent = parent (private.queue_measurement_request_communication)",
+   "recipient": "Parent or carer",
+   "mandatory": false,
+   "subject": "A questionnaire is ready for you",
+   "preview_text": "Please complete it by {{due_date}}. It usually takes a few minutes.",
+   "variables_required": [
+    "action_url",
+    "due_date"
+   ],
+   "variables_optional": [],
+   "variables_used": [
+    "action_url",
+    "due_date"
+   ],
+   "cta_label": "Start questionnaire",
+   "cta_destination": "{{action_url}}"
+  },
+  {
+   "template_key": "measurement_reminder_upcoming",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Questionnaires",
+   "audience": "family",
+   "trigger": "public.schedule_due_communications, request due within the upcoming window",
+   "recipient": "Parent or carer with an open request",
+   "mandatory": false,
+   "subject": "Reminder: your questionnaire is due {{due_date}}",
+   "preview_text": "A quick reminder. It's still waiting for you in Monitor.",
+   "variables_required": [
+    "action_url",
+    "due_date"
+   ],
+   "variables_optional": [],
+   "variables_used": [
+    "action_url",
+    "due_date"
+   ],
+   "cta_label": "Open questionnaire",
+   "cta_destination": "{{action_url}}"
+  },
+  {
+   "template_key": "measurement_reminder_overdue",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Questionnaires",
+   "audience": "family",
+   "trigger": "public.schedule_due_communications, request past its due date",
+   "recipient": "Parent or carer with an overdue request",
+   "mandatory": false,
+   "subject": "Your questionnaire is still waiting",
+   "preview_text": "You can still complete it, or let your care team know if it's no longer needed.",
+   "variables_required": [
+    "action_url"
+   ],
+   "variables_optional": [
+    "due_date"
+   ],
+   "variables_used": [
+    "action_url"
+   ],
+   "cta_label": "Open questionnaire",
+   "cta_destination": "{{action_url}}"
+  },
+  {
+   "template_key": "clinical_review_reminder",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Reviews",
+   "audience": "family",
+   "trigger": "public.schedule_due_communications, upcoming next_review_date",
+   "recipient": "Parent or carer",
+   "mandatory": false,
+   "subject": "Your child's review is coming up on {{review_date}}",
+   "preview_text": "Anything to do before the appointment is waiting in Monitor.",
+   "variables_required": [
+    "action_url",
+    "review_date"
+   ],
+   "variables_optional": [],
+   "variables_used": [
+    "action_url",
+    "review_date"
+   ],
+   "cta_label": "Open Monitor",
+   "cta_destination": "{{action_url}}"
+  },
+  {
+   "template_key": "family_summary_available",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Reports",
+   "audience": "family",
+   "trigger": "Clinician explicitly shares an approved Family Review Summary with notification (public.share_family_review_report)",
+   "recipient": "Parent or carer on the care team",
+   "mandatory": false,
+   "subject": "Your review summary is ready",
+   "preview_text": "Your clinician has shared a summary of your child's recent review.",
+   "variables_required": [
+    "action_url"
+   ],
+   "variables_optional": [],
+   "variables_used": [
+    "action_url"
+   ],
+   "cta_label": "Read summary",
+   "cta_destination": "{{action_url}}"
+  },
+  {
+   "template_key": "teacher_questionnaire_invitation",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Questionnaires",
+   "audience": "teacher",
+   "trigger": "measurement_requests insert, respondent = teacher",
+   "recipient": "Invited teacher (no account)",
+   "mandatory": true,
+   "subject": "A short questionnaire about a student",
+   "preview_text": "A secure link, no account needed. It usually takes a few minutes.",
+   "variables_required": [
+    "action_url"
+   ],
+   "variables_optional": [
+    "due_date"
+   ],
+   "variables_used": [
+    "action_url",
+    "due_date"
+   ],
+   "cta_label": "Open questionnaire",
+   "cta_destination": "{{action_url}}"
+  },
+  {
+   "template_key": "child_participation_invitation",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Questionnaires",
+   "audience": "child",
+   "trigger": "measurement_requests insert, respondent = child",
+   "recipient": "Child or young person, usually through a parent or carer",
+   "mandatory": true,
+   "subject": "Something for you to fill in",
+   "preview_text": "A few questions about how things are going for you.",
+   "variables_required": [],
+   "variables_optional": [
+    "due_date"
+   ],
+   "variables_used": [],
+   "cta_label": null,
+   "cta_destination": null
+  },
+  {
+   "template_key": "password_recovery",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Security",
+   "audience": "account",
+   "trigger": "Supabase Auth recovery (resetPasswordForEmail). Application template retained for parity",
+   "recipient": "Account holder who requested a reset",
+   "mandatory": true,
+   "subject": "Reset your Threadline password",
+   "preview_text": "Use the secure link to choose a new password. It expires soon.",
+   "variables_required": [
+    "action_url"
+   ],
+   "variables_optional": [],
+   "variables_used": [
+    "action_url"
+   ],
+   "cta_label": "Choose a new password",
+   "cta_destination": "{{action_url}}"
+  },
+  {
+   "template_key": "email_verification",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Security",
+   "audience": "account",
+   "trigger": "Supabase Auth confirmation (signUp and resend). Application template retained for parity",
+   "recipient": "New account holder",
+   "mandatory": true,
+   "subject": "Confirm your email address",
+   "preview_text": "One quick step to finish setting up your Threadline account.",
+   "variables_required": [
+    "action_url"
+   ],
+   "variables_optional": [],
+   "variables_used": [
+    "action_url"
+   ],
+   "cta_label": "Confirm email",
+   "cta_destination": "{{action_url}}"
+  },
+  {
+   "template_key": "account_security_notice",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Security",
+   "audience": "account",
+   "trigger": "Care relationship revoked (public.revoke_patient_relationship); account closure resolved (public.resolve_account_closure_request)",
+   "recipient": "Affected account holder",
+   "mandatory": true,
+   "subject": "A change to your Threadline account",
+   "preview_text": "Sign in directly to check it. Contact us if you don't recognise it.",
+   "variables_required": [],
+   "variables_optional": [],
+   "variables_used": [],
+   "cta_label": null,
+   "cta_destination": null
+  },
+  {
+   "template_key": "account_closure_requested",
+   "channel": "email",
+   "proposed_version": 2,
+   "group": "Security",
+   "audience": "account",
+   "trigger": "public.request_account_closure",
+   "recipient": "Account holder who requested closure",
+   "mandatory": true,
+   "subject": "We've received your request to close your account",
+   "preview_text": "Nothing changes until it's reviewed. We'll let you know the outcome.",
+   "variables_required": [],
+   "variables_optional": [],
+   "variables_used": [],
+   "cta_label": null,
+   "cta_destination": null
+  }
+ ],
+ "sms": [
+  {
+   "template_key": "family_invitation",
+   "channel": "sms",
+   "proposed_version": 2,
+   "proposed_text": "Threadline: Your child's care team has invited you to Monitor. Check your email for the secure link. Please don't reply to this message.",
+   "current_text": "Threadline: You have a secure invitation. Open the link sent by your care team. Do not reply with clinical information.",
+   "variables": "",
+   "length_iso_date": 136,
+   "length_short_date": 136,
+   "length_longest_long_date": 136,
+   "current_length_iso": 119,
+   "encoding": "GSM-7",
+   "units": 1,
+   "contains_link": "no (domain only, no token)"
+  },
+  {
+   "template_key": "teacher_questionnaire_invitation",
+   "channel": "sms",
+   "proposed_version": 2,
+   "proposed_text": "Threadline: A short questionnaire about a student is waiting. Please use the secure link from the family or school. Don't reply here.",
+   "current_text": "Threadline: A secure questionnaire is ready. Use the scoped link provided. Do not reply with student information.",
+   "variables": "",
+   "length_iso_date": 133,
+   "length_short_date": 133,
+   "length_longest_long_date": 133,
+   "current_length_iso": 113,
+   "encoding": "GSM-7",
+   "units": 1,
+   "contains_link": "no (domain only, no token)"
+  },
+  {
+   "template_key": "measurement_request",
+   "channel": "sms",
+   "proposed_version": 2,
+   "proposed_text": "Threadline: A questionnaire is ready for you, due {{due_date}}. Sign in at monitor.threadline.com.au to start. Please don't reply.",
+   "current_text": "Threadline: A questionnaire is ready and due {{due_date}}. Sign in or use your secure scoped link.",
+   "variables": "due_date",
+   "length_iso_date": 128,
+   "length_short_date": 128,
+   "length_longest_long_date": 139,
+   "current_length_iso": 96,
+   "encoding": "GSM-7",
+   "units": 1,
+   "contains_link": "no (domain only, no token)"
+  },
+  {
+   "template_key": "measurement_reminder_upcoming",
+   "channel": "sms",
+   "proposed_version": 2,
+   "proposed_text": "Threadline reminder: Your questionnaire is due {{due_date}}. Sign in at monitor.threadline.com.au to continue. Please don't reply.",
+   "current_text": "Threadline reminder: A questionnaire is due {{due_date}}. Open Monitor securely to continue.",
+   "variables": "due_date",
+   "length_iso_date": 128,
+   "length_short_date": 128,
+   "length_longest_long_date": 139,
+   "current_length_iso": 90,
+   "encoding": "GSM-7",
+   "units": 1,
+   "contains_link": "no (domain only, no token)"
+  },
+  {
+   "template_key": "measurement_reminder_overdue",
+   "channel": "sms",
+   "proposed_version": 2,
+   "proposed_text": "Threadline reminder: Your questionnaire is still waiting. Sign in at monitor.threadline.com.au, or tell your care team if it's not needed.",
+   "current_text": "Threadline reminder: A questionnaire is overdue. Open Monitor securely or contact the care team.",
+   "variables": "",
+   "length_iso_date": 138,
+   "length_short_date": 138,
+   "length_longest_long_date": 138,
+   "current_length_iso": 96,
+   "encoding": "GSM-7",
+   "units": 1,
+   "contains_link": "no (domain only, no token)"
+  },
+  {
+   "template_key": "clinical_review_reminder",
+   "channel": "sms",
+   "proposed_version": 2,
+   "proposed_text": "Threadline: Your child's review is on {{review_date}}. Anything to do beforehand is in Monitor at monitor.threadline.com.au. Please don't reply.",
+   "current_text": "Threadline reminder: A review is scheduled for {{review_date}}. Open Monitor for preparation tasks.",
+   "variables": "review_date",
+   "length_iso_date": 139,
+   "length_short_date": 139,
+   "length_longest_long_date": 150,
+   "current_length_iso": 94,
+   "encoding": "GSM-7",
+   "units": 1,
+   "contains_link": "no (domain only, no token)"
+  },
+  {
+   "template_key": "family_summary_available",
+   "channel": "sms",
+   "proposed_version": 2,
+   "proposed_text": "Threadline: Your clinician has shared a review summary with you. Sign in at monitor.threadline.com.au to read it. Please don't reply.",
+   "current_text": "Threadline: A review summary has been shared with your account. Sign in securely to view it.",
+   "variables": "",
+   "length_iso_date": 133,
+   "length_short_date": 133,
+   "length_longest_long_date": 133,
+   "current_length_iso": 92,
+   "encoding": "GSM-7",
+   "units": 1,
+   "contains_link": "no (domain only, no token)"
+  },
+  {
+   "template_key": "account_security_notice",
+   "channel": "sms",
+   "proposed_version": 2,
+   "proposed_text": "Threadline: A change was made to your account. Sign in directly at monitor.threadline.com.au to check it, or contact support if it wasn't you.",
+   "current_text": "Threadline security notice: Review the recent account change by signing in directly or contact support.",
+   "variables": "",
+   "length_iso_date": 142,
+   "length_short_date": 142,
+   "length_longest_long_date": 142,
+   "current_length_iso": 103,
+   "encoding": "GSM-7",
+   "units": 1,
+   "contains_link": "no (domain only, no token)"
+  }
+ ]
+}

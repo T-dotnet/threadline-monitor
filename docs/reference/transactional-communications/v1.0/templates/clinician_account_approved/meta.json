@@ -1,0 +1,24 @@
+{
+ "template_key": "clinician_account_approved",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Account",
+ "audience": "clinician",
+ "trigger": "profiles.status changes to approved for a clinician",
+ "recipient": "Approved clinician",
+ "mandatory": true,
+ "subject": "Your Threadline Monitor access is ready",
+ "preview_text": "You can now sign in and see the children in your care.",
+ "variables_required": [
+  "action_url"
+ ],
+ "variables_optional": [
+  "display_name"
+ ],
+ "variables_used": [
+  "action_url",
+  "display_name"
+ ],
+ "cta_label": "Open Monitor",
+ "cta_destination": "{{action_url}}"
+}

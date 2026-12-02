@@ -1,0 +1,48 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "threadline-monitor-private",
+  "account_id": "1367e2037a7acf5f4335cdba64187c2d",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "rules": [{ "type": "Text", "globs": ["**/*.csv", "**/*.csv?raw"], "fallthrough": true }],
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "DEMO_ACCESS_ENABLED": "true",
+    "DEMO_ACCESS_VERSION": "phase3-20261126",
+    "DEMO_SESSION_HOURS": "24",
+    "COMMUNICATION_MODE": "restricted_test",
+    "APPLICATION_ORIGIN": "https://monitor.threadline.com.au",
+    "THREAD_SYNC_ENABLED": "true",
+    "THREAD_DOCUMENT_MODE": "synthetic_only",
+    "THREAD_SCAN_ADAPTER": "synthetic-eicar-v1"
+  },
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "observability": { "enabled": false, "logs": { "enabled": false, "invocation_logs": false }, "traces": { "enabled": false } },
+  "durable_objects": { "bindings": [{ "name": "DEMO_RATE_LIMITER", "class_name": "DemoRateLimiter" }] },
+  "migrations": [{ "tag": "monitor-demo-rate-limit-v1", "new_sqlite_classes": ["DemoRateLimiter"] }],
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": true }
+  ,"env": {
+    "integration": {
+      "name": "threadline-monitor-integration",
+      "workers_dev": true,
+      "preview_urls": false,
+      "triggers": { "crons": [] },
+      "durable_objects": { "bindings": [{ "name": "DEMO_RATE_LIMITER", "class_name": "DemoRateLimiter" }] },
+      "migrations": [{ "tag": "monitor-demo-rate-limit-v1", "new_sqlite_classes": ["DemoRateLimiter"] }],
+      "vars": {
+        "DEMO_ACCESS_ENABLED": "true",
+        "DEMO_ACCESS_VERSION": "navigator-integration-20261128",
+        "DEMO_SESSION_HOURS": "24",
+        "COMMUNICATION_MODE": "synthetic_only",
+        "APPLICATION_ORIGIN": "https://threadline-monitor-integration.oliver-136.workers.dev",
+        "THREAD_SYNC_ENABLED": "false",
+        "THREAD_DOCUMENT_MODE": "synthetic_only",
+        "THREAD_SCAN_ADAPTER": "synthetic-eicar-v1",
+        "NAVIGATOR_IMPORT_ENABLED": "true",
+        "NAVIGATOR_CLINIC_NAME": "Threadline synthetic integration clinic"
+      }
+    }
+  }
+}

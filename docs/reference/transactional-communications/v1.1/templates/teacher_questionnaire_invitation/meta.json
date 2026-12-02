@@ -1,0 +1,9 @@
+{
+  "template_key": "teacher_questionnaire_invitation",
+  "proposed_version": 3,
+  "audience": "teacher",
+  "mandatory": true,
+  "subject": "A short questionnaire about a student",
+  "preview_text": "Use the secure link to share your observations.",
+  "safety_message": true
+}

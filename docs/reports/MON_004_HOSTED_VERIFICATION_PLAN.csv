@@ -1,0 +1,82 @@
+id,stage,role,fixture,verification,expected_result,evidence_required,predeployment_status
+HV01,Environment,Operator,Isolated target,"Confirm Supabase organisation project reference and Sydney region","Target is the retained isolated Monitor project and not primary","Masked identifiers and region screenshot",Not executed
+HV02,Environment,Operator,Isolated target,"Confirm Cloudflare environment and Worker name","Target is integration and Worker is threadline-monitor-integration","Configuration output without secrets",Not executed
+HV03,Environment,Anonymous,Private gate,"Request application without gate credential","HTTP 401 or private gate; application content unavailable","Response headers",Not executed
+HV04,Environment,Anonymous,No index,"Inspect robots.txt and response headers","Indexing blocked","robots.txt and headers",Not executed
+HV05,Environment,Operator,Synthetic boundary,"Inspect patient and account classification","All test records are synthetic","Read-only inventory",Not executed
+HV06,Environment,Operator,Communications,"Inspect Worker and database communication settings","Synthetic-only and no external dispatch","Masked configuration record",Not executed
+HV07,Environment,Operator,Cost boundary,"Inspect current plan and projected action","No incremental charge is required","Billing-plan confirmation",Not executed
+HV08,Environment,Operator,Primary preservation,"Record primary Worker and database versions before work","Primary identifiers remain unchanged throughout","Before and after comparison",Not executed
+HV09,Migration,Operator,Backup,"Create encrypted logical backup and manifests","Backup and checksums recorded outside Git","Backup verification record",Not executed
+HV10,Migration,Operator,Restore,"Restore backup to disposable database","Restore passes row-count schema and artifact checks","Restoration report",Not executed
+HV11,Migration,Database,History,"Compare hosted migration history to repository","Exact expected pre-MON-004 sequence","Migration list",Not executed
+HV12,Migration,Database,00100,"Apply measurement-plan confirmation migration","Migration succeeds once","Migration log",Not executed
+HV13,Migration,Database,00100 privileges,"Inspect confirm_measurement_plan privileges","Public and anon denied; authenticated execute only","Privilege query",Not executed
+HV14,Migration,Database,00200,"Apply message-read migration","Migration succeeds once and RLS is enabled","Migration and RLS query",Not executed
+HV15,Migration,Database,00200 privileges,"Inspect table and function privileges","Direct writes denied; patient-scoped select and governed RPC only","Privilege query",Not executed
+HV16,Migration,Database,00300,"Apply goal-lifecycle migration","Migration succeeds once; immutable trigger active","Migration and trigger query",Not executed
+HV17,Migration,Database,Cumulative pgTAP,"Run all database suites","All suites and assertions pass","pgTAP output",Not executed
+HV18,Access,Anonymous,App routes,"Open protected application route","Private gate prevents application access","Browser capture",Not executed
+HV19,Access,Unapproved clinician,Approved QA account,"Sign in before administrative approval","Clinical workspace denied","Browser and audit record",Not executed
+HV20,Access,Approved clinician,Reviewer A,"Sign in after approval","Clinician workspace available","Browser capture",Not executed
+HV21,Access,Family,Reviewer A family,"Sign in with paired family account","Family workspace available","Browser capture",Not executed
+HV22,Access,Administrator,Synthetic admin,"Open administration routes","Admin access succeeds","Browser capture",Not executed
+HV23,Access,Clinician,Family route,"Attempt family-only context","Role boundary enforced","Browser result",Not executed
+HV24,Access,Family,Clinician route,"Attempt clinician patient-management route","Role boundary enforced","Browser result",Not executed
+HV25,Access,Clinician,Reviewer B Anika,"Reviewer A requests reviewer B patient","Denied by patient-scoped access","HTTP or RLS result",Not executed
+HV26,Access,Family,Shared reference,"Paired family requests curated reference patient","Denied","HTTP or RLS result",Not executed
+HV27,Clinician home,Clinician,No clients,"Open home with zero accessible clients","Truthful empty state and no fabricated actions","Desktop screenshot",Not executed
+HV28,Clinician home,Clinician,One client,"Open home with one client","One row and correct priority group","Desktop screenshot",Not executed
+HV29,Clinician home,Clinician,Fifty clients,"Open home with fifty clients","Each action group capped at seven and remains usable","Desktop screenshot and timing",Not executed
+HV30,Clinician home,Clinician,Ready,"Inspect Ready group","Only actionable clients appear and labels reflect stored state","Data-to-UI comparison",Not executed
+HV31,Clinician home,Clinician,Waiting,"Inspect Waiting on others group","Pending external contribution state is accurate","Data-to-UI comparison",Not executed
+HV32,Clinician home,Clinician,Coming up,"Inspect Coming up group","Three nearest stored review dates appear","Data-to-UI comparison",Not executed
+HV33,Clinician home,Clinician,Physical due,"Inspect physical-check action","Existing monitoring rules determine due state","Rule and UI comparison",Not executed
+HV34,Clinician home,Clinician,No stored review date,"Inspect client with null next_review_date","No inferred review date is shown","Browser capture",Not executed
+HV35,Clinician home,Clinician,Stored review date,"Inspect client with next_review_date","Exact stored date is shown","Database and browser capture",Not executed
+HV36,Clinician home,Clinician,Keyboard,"Traverse home controls by keyboard","Logical order and visible focus","Keyboard record",Not executed
+HV37,Clinician home,Clinician,Responsive,"Open at 1440 1000 390 and 320 pixels","No horizontal page overflow or lost action","Screenshots and measurements",Not executed
+HV38,Patient workspace,Clinician,Multi-period patient,"Open patient","Overview Care Evidence Story and Sharing are available","Desktop screenshot",Not executed
+HV39,Patient workspace,Clinician,Overview,"Inspect Now Next Later","Content matches current stored state and priority","Data-to-UI comparison",Not executed
+HV40,Patient workspace,Clinician,Latest,"Inspect Latest section","Latest contributions retain source and date","Browser capture",Not executed
+HV41,Patient workspace,Clinician,Perspectives,"Inspect parent and teacher contributions","Informants remain distinct","Browser capture",Not executed
+HV42,Patient workspace,Clinician,Thread strip,"Open multi-period record","Thread strip appears","Browser capture",Not executed
+HV43,Patient workspace,Clinician,Single-period record,"Open single-period record","Thread strip is absent","Browser capture",Not executed
+HV44,Patient workspace,Clinician,Evidence,"Open imported evidence","Historical source dates informants and provenance remain available","Browser and source comparison",Not executed
+HV45,Patient workspace,Clinician,Story,"Open long Story history","Progressive disclosure preserves earlier chapters","Full-page capture",Not executed
+HV46,Patient workspace,Clinician,Sharing,"Inspect access and sharing","Existing permissions and teacher visibility are unchanged","Role comparison",Not executed
+HV47,Patient workspace,Clinician,Restricted family content,"Compare clinician and family views","Withheld content is not exposed","Paired captures",Not executed
+HV48,Patient workspace,Clinician,Accessibility,"Run axe keyboard zoom and screen-reader sample","No serious automated issue and manual controls remain operable","Accessibility record",Not executed
+HV49,Active care,Clinician,Record menu,"Open every record sheet","Treatment side effect physical clinical intervention observation and goal sheets open","Browser captures",Not executed
+HV50,Active care,Clinician,Successful save,"Submit a dedicated QA record","Persisted once with truthful success feedback and audit","Database and browser evidence",Not executed
+HV51,Active care,Clinician,Failed save,"Inject controlled failure","Fields remain populated and Not saved recovery message appears","Browser recording",Not executed
+HV52,Active care,Clinician,Duplicate treatment change,"Submit identical Changed event","Rejected without duplicate history","Database and UI evidence",Not executed
+HV53,Measurement plan,Clinician,No stage,"Attempt confirmation without stage","Blocked before write","Browser and row-count evidence",Not executed
+HV54,Measurement plan,Clinician,Valid stage,"Confirm plan","Plan version and items commit atomically with audit","Transaction evidence",Not executed
+HV55,Measurement plan,Clinician,Concurrent confirmation,"Submit two confirmations","One succeeds and one receives controlled duplicate failure","Concurrency result",Not executed
+HV56,Measurement plan,Clinician,Request suppression,"Inspect confirmation side effects","No measurement request or communication is issued","Database counts",Not executed
+HV57,Clinical review,Clinician,Dynamic seven-step,"Open configured review","Seven configured sections render","Browser capture",Not executed
+HV58,Clinical review,Clinician,Dynamic eight-step,"Open alternate configuration","Eight configured sections render","Browser capture",Not executed
+HV59,Clinical review,Clinician,Unknown section,"Open configuration with unknown key","Safe fallback renders without data loss","Browser capture",Not executed
+HV60,Clinical review,Clinician,Unopened sections,"Attempt completion with unopened facts","Unopened section list is disclosed","Browser capture",Not executed
+HV61,Clinical review,Clinician,Draft,"Save draft and inspect family account","Draft is isolated and not shared","Paired role evidence",Not executed
+HV62,Reports,Clinician,Approved artifact,"Approve dedicated QA review","Existing versioning provenance and approval path operate","Artifact and audit evidence",Not executed
+HV63,Reports,Family,Approved artifact,"Share approved family summary","Only approved artifact is accessible and bytes match recorded checksum","Downloaded checksum",Not executed
+HV64,Family home,Family,Independent care,"Open independent Anika","Independent monitoring wording is accurate","Mobile screenshot",Not executed
+HV65,Family home,Family,Connected care,"Activate clinician relationship and reopen","Clinician name and care state derive from active relationship","Database and mobile capture",Not executed
+HV66,Family home,Family,Today,"Inspect primary action","Most relevant incomplete action appears without duplication","Mobile screenshot",Not executed
+HV67,Family home,Family,Goals,"Inspect active paused achieved and closed goals","Current and Earlier goals are separated correctly","Mobile screenshot",Not executed
+HV68,Family home,Family,Story,"Open earlier chapters","History remains accessible through progressive disclosure","Mobile full-page capture",Not executed
+HV69,Family home,Family,Message read,"Mark thread read twice","Read-through advances once and duplicate audit is prevented","Database and UI evidence",Not executed
+HV70,Family home,Family,New message,"Add later QA message then reopen","Unread state returns and advances to latest entry only","Database and UI evidence",Not executed
+HV71,Family home,Family,Teacher result,"Inspect authorised teacher contribution","Existing authorised visibility is retained without expanding access","Role comparison",Not executed
+HV72,Goals,Clinician,Legacy count,"Open existing count progress","Value and unit render correctly","Browser capture",Not executed
+HV73,Goals,Family,Numeric progress,"Record decimal numeric update","Structured numeric value persists and renders with unit","Database and browser evidence",Not executed
+HV74,Goals,Clinician,Unknown value shape,"Open imported unknown shape","Dated attributed fallback appears","Browser capture",Not executed
+HV75,Goals,Clinician,Lifecycle,"Run active paused active achieved active closed active transitions","Only permitted transitions succeed with monotonic immutable events","Database and UI evidence",Not executed
+HV76,Goals,Family,Concurrent lifecycle,"Submit conflicting transitions","Row lock serialises; one controlled result per transition state","Concurrency evidence",Not executed
+HV77,Provisioning,Operator,Reviewer A and B,"Run provisioning test plan","Separate clinician family practice and Anika workspace pairs created","Masked provisioning results",Not executed
+HV78,Provisioning,Clinician,Curated reference write,"Attempt write to shared reference","Denied and shared record unchanged","RLS result and checksum",Not executed
+HV79,Provisioning,Operator,Workspace reset,"Reset reviewer A","Old access revoked new workspace active history retained reviewer B unchanged","Masked reset evidence",Not executed
+HV80,Rollback,Operator,Feature flag off,"Deploy retained flag-off build after flag-on verification","Pre-MON-004 interface returns while data remains intact","Browser and row-count evidence",Not executed
+HV81,Rollback,Database,Forward containment,"Rehearse privilege revocation on restored disposable copy","RPC writes stop; plans receipts goal events and audits remain preserved","Disposable containment report",Not executed

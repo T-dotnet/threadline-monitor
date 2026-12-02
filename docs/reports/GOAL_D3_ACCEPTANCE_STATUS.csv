@@ -1,0 +1,63 @@
+Scenario,Pathway,Final technical acceptance,Current evidence,Outstanding
+D3-AT-01,A,Not passed,"Contracts and source invitation foundation only",Navigator review and actual journey
+D3-AT-02,A,Not passed,"Source-attribution contract only",Navigator result display
+D3-AT-03,B,"Passed using actual applications","Actual SNAP-5 and Monitor family-authorised journey persisted response-only evidence and repeat sync prevented duplicates","Product owner acceptance and authoritative instrument release"
+D3-AT-04,B,"Passed using actual applications","Actual Monitor request, concurrent SNAP-5 family redemption, connection fulfilment and clinician-review state passed","Product owner acceptance and authoritative instrument release"
+D3-AT-05,C,Not passed,"Selected-item enforcement implemented locally",Navigator source and actual journey
+D3-AT-06,All,Not passed,"SNAP-5 native PostgreSQL expiry revoke supersede and replay passed",Genuine configured application journey
+D3-AT-07,All,Not passed,"SNAP-5 native PostgreSQL concurrent redemption left one issued deterministic invitation",Navigator flow and genuine configured application journey
+D3-AT-08,All,Not passed,"Deterministic establishment idempotency implemented",Interrupted cross-product execution
+D3-AT-09,C,Not passed,"Monitor puller implemented",Navigator outbox
+D3-AT-10,A+B,Not passed,"Independent receiver outbox entries implemented",Navigator and actual dual journey
+D3-AT-11,All,Not passed,"Submitted-only source and released-only receiver checks",Cross-product execution
+D3-AT-12,All,Not passed,"SNAP-5 approve-each UI and native database approval passed",Genuine source-to-receiver journey and Navigator source
+D3-AT-13,All,Not passed,"Native database narrowing expansion and three immutable versions passed",Genuine configured application journey and Navigator
+D3-AT-14,All,Not passed,"Selected-item receiver enforcement",Source item-selection UI
+D3-AT-15,All,Not passed,"Durable inbox and no-purge outbox",Outage execution
+D3-AT-16,All,Not passed,"Lease expiry and idempotency implemented",Process interruption execution
+D3-AT-17,All,Not passed,"Retry and dead letter implemented",Hosted failure execution
+D3-AT-18,All,Not passed,"HMAC tests plus durable native nonce accept-once replay rejection passed",Provisioned wrong-credential and cross-direction execution
+D3-AT-19,B+A+C,Not passed,"Origin deduplication unit tested",Navigator relay and three paths
+D3-AT-20,All,Not passed,"Replay prevention unit tested",Database execution
+D3-AT-21,C,Not passed,"Actual synthetic PDF validation and authenticated byte-equal private download passed",Navigator source bytes and configured transfer
+D3-AT-22,C,Not passed,"Actual synthetic hash and PDF MIME tamper rejection passed",Configured corrupt source transfer and cleanup
+D3-AT-23,C,Not passed,"Restricted-content refusal implemented",Navigator negative journey
+D3-AT-24,C,Not passed,"Size and MIME boundaries implemented",Actual boundary transfer
+D3-AT-25,All,Not passed,"Receiver supersession tested and SNAP-5 correction explicitly unsupported",Navigator source correction producer
+D3-AT-26,A+C,Not passed,"Withdrawal control model implemented",Navigator relay propagation
+D3-AT-27,All,Not passed,"Source disconnect cancellation implemented",Cross-product notification
+D3-AT-28,All,Not passed,"Receiver remote revoke retry implemented",Cross-product notification
+D3-AT-29,All,Not passed,"Authority-loss suspension implemented",Authority execution
+D3-AT-30,All,Not passed,"Fetch and commit checks implemented",Distributed race execution
+D3-AT-31,All,Not passed,"Material mismatch refusal implemented",Identity journey
+D3-AT-32,B+C,Not passed,"Clinician resolution RPC implemented",Database and UI journey
+D3-AT-33,All,Not passed,"Identity-change state implemented",Source production and journey
+D3-AT-34,All,Not passed,"Link and cross-route checks implemented",Database execution
+D3-AT-35,All,Not passed,"Default-deny permissions implemented",Permission matrix execution
+D3-AT-36,B+C,Not passed,"Compatibility refusal unit tested",Actual negative journey
+D3-AT-37,All,Not passed,"Monitor and SNAP-5 UI plus accessibility foundations implemented",Navigator UI and formal review
+D3-AT-38,All,Not passed,"Activity schemas migrated locally and grant approval withdrawal events executed",Visible configured application and redaction review
+D3-AT-39,All,Not passed,"Independent boundaries retained",Cross-product isolation test
+D3-AT-40,All,Not passed,"No end-to-end execution",Three configured applications
+D3-AT-41,B+C,Not passed,"Family-independent state supported",Clinician-join journey
+D3-AT-42,B+C,Not passed,"Monitor request preview and SNAP-5 current-family redemption implemented and database-tested",Signed configured application journey and Navigator direction
+D3-AT-43,All,Not passed,"Request grants no access and current child authority is database-tested",Cross-product bypass tests and Navigator direction
+D3-AT-44,B,"Blocked by instrument permissions","Actual provisional evidence lacks an approved scoring method and compatibility metadata; confirmation correctly failed","Authoritative definition, licence, scoring and clinical approval"
+D3-AT-45,B,"Passed using actual applications","Actual Monitor refused provisional unscored evidence and retained not_baseline","Product owner acceptance"
+D3-AT-46,All,Not passed,"No entitlement dependency introduced",Navigator and actual journey
+D3-AT-47,A,Not passed,"Source result contract only",Navigator report implementation
+D3-AT-48,A,Not passed,"Navigator architecture inspected",Byte-identity regression
+D3-AT-49,A,Not passed,"Permission fallback specified",Navigator execution
+D3-AT-50,A,Not passed,"Prior-release immutability retained",Navigator execution
+D3-AT-51,A+C,Not passed,"Onward refusal implemented",Navigator relay
+D3-AT-52,A+C,Not passed,"Withdrawal model implemented",Navigator propagation
+D3-AT-53,All,Not passed,"Fresh recheck implemented",Distributed race execution
+D3-AT-54,All,Not passed,"Unreachable source retains retry",Outage execution
+D3-AT-55,All,Not passed,"Connection lock and checks implemented",Concurrent execution
+D3-AT-56,All,Not passed,"Paged pull and manifest reconciliation implemented",45-day execution
+D3-AT-57,All,Not passed,"Gap reconciliation unit tested",Database and source execution
+D3-AT-58,All,Not passed,"Reasoned dead-letter abandonment implemented",Administrative journey
+D3-AT-59,C,Not passed,"Real documents fail closed",Actual negative transfer
+D3-AT-60,C,Not passed,"Actual clean synthetic PDF and EICAR rejection passed at adapter boundary",Configured Navigator transfer and security approval
+D3-AT-61,All,Not passed,"Monitor and SNAP-5 copy implemented",Navigator and design review
+D3-AT-62,All,Not passed,"Independent entry preserved",Three product journeys

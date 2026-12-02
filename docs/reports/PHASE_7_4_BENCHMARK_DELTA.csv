@@ -1,0 +1,4 @@
+requirement_id,previous_status,phase_7_4_status,evidence,note
+10.07,Partial,Verified,"Versioned authenticated policy acceptance gate; append-only purpose-specific consent events; family authority declarations; teacher and child participation acknowledgements","Production wording and specialist review remain separate release gates"
+13.07,Not started,Partial,"Account closure request workflow; relationship revocation; structured patient export; Phase 7.4 retention and offboarding reconciliation","Production retention schedule, portability scope and service levels remain unresolved"
+13.16,Not started,Partial,"Support and escalation runbooks reconciled with privacy, breach, licensing and verification categories","Named owners, service levels and staffed production process remain unresolved"

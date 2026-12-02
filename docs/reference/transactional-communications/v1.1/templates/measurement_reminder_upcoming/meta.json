@@ -1,0 +1,9 @@
+{
+  "template_key": "measurement_reminder_upcoming",
+  "proposed_version": 3,
+  "audience": "family",
+  "mandatory": false,
+  "subject": "Reminder: your questionnaire is due {{due_date}}",
+  "preview_text": "Your questionnaire is still waiting for you.",
+  "safety_message": true
+}

@@ -1,0 +1,14 @@
+Your access is ready
+
+Hello {{display_name}},
+
+Your Threadline Monitor access has been approved. You can now sign in and see the children whose care teams you belong to.
+
+Open Monitor: {{action_url}}
+
+Access approval confirms access to Monitor only. It is not a check of professional registration.
+
+Threadline Monitor is not an emergency or continuously monitored service.
+
+Threadline Monitor
+Need help? support@threadline.com.au

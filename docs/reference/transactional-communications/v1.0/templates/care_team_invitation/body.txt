@@ -1,0 +1,14 @@
+You've been invited to a care team
+
+A lead clinician has invited you to join a child's care team in Threadline Monitor.
+
+Sign in with this email address to see who invited you and to accept or decline. You'll only see the child's record once you accept.
+
+Review invitation: {{action_url}}
+
+Secure link. This invitation is for this email address only and expires. If it has expired, ask the lead clinician to send a new one.
+
+Threadline Monitor is not an emergency or continuously monitored service.
+
+Threadline Monitor
+Need help? support@threadline.com.au

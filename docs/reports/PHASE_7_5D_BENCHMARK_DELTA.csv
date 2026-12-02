@@ -1,0 +1,10 @@
+ID,Feature,Previous status,Phase 7.5D status,Reason
+03.04,Teacher ADHD measure,Verified,Verified,"Persistent scoped teacher identity, current notice, expiry and revocation are now behaviourally verified."
+03.20,Separate informants,Verified,Verified,"Individual rater identity is now an explicit compatibility dimension in database, application and reports."
+04.04,Remote teacher questionnaires,Verified,Verified,"The real scoped service workflow persists and rejects missing authority, expired links and revoked links."
+07.03,Informant-separated trends,Verified,Verified,"Same teacher repeats join; different teachers and incompatible versions remain separate."
+09.06,Versioned approved report,Verified,Verified,"The prior evidence gap was closed by atomic immutable PDF artifact binding and retrieval."
+09.16,Structured exports,Verified,Verified,"Requester-specific grant enforcement and teacher filtering now have behavioural database tests."
+10.07,Consent for information exchange,Verified,Verified,"Consent actors, missing care-team consent and future-operation withdrawal controls now fail closed."
+12.03,Missed review tracking,Not started,Verified,"The clinician home identifies persisted planned review dates that have passed and links directly to the patient."
+14.03,Measurement response rate,Not started,Verified,"Completed issued requests are shown against a tested eligible denominator."

@@ -1,0 +1,20 @@
+{
+  "schema": "threadline.monitor.uptime-monitoring-status.v1",
+  "recordedAt": "2026-11-29T00:00:00+11:00",
+  "applicationUrl": "https://monitor.threadline.com.au",
+  "healthUrl": "https://monitor.threadline.com.au/api/health",
+  "healthBehaviour": {
+    "checksRuntimeConfiguration": true,
+    "checksDatabaseReachability": true,
+    "checksSyntheticOnlyMode": true,
+    "returnsPatientData": false,
+    "returnsSecrets": false
+  },
+  "provider": "UptimeRobot free plan",
+  "requestedIntervalMinutes": 5,
+  "alertDestination": "support@threadline.com.au",
+  "activationRequestAccepted": true,
+  "activationConfirmed": false,
+  "status": "owner inbox confirmation required",
+  "recurringCostUsd": 0
+}

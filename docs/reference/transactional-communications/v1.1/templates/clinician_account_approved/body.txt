@@ -1,0 +1,11 @@
+Your access is ready
+
+Hello {{display_name}},
+
+Your access to Monitor has been approved.
+
+Approval gives access to this evaluation environment. It does not verify professional registration.
+
+Open Monitor: {{action_url}}
+
+The Threadline team

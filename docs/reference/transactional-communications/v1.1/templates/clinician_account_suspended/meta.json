@@ -1,0 +1,9 @@
+{
+  "template_key": "clinician_account_suspended",
+  "proposed_version": 3,
+  "audience": "clinician",
+  "mandatory": true,
+  "subject": "Your Threadline access has been paused",
+  "preview_text": "Please contact us if you need help.",
+  "safety_message": false
+}

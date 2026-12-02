@@ -1,0 +1,56 @@
+{
+  "schema": "threadline.monitor.expert-evaluation-approved-reports.v1",
+  "generatedAt": "2026-12-01T11:06:49.298Z",
+  "rendererVersion": "phase75f-v1",
+  "normalWorkflow": true,
+  "approvedArtifactsPersisted": true,
+  "externalDelivery": false,
+  "syntheticOnly": true,
+  "reports": [
+    {
+      "reportId": "7bab4dfc-fd4e-4b71-afb5-cf1be02f442d",
+      "title": "Clinical review report",
+      "documentType": "clinical_review",
+      "version": 1,
+      "sha256": "0c7b08d291c3e53e190f91f455662ebff96d9988c2b665bde02c961123e254b7",
+      "bytes": 78159,
+      "file": "01_Clinical_Review_Report_Noah.pdf"
+    },
+    {
+      "reportId": "6ff0bf4d-dca0-411f-92d3-c58348963344",
+      "title": "GP Progress Report",
+      "documentType": "primary_care_update",
+      "version": 2,
+      "sha256": "1fae0240f071b93d01a995db7d2610bb88f2744b9c66736397e9fa7536396d02",
+      "bytes": 78321,
+      "file": "03_GP_Progress_Report_Noah.pdf"
+    },
+    {
+      "reportId": "9a46bf27-2aae-47ae-96f0-ddf69d0b72ab",
+      "title": "Family review summary",
+      "documentType": "family_summary",
+      "version": 1,
+      "sha256": "cc43ee1250904c0f3cfe22de377be0b723dce1a93b31f05abadaa7139cf1b397",
+      "bytes": 30839,
+      "file": "02_Family_Review_Summary_Priya.pdf"
+    },
+    {
+      "reportId": "b7f18014-7b59-4316-8f03-bf8442ce5706",
+      "title": "Discharge Summary",
+      "documentType": "discharge_summary",
+      "version": 2,
+      "sha256": "5bce6aabfa0bf59afba1d82ca3a2ebd624fc39c20eff6ab707f263bf437b4ff2",
+      "bytes": 31821,
+      "file": "04_Discharge_Summary_Kai.pdf"
+    },
+    {
+      "reportId": "46a158a3-382b-4d2f-be70-e280821f0e50",
+      "title": "School Progress Summary",
+      "documentType": "school_monitoring_summary",
+      "version": 2,
+      "sha256": "ad89639ac8da6f7e94e816e713a46d22913f61b35960e8680865a346e8b9b7df",
+      "bytes": 46545,
+      "file": "05_School_Progress_Summary_Zoe.pdf"
+    }
+  ]
+}

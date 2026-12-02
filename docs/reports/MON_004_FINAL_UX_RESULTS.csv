@@ -1,0 +1,45 @@
+check_id,technical_status,human_usability_status,overall_status,hosted_observation,remaining
+SF-01,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Representative user comprehension
+SF-02,Passed,Not tested,Partial,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Hosted and human verification
+SF-03,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Exact multi-informant scenarios
+SF-04,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Language review on hosted candidate
+SF-05,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Clinician and family recognition task
+RS-01,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Human discoverability
+RS-02,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Thirty-second task
+RS-03,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Full long-record review
+RS-04,Passed,Not required,Passed,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Full hosted layout sweep
+RS-05,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Hosted copy sweep
+RS-06,Passed,Not required,Passed,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.","NVDA, 320 px and 200 percent zoom"
+RS-07,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Unfamiliar clinician and family tasks
+RS-08,Passed,Not required,Passed,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Independent design review
+ES-01,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",User comprehension
+ES-02,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Point-of-need walkthrough
+ES-03,Passed,Not required,Passed,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Hosted evidence check
+ES-04,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Exact scenario coverage
+ES-05,Passed,Not required,Passed,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Clinical review remains
+ES-06,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Hosted artifact equality
+ST-01,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Curated transition histories
+ST-02,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Complete hosted review cycle
+ST-03,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Cross-screen hosted comparison
+ST-04,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Exact Anika and Ruby fixtures
+ST-05,Passed,Not required,Passed,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Hosted regression
+CE-01,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Human access comprehension
+CE-02,Passed,Not required,Passed,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Paired family hosted provisioning
+CE-03,Passed,Not required,Passed,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Hosted integration remains separate
+CE-04,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Cross-role hosted evidence
+CE-05,Passed,Not required,Passed,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Hosted copy check
+BP-01,Passed,Not required,Passed,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Hosted visual sweep
+BP-02,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Owner claim review
+BP-03,Passed,Not required,Passed,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Governance approval not required
+BP-04,Passed,Not required,Passed,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Hosted banner check
+BP-05,Passed,Not required,Passed,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Future governance review only
+UX-01,Passed,Not tested,Partial,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Independent visual QA
+UX-02,Passed,Not tested,Partial,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Independent visual QA
+UX-03,Passed,Not tested,Partial,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.",Cross-role hosted sweep
+UX-04,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Injected browser failures
+UX-05,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Human recovery tasks
+UX-06,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Task-time evidence
+UX-07,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Full S01 to S24 fixtures
+UX-08,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Representative cognitive-accessibility testing
+UX-09,Passed,Not tested,Partial,"Supported by hosted captures, automated accessibility, service verification or unchanged governed behaviour.","Manual keyboard, screen reader, zoom and touch targets"
+UX-10,Partial,Not tested,Partial,"Relevant implementation is present, but exact state coverage, external governance or manual evidence remains incomplete.",Complete state matrix on hosted candidate

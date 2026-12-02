@@ -1,0 +1,21 @@
+{
+ "template_key": "password_recovery",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Security",
+ "audience": "account",
+ "trigger": "Supabase Auth recovery (resetPasswordForEmail). Application template retained for parity",
+ "recipient": "Account holder who requested a reset",
+ "mandatory": true,
+ "subject": "Reset your Threadline password",
+ "preview_text": "Use the secure link to choose a new password. It expires soon.",
+ "variables_required": [
+  "action_url"
+ ],
+ "variables_optional": [],
+ "variables_used": [
+  "action_url"
+ ],
+ "cta_label": "Choose a new password",
+ "cta_destination": "{{action_url}}"
+}

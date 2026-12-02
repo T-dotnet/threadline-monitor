@@ -1,0 +1,17 @@
+{
+ "template_key": "clinician_access_request",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Account",
+ "audience": "clinician",
+ "trigger": "public.submit_clinician_access_request",
+ "recipient": "Clinician who requested access",
+ "mandatory": true,
+ "subject": "We've received your Monitor access request",
+ "preview_text": "An administrator will review it and let you know.",
+ "variables_required": [],
+ "variables_optional": [],
+ "variables_used": [],
+ "cta_label": null,
+ "cta_destination": null
+}

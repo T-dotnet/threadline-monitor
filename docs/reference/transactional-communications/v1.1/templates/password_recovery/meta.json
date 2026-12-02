@@ -1,0 +1,9 @@
+{
+  "template_key": "password_recovery",
+  "proposed_version": 3,
+  "audience": "account",
+  "mandatory": true,
+  "subject": "Reset your Threadline password",
+  "preview_text": "Use the secure link to choose a new password.",
+  "safety_message": false
+}

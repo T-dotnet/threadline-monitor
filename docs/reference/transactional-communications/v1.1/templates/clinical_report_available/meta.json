@@ -1,0 +1,9 @@
+{
+  "template_key": "clinical_report_available",
+  "proposed_version": 3,
+  "audience": "clinician",
+  "mandatory": false,
+  "subject": "A report is ready in Monitor",
+  "preview_text": "Sign in to view the approved report.",
+  "safety_message": false
+}

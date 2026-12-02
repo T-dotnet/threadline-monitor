@@ -1,0 +1,27 @@
+{
+  "schema": "threadline.monitor.mon012.demonstrator-status/1.0",
+  "assessedOn": "2026-12-01",
+  "canonical": {
+    "rowCount": 269,
+    "counts": {
+      "Decision required": 1,
+      "Deferred": 6,
+      "Excluded": 33,
+      "Not started": 1,
+      "Partial": 25,
+      "Verified": 203
+    },
+    "statusDefinitionsChanged": false,
+    "scopeChanged": false
+  },
+  "demonstrator": {
+    "applicableAuthorisedFunctions": 204,
+    "functionallyCompleteAndVerified": 204,
+    "completionPercent": 100,
+    "clinicalDecisionBoundary": 10,
+    "productionHumanOrExternalBoundary": 16,
+    "approvedDeferrals": 6,
+    "approvedExclusions": 33
+  },
+  "statement": "The authorised private synthetic demonstrator is functionally complete for all applicable functions. Canonical commercial and clinical release gates remain unchanged."
+}

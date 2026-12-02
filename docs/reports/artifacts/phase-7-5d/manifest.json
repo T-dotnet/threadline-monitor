@@ -1,0 +1,18 @@
+{
+  "schema": "threadline.monitor.report-artifact-manifest.v1",
+  "syntheticOnly": true,
+  "rendererVersion": "phase75d-v1",
+  "generatedAt": "2026-11-27T07:54:19+11:00",
+  "artifacts": [
+    {
+      "file": "PRIYA_CLINICAL_REVIEW_REPORT_V2.pdf",
+      "audience": "clinician",
+      "version": 2,
+      "reportId": "c1e0079f-5320-4f44-8777-4ad956e80d2e",
+      "reviewId": "eb55550d-ea21-471f-b64e-dab0cfbfb14f",
+      "approvedOn": "2026-11-27",
+      "bytes": 29990,
+      "sha256": "DCC25A4E593749B2E6276ADCF312848D482F9A94BDADA3896CB146DAEA2013B0"
+    }
+  ]
+}

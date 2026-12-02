@@ -1,0 +1,9 @@
+A report is ready
+
+An approved report is now available in Monitor.
+
+For privacy, the report is not attached to this email.
+
+View report: {{action_url}}
+
+The Threadline team

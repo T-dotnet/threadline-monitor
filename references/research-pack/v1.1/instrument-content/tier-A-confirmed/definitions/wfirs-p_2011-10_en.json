@@ -1,0 +1,2356 @@
+{
+  "packageSchemaVersion": "1.1",
+  "identity": {
+    "familyKey": "wfirs",
+    "instrumentKey": "wfirs-p",
+    "officialName": "Weiss Functional Impairment Rating Scale - Parent Report",
+    "abbreviation": "WFIRS-P",
+    "formKey": "parent",
+    "formName": "Parent Report",
+    "officialVersion": "Version: October 2011",
+    "publicationDate": "2011-10",
+    "language": "en",
+    "locale": "",
+    "supersedesVersion": null
+  },
+  "applicability": {
+    "eligibleInformants": [
+      "parent"
+    ],
+    "minimumAge": null,
+    "maximumAge": null,
+    "intendedPurposes": [
+      "functional impairment",
+      "before and after treatment"
+    ],
+    "recallPeriod": "in the last month",
+    "administrationContext": "Parent-completed",
+    "estimatedCompletionMinutes": null
+  },
+  "content": {
+    "introductoryText": [],
+    "instructions": [
+      "Circle the number for the rating that best describes how your child's emotional or behavioural problems have affected each item in the last month."
+    ],
+    "domains": [
+      {
+        "key": "family",
+        "officialLabel": "A FAMILY"
+      },
+      {
+        "key": "school_learning",
+        "officialLabel": "B SCHOOL - Learning"
+      },
+      {
+        "key": "school_behaviour",
+        "officialLabel": "B SCHOOL - Behaviour"
+      },
+      {
+        "key": "life_skills",
+        "officialLabel": "C LIFE SKILLS"
+      },
+      {
+        "key": "self_concept",
+        "officialLabel": "D CHILD'S SELF-CONCEPT"
+      },
+      {
+        "key": "social_activities",
+        "officialLabel": "E SOCIAL ACTIVITIES"
+      },
+      {
+        "key": "risky_activities",
+        "officialLabel": "F RISKY ACTIVITIES"
+      }
+    ],
+    "items": [
+      {
+        "key": "wfirsp_family_01",
+        "officialItemNumber": "A1",
+        "prompt": "Having problems with brothers & sisters",
+        "domainKeys": [
+          "family"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_family_02",
+        "officialItemNumber": "A2",
+        "prompt": "Causing problems between parents",
+        "domainKeys": [
+          "family"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_family_03",
+        "officialItemNumber": "A3",
+        "prompt": "Takes time away from family members’ work or activities",
+        "domainKeys": [
+          "family"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_family_04",
+        "officialItemNumber": "A4",
+        "prompt": "Causing fighting in the family",
+        "domainKeys": [
+          "family"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_family_05",
+        "officialItemNumber": "A5",
+        "prompt": "Isolating the family from friends and social activities",
+        "domainKeys": [
+          "family"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_family_06",
+        "officialItemNumber": "A6",
+        "prompt": "Makes it hard for the family to have fun together",
+        "domainKeys": [
+          "family"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_family_07",
+        "officialItemNumber": "A7",
+        "prompt": "Makes parenting difficult",
+        "domainKeys": [
+          "family"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_family_08",
+        "officialItemNumber": "A8",
+        "prompt": "Makes it hard to give fair attention to all family members",
+        "domainKeys": [
+          "family"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_family_09",
+        "officialItemNumber": "A9",
+        "prompt": "Provokes others to hit or scream at him/her",
+        "domainKeys": [
+          "family"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_family_10",
+        "officialItemNumber": "A10",
+        "prompt": "Costs the family more money",
+        "domainKeys": [
+          "family"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_school_learning_01",
+        "officialItemNumber": "B Learning 1",
+        "prompt": "Makes it difficult to keep up with schoolwork",
+        "domainKeys": [
+          "school_learning"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_school_learning_02",
+        "officialItemNumber": "B Learning 2",
+        "prompt": "Needs extra help at school",
+        "domainKeys": [
+          "school_learning"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_school_learning_03",
+        "officialItemNumber": "B Learning 3",
+        "prompt": "Needs tutoring",
+        "domainKeys": [
+          "school_learning"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_school_learning_04",
+        "officialItemNumber": "B Learning 4",
+        "prompt": "Receives grades that are not as good as his/her ability",
+        "domainKeys": [
+          "school_learning"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_school_behaviour_01",
+        "officialItemNumber": "B Behaviour 1",
+        "prompt": "Causes problems for the teacher in the classroom",
+        "domainKeys": [
+          "school_behaviour"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_school_behaviour_02",
+        "officialItemNumber": "B Behaviour 2",
+        "prompt": "Receives ”time-out” or removal from the classroom",
+        "domainKeys": [
+          "school_behaviour"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions). Quotation marks printed as two right double quotation marks (U+201D); preserved."
+      },
+      {
+        "key": "wfirsp_school_behaviour_03",
+        "officialItemNumber": "B Behaviour 3",
+        "prompt": "Having problems in the school yard",
+        "domainKeys": [
+          "school_behaviour"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_school_behaviour_04",
+        "officialItemNumber": "B Behaviour 4",
+        "prompt": "Receives detentions (during or after school)",
+        "domainKeys": [
+          "school_behaviour"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_school_behaviour_05",
+        "officialItemNumber": "B Behaviour 5",
+        "prompt": "Suspended or expelled from school",
+        "domainKeys": [
+          "school_behaviour"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_school_behaviour_06",
+        "officialItemNumber": "B Behaviour 6",
+        "prompt": "Misses classes or is late for school",
+        "domainKeys": [
+          "school_behaviour"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_life_skills_01",
+        "officialItemNumber": "C1",
+        "prompt": "Excessive use of TV, computer, or video games",
+        "domainKeys": [
+          "life_skills"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_life_skills_02",
+        "officialItemNumber": "C2",
+        "prompt": "Keeping clean, brushing teeth, brushing hair, bathing, etc.",
+        "domainKeys": [
+          "life_skills"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_life_skills_03",
+        "officialItemNumber": "C3",
+        "prompt": "Problems getting ready for school",
+        "domainKeys": [
+          "life_skills"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_life_skills_04",
+        "officialItemNumber": "C4",
+        "prompt": "Problems getting ready for bed",
+        "domainKeys": [
+          "life_skills"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_life_skills_05",
+        "officialItemNumber": "C5",
+        "prompt": "Problems with eating (picky eater, junk food)",
+        "domainKeys": [
+          "life_skills"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_life_skills_06",
+        "officialItemNumber": "C6",
+        "prompt": "Problems with sleeping",
+        "domainKeys": [
+          "life_skills"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_life_skills_07",
+        "officialItemNumber": "C7",
+        "prompt": "Gets hurt or injured",
+        "domainKeys": [
+          "life_skills"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_life_skills_08",
+        "officialItemNumber": "C8",
+        "prompt": "Avoids exercise",
+        "domainKeys": [
+          "life_skills"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_life_skills_09",
+        "officialItemNumber": "C9",
+        "prompt": "Needs more medical care",
+        "domainKeys": [
+          "life_skills"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_life_skills_10",
+        "officialItemNumber": "C10",
+        "prompt": "Has trouble taking medication, getting needles or visiting the doctor/dentist",
+        "domainKeys": [
+          "life_skills"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions). Printed across two lines on the form; joined with a single space."
+      },
+      {
+        "key": "wfirsp_self_concept_01",
+        "officialItemNumber": "D1",
+        "prompt": "My child feels bad about himself/herself",
+        "domainKeys": [
+          "self_concept"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_self_concept_02",
+        "officialItemNumber": "D2",
+        "prompt": "My child does not have enough fun",
+        "domainKeys": [
+          "self_concept"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_self_concept_03",
+        "officialItemNumber": "D3",
+        "prompt": "My child is not happy with his/her life",
+        "domainKeys": [
+          "self_concept"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_social_activities_01",
+        "officialItemNumber": "E1",
+        "prompt": "Being teased or bullied by other children",
+        "domainKeys": [
+          "social_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_social_activities_02",
+        "officialItemNumber": "E2",
+        "prompt": "Teases or bullies other children",
+        "domainKeys": [
+          "social_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_social_activities_03",
+        "officialItemNumber": "E3",
+        "prompt": "Problems getting along with other children",
+        "domainKeys": [
+          "social_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_social_activities_04",
+        "officialItemNumber": "E4",
+        "prompt": "Problems participating in after-school activities (sports, music, clubs)",
+        "domainKeys": [
+          "social_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_social_activities_05",
+        "officialItemNumber": "E5",
+        "prompt": "Problems making new friends",
+        "domainKeys": [
+          "social_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_social_activities_06",
+        "officialItemNumber": "E6",
+        "prompt": "Problems keeping friends",
+        "domainKeys": [
+          "social_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_social_activities_07",
+        "officialItemNumber": "E7",
+        "prompt": "Difficulty with parties (not invited, avoids them, misbehaves)",
+        "domainKeys": [
+          "social_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_risky_activities_01",
+        "officialItemNumber": "F1",
+        "prompt": "Easily led by other children (peer pressure)",
+        "domainKeys": [
+          "risky_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_risky_activities_02",
+        "officialItemNumber": "F2",
+        "prompt": "Breaking or damaging things",
+        "domainKeys": [
+          "risky_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_risky_activities_03",
+        "officialItemNumber": "F3",
+        "prompt": "Doing things that are illegal",
+        "domainKeys": [
+          "risky_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_risky_activities_04",
+        "officialItemNumber": "F4",
+        "prompt": "Being involved with the police",
+        "domainKeys": [
+          "risky_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_risky_activities_05",
+        "officialItemNumber": "F5",
+        "prompt": "Smoking cigarettes",
+        "domainKeys": [
+          "risky_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_risky_activities_06",
+        "officialItemNumber": "F6",
+        "prompt": "Taking illegal drugs",
+        "domainKeys": [
+          "risky_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_risky_activities_07",
+        "officialItemNumber": "F7",
+        "prompt": "Doing dangerous things",
+        "domainKeys": [
+          "risky_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_risky_activities_08",
+        "officialItemNumber": "F8",
+        "prompt": "Causes injury to others",
+        "domainKeys": [
+          "risky_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_risky_activities_09",
+        "officialItemNumber": "F9",
+        "prompt": "Says mean or inappropriate things",
+        "domainKeys": [
+          "risky_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      },
+      {
+        "key": "wfirsp_risky_activities_10",
+        "officialItemNumber": "F10",
+        "prompt": "Sexually inappropriate behaviour",
+        "domainKeys": [
+          "risky_activities"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Never or not at all",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "1",
+            "label": "Sometimes or somewhat",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Often or much",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Very often or very much",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "na",
+            "label": "n/a",
+            "rawValue": null,
+            "scoreValue": null
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "\"n/a\" is a valid response and is omitted from mean scores (instructions)."
+      }
+    ],
+    "completionText": [
+      "©University of British Columbia 2011. Any part of this document may be freely reproduced without obtaining the permission of the copyright owner, provided that no changes whatsoever are made to the text and provided that this copyright notice is included in its entirety in any and all copies of this document"
+    ]
+  },
+  "governance": {
+    "copyrightHolder": "University of British Columbia (© 2011 on form; instructions state copyrighted by UBC 2000)",
+    "publisherOrDistributor": "CADDRA (www.caddra.ca)",
+    "permissionStatus": "NOT_REQUIRED - instructions state it \"is in the public domain to encourage its use. It can be copied without permission\"",
+    "digitalReproductionRights": "Freely reproducible provided no changes whatsoever are made to the text and the copyright notice is included in its entirety",
+    "scoringRights": "Scoring guidance published in instructions",
+    "commercialUseRights": "Not explicitly addressed - confirm with CADDRA/UBC before commercial use",
+    "modificationRestrictions": "No changes whatsoever to the text",
+    "attributionRequirements": "Include in its entirety: \"©University of British Columbia 2011. Any part of this document may be freely reproduced without obtaining the permission of the copyright owner, provided that no changes whatsoever are made to the text and provided that this copyright notice is included in its entirety in any and all copies of this document\"",
+    "geographicRestrictions": "None stated",
+    "expiryOrRenewal": "Form says \"Refer to www.caddra.ca for latest updates\"",
+    "repositoryStoragePermitted": "yes",
+    "supportingEvidence": [
+      "WFIRS-Parent_with_Instructions_May_2012.pdf page 1 \"Copyright Information\"; page 3 footer"
+    ]
+  },
+  "provenance": {
+    "primarySources": [
+      {
+        "title": "Weiss Functional Impairment Rating Scale - Parent Report (WFIRS-P) with Instructions",
+        "publisher": "CADDRA / University of British Columbia",
+        "url": "https://www.caddra.ca",
+        "retrievedOn": "2026-11-26",
+        "documentVersion": "Form \"Version: October 2011\"; PDF created 2012-05-30",
+        "checksumSha256": "46e94d361fe005e772c25ddbf0c8d049dec6d582247aea1fffc05f7ff7f73e35",
+        "relevantPagesOrSections": "Page 1: instructions, scoring and copyright; pages 2-3: form (items A1-F10), scoring box, copyright notice"
+      }
+    ],
+    "transcriptionMethod": "Transcribed from the PDF text layer and verified programmatically against the whitespace-normalised source text.",
+    "verificationNotes": "Header fields (Patient Name, Date of Birth, MRN/File No, Physician Name, Date, Your name, Relationship to child) not reproduced as items. Copyright notice placed in completionText because the licence requires it in all copies.",
+    "unresolvedConflicts": [
+      "Item numbering restarts within each domain; School (B) has two numbered sub-sections, Learning (1-4) and Behaviour (1-6). officialItemNumber records the printed letter, sub-section and number.",
+      "A Norwegian translation online cites \"Version 2/2, 2014\"; this English source is \"Version: October 2011\". Check www.caddra.ca for a later English version before production."
+    ]
+  }
+}

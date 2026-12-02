@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-02",
+  "branch": "ux-dan-experience-redesign",
+  "baseCommit": "79b242f77feacdf115b378bc5f65d9a2d17b7240",
+  "sourceFingerprint": {
+    "algorithm": "SHA-256 of sorted src/worker/test path + NUL + file SHA-256",
+    "value": "6c42b747517cf64977a4579aeb8ec1472ce294eea36481ed370aa8f17978d53f",
+    "files": 212
+  },
+  "environment": {
+    "node": "v26.5.0",
+    "data": "Synthetic fixtures and injected failures",
+    "qaPort": 5187,
+    "qaPersistence": "In-memory only; no live backend",
+    "targetFeatureFlag": "VITE_THREAD_CHAPTERS=true",
+    "vitestNodeOption": "--no-experimental-webstorage"
+  },
+  "checks": {
+    "vitestWithCoverage": {
+      "passed": 385,
+      "failed": 0,
+      "pending": 0,
+      "files": 59,
+      "success": true
+    },
+    "coverage": {
+      "statements": 58.05,
+      "branches": 49.94,
+      "functions": 50.34,
+      "lines": 67.51
+    },
+    "coverageThresholds": "Passed unchanged repository thresholds",
+    "typeScript": "Passed tsc --noEmit",
+    "productionBuild": "Passed VITE_THREAD_CHAPTERS=true npm run build",
+    "phase0NodeTest": {
+      "passed": 1,
+      "failed": 0
+    },
+    "phase0Validator": "Passed",
+    "securityCheck": "Security check passed for 121 source files, tracked-secret patterns, 11 Goal D tables and 11 Goal D3 tables.",
+    "qualityGate": "Quality gate passed for 1334 tracked files.",
+    "diffWhitespace": "Passed"
+  },
+  "buildAdvisory": "Existing lazy PDF fontkit chunk exceeds 500 kB. This is not an initial-page performance measurement.",
+  "browserChecks": {
+    "localHarness": "Actual edited components, explicitly synthetic in-memory examples",
+    "care": [
+      "Dated examples and everyday observation read-back",
+      "Single global Record plus separate Care setup",
+      "Nested child participation form and Back to setup",
+      "Close returns to prior record topic",
+      "390x844 viewport and full-height modal with no document overflow"
+    ],
+    "overview": [
+      "Saved stage, plan version, effective date and active status visible",
+      "Monitoring settings links to Care setup"
+    ],
+    "otherJourneys": "Additional bounded observation, family and menu checks are described in implementation-report.md.",
+    "artifacts": "Local review workspace rebuild-plan/phase-0/evidence/redesign; raw captures are not committed",
+    "evidence": [
+      "Results and Questionnaires tabs",
+      "Six separate compatible per-domain/rater charts",
+      "Independent History and Source disclosure",
+      "Exact older submission responses open within Evidence",
+      "Legacy history URL restores Results and submission history",
+      "390px viewport has document width390",
+      "Fresh QA tab has no console errors/warnings"
+    ],
+    "requestMerge": [
+      "Status/date/purpose and actions share a request row",
+      "Local synthetic reminder feedback confirmed",
+      "Completed filter exposes no management actions",
+      "Teacher invitation opens a protected modal with explicit delivery consent",
+      "390px viewport has document width390 and no overlay",
+      "Generated link retained through filtering in component regression"
+    ]
+  },
+  "unchangedOwningAreas": [
+    "src/domain",
+    "src/lib",
+    "src/app/use-demo.tsx",
+    "worker",
+    "supabase",
+    ".github",
+    "package.json",
+    "pnpm-lock.yaml"
+  ],
+  "notRun": [
+    "Credentialed live-writer harnesses",
+    "Database migrations or database tests",
+    "Hosted branch deployment",
+    "Representative-user or clinical acceptance",
+    "Physical-device and full assistive-technology evaluation"
+  ],
+  "acceptance": "Local technical verification only. All 44 v5 issues are not declared closed.",
+  "snapshotVerification": {
+    "method": "Frozen staged Git tree materialised with git archive; tests and production build run independently of concurrent workspace edits.",
+    "gitTree": "3337121d9a58002d0b966e77dcca281769247910",
+    "configuration": "No ignored environment values copied. Security and quality scripts used a read-only Git index with the snapshot as work tree.",
+    "allRequiredChecks": "Passed; detailed logs retained locally outside Git."
+  }
+}

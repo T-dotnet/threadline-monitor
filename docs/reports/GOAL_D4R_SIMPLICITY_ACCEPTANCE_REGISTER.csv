@@ -1,0 +1,21 @@
+requirement_id,requirement,status,evidence,limitation
+RS-01,Adopt the Product Simplicity Acceptance Contract,Verified,Contract recorded under docs/simplicity and AGENTS.md,Guidelines are product gates but not human usability evidence
+RS-02,Complete simplicity improvements before Goal E,Verified,Goal D4R completed without commencing Goal E,Goal E remains separately authorised work
+RS-03,Complete prototype comparison,Verified,Owner selected Option B and implementation follows that structure,Prototype code and simulated data were not copied
+RS-04,Defer integration proposals I-01 to I-03,Deferred by decision,No proposal was commenced,Requires later product-owner authority
+RS-05,Use Option B Story First for clinicians and families,Verified,Clinician Now and Earlier chapters plus distinct Family Story,Automated checks do not replace representative-user evaluation
+SF-01,Clinician record answers the five approved story questions,Verified,12 browser cases show question-led headings,Information quality still depends on entered source records
+SF-02,Family experience is distinct from the clinician interface,Verified,Family Story prioritises tasks notes goals observations and sharing,Independent and connected modes retain different safety context
+SF-03,Story First replaces the former patient tab pattern,Verified,No role tab appears in any of 12 browser cases,Contextual controls remain available for governed depth
+SF-04,Latest and previous compatible measurements appear together,Verified,Story domain tests preserve negative values and compatibility identity,No reliable-change or clinical-significance label is generated
+SF-05,Longitudinal measurements consolidate compatible context,Verified,Shared time axis separate line shape labels table alternative and one treatment band,Incompatible series remain in separate groups
+SF-06,Family Due now excludes clinician-only work,Verified,Domain test checks family audience and parent respondent filters,Server permissions remain authoritative
+SF-07,Clinician home is actionable rather than statistical,Verified,Patient-first attention list replaces four summary tiles,Workflow facts do not establish clinical priority
+SF-08,Review preparation remains concise,Verified,Existing preparation shows meaningful changes and incomplete information with source disclosure,Clinical authorship and section workflow remain unchanged
+SF-09,Older history folds into manageable chapters,Verified,WREN and ESTUARY one-year and three-year browser cases,Month and year grouping is a presentation rule not clinical grouping
+SF-10,Empty default content is omitted,Verified,Empty physical and tolerability tiles are not rendered and zero statistics were removed,Required safety and missingness statements remain visible
+SF-11,Keyboard headings reflow and chart alternative are preserved,Verified,13 Chromium cases passed with no serious axe issue or overflow and with keyboard focus,Formal accessibility conformance is not claimed
+SF-12,Three-month one-year and three-year simple and complex cases are checked,Verified,13 WREN and ESTUARY screenshots plus machine-readable audit,Fixtures are isolated synthetic references not production records
+SF-13,All former patient capabilities remain reachable,Verified,25-row feature preservation register and cumulative tests,Human findability requires Goal E usability evaluation
+SF-14,No scientific or permission boundary is weakened,Verified,231 tests 647 pgTAP assertions 15 controls security scan and build,External specialist and licensing gates remain open
+SF-15,Canonical benchmark is not inflated by design work,Verified,Counts retained at 196 34 1 2 2 1 and 33 exclusions,Story First is reconciled in this supplementary register

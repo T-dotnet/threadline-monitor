@@ -1,0 +1,36 @@
+{
+  "phase": "7.5B",
+  "syntheticOnly": true,
+  "patient": "Priya",
+  "reports": [
+    {
+      "id": "66168357-be49-4c62-b863-1483e5e4db33",
+      "audience": "clinician",
+      "version": 4
+    },
+    {
+      "id": "a789969e-9d3c-4522-92ec-ca0e9d8b0911",
+      "audience": "family",
+      "version": 4
+    }
+  ],
+  "snapshots": [
+    {
+      "reportId": "66168357-be49-4c62-b863-1483e5e4db33",
+      "approverName": "Dr Synthetic Clinician",
+      "approvedAt": "2026-11-26T17:23:10.544962+00:00",
+      "rendererVersion": "phase75b-v2",
+      "contentSha256": "a6b039c03b297ae236308f200b95691a6b91531b7332ec70f6875a8c75ecf06f",
+      "sourceSnapshotSha256": "240fa0d509f734d361940cb3514eb4510e4ba628d9f9b60094c447835494ed79"
+    },
+    {
+      "reportId": "a789969e-9d3c-4522-92ec-ca0e9d8b0911",
+      "approverName": "Dr Synthetic Clinician",
+      "approvedAt": "2026-11-26T17:23:10.606528+00:00",
+      "rendererVersion": "phase75b-v2",
+      "contentSha256": "f111a0ebb85a85f8838dfcded237aa85a79e64a6ffd0bc68da1ce0af902cb208",
+      "sourceSnapshotSha256": "e6f717e2300f2fe6455ebf2b99356a3890378ce3871de5946bf6771ff70fb22d"
+    }
+  ],
+  "externalDelivery": false
+}

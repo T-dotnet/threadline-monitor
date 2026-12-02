@@ -1,0 +1,23 @@
+{
+ "template_key": "clinical_review_reminder",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Reviews",
+ "audience": "family",
+ "trigger": "public.schedule_due_communications, upcoming next_review_date",
+ "recipient": "Parent or carer",
+ "mandatory": false,
+ "subject": "Your child's review is coming up on {{review_date}}",
+ "preview_text": "Anything to do before the appointment is waiting in Monitor.",
+ "variables_required": [
+  "action_url",
+  "review_date"
+ ],
+ "variables_optional": [],
+ "variables_used": [
+  "action_url",
+  "review_date"
+ ],
+ "cta_label": "Open Monitor",
+ "cta_destination": "{{action_url}}"
+}

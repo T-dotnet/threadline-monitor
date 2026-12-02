@@ -1,0 +1,22 @@
+{
+ "template_key": "clinician_registration",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Account",
+ "audience": "clinician",
+ "trigger": "profiles insert where role = clinician (private.queue_profile_communication)",
+ "recipient": "Newly registered clinician",
+ "mandatory": true,
+ "subject": "Your Threadline Monitor account has been created",
+ "preview_text": "Your access will be ready after approval. We'll email you when it is.",
+ "variables_required": [],
+ "variables_optional": [
+  "display_name",
+  "action_url"
+ ],
+ "variables_used": [
+  "display_name"
+ ],
+ "cta_label": null,
+ "cta_destination": null
+}

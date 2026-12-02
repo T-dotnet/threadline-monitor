@@ -1,0 +1,11 @@
+Your observations are requested
+
+A student's family or care team has asked you to complete a short questionnaire.
+
+Please complete it by {{due_date}}. You do not need a Threadline account.
+
+Open questionnaire: {{action_url}}
+
+This one-time link is for this questionnaire and will expire. Please do not forward it or reply with student information.
+
+The Threadline team

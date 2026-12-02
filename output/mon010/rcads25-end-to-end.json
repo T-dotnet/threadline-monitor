@@ -1,0 +1,63 @@
+{
+  "schema": "threadline.monitor.mon010.rcads25.acceptance.v1",
+  "generatedAt": "2026-12-01T01:45:54.186Z",
+  "environment": "disposable_local_postgresql",
+  "migrationsApplied": 86,
+  "checks": [
+    {
+      "name": "both authoritative definitions are active only for synthetic evaluation",
+      "ok": true
+    },
+    {
+      "name": "two reference children have three youth and three caregiver observations each",
+      "ok": true,
+      "detail": {
+        "patients": 2,
+        "results": 12,
+        "youth": 6,
+        "caregiver": 6
+      }
+    },
+    {
+      "name": "all seeded scores retain governed calculation provenance",
+      "ok": true
+    },
+    {
+      "name": "measurement plan configuration is versioned and auditable",
+      "ok": true
+    },
+    {
+      "name": "youth invitation exposes the versioned participation notice without record access",
+      "ok": true
+    },
+    {
+      "name": "remote youth completion produces separate raw and T-scores",
+      "ok": true
+    },
+    {
+      "name": "youth assent and submission are audited",
+      "ok": true
+    },
+    {
+      "name": "authenticated caregiver completion uses the authoritative scoring boundary",
+      "ok": true
+    },
+    {
+      "name": "family RLS hides youth results while retaining caregiver results",
+      "ok": true,
+      "detail": {
+        "child_count": 0,
+        "parent_count": 4
+      }
+    },
+    {
+      "name": "submission and plan history remain auditable",
+      "ok": true
+    },
+    {
+      "name": "generated reference histories do not overwrite the curated showcase patient",
+      "ok": true
+    }
+  ],
+  "passed": true
+}

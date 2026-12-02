@@ -1,0 +1,13 @@
+begin;
+select plan(9);
+select has_table('public','review_instances','review instances exist');
+select has_table('public','review_sections','review sections exist');
+select has_table('public','care_plan_versions','care plan versions exist');
+select has_table('public','review_reports','review reports exist');
+select has_table('public','measurement_result_corrections','controlled measurement corrections exist');
+select has_function('public','start_clinical_review',array['uuid','review_kind','date'],'review start RPC exists');
+select has_function('public','save_review_section',array['uuid','text','review_section_status','jsonb','jsonb','text'],'section save RPC exists');
+select has_function('public','approve_review_report',array['uuid','date'],'report approval RPC exists');
+select has_function('public','revoke_review_report',array['uuid','text'],'controlled report revocation RPC exists');
+select * from finish();
+rollback;

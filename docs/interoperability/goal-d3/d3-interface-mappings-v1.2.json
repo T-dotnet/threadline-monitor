@@ -1,0 +1,1774 @@
+{
+  "schema": "threadline.d3.interface-mappings.v1.2",
+  "supersedes": "threadline.d3.interface-mappings.v1.1",
+  "generatedOn": "2026-11-27",
+  "repositoriesInspected": {
+    "monitor": "d426b666e23abd9ce53978750cf3d150ca5d7e67",
+    "navigator": "692f4468edccf83340d978d9978218a675465763",
+    "snap5": {
+      "inspectedByClaude": false,
+      "note": "Not reachable from Claude's session. This is not assumed to apply to Codex: S-00 requires Codex to inspect it first."
+    }
+  },
+  "approvedDecisions": [
+    {
+      "id": "PD-1",
+      "decision": "Navigator displays original SNAP-5 screening results as source-attributed evidence, without independently scoring or interpreting them",
+      "replaces": "POD-01"
+    },
+    {
+      "id": "PD-2",
+      "decision": "Connection invitations are single-use, expire after 7 days, and can be revoked or regenerated",
+      "replaces": "POD-05"
+    },
+    {
+      "id": "PD-3",
+      "decision": "Genuine integration with the actual SNAP-5 application is required. Contract stubs are for automated testing only, never final acceptance",
+      "replaces": "POD-08"
+    },
+    {
+      "id": "PD-4",
+      "decision": "Authorised transfer of original documents, not only metadata",
+      "replaces": "POD-07"
+    },
+    {
+      "id": "PD-5",
+      "decision": "Share all eligible information by default, or select individual items. Confidentiality and existing access restrictions always apply",
+      "replaces": null
+    },
+    {
+      "id": "PD-6",
+      "decision": "Persistent, consent-based connections with automatic synchronisation by default. Optional approval before each new transfer",
+      "replaces": "v1.0 one-off Transfer Offer as the unit of authorisation"
+    },
+    {
+      "id": "PD-7",
+      "decision": "Synchronisation is directional: SNAP-5 to Navigator, SNAP-5 to Monitor, Navigator to Monitor",
+      "replaces": null
+    },
+    {
+      "id": "PD-8",
+      "decision": "Each application provides a consistent Connected Products settings section: connection management, sharing preferences, activity history and disconnection",
+      "replaces": null
+    },
+    {
+      "id": "PD-9",
+      "decision": "Families can connect SNAP-5 and Navigator to Monitor without a connected clinician. Information stays family-provided history until appropriately reviewed",
+      "replaces": "POD-02"
+    },
+    {
+      "id": "PD-10",
+      "decision": "Families and clinicians can both initiate connections. Clinician initiation never bypasses family authorisation, authority or confidentiality",
+      "replaces": "POD-03"
+    },
+    {
+      "id": "PD-11",
+      "decision": "Scientifically compatible screening measurements can join longitudinal monitoring after clinician confirmation. Treatment baseline confirmation stays a separate action",
+      "replaces": "POD-04"
+    },
+    {
+      "id": "PD-12",
+      "decision": "Connecting, managing connections and sharing eligible information sit outside paid-access gates. Connections never unlock paid or premium functionality",
+      "replaces": "J-05 question"
+    },
+    {
+      "id": "PD-13",
+      "decision": "Navigator's professional Evidence Report includes original, source-attributed SNAP-5 results where permitted, without scoring or interpreting them. Previously released reports stay intact and immutable",
+      "replaces": "J-02 report question"
+    }
+  ],
+  "directions": [
+    {
+      "source": "snap5",
+      "receiver": "navigator",
+      "pathway": "A"
+    },
+    {
+      "source": "snap5",
+      "receiver": "monitor",
+      "pathway": "B"
+    },
+    {
+      "source": "navigator",
+      "receiver": "monitor",
+      "pathway": "C"
+    }
+  ],
+  "contracts": {
+    "connectionInvitation": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "threadline:connection-invitation:1.0",
+      "title": "Connection Invitation 1.0",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "invitationId",
+        "sourceSystem",
+        "sourceNamespace",
+        "sourceSubjectRef",
+        "receiverSystem",
+        "proposedGrant",
+        "subjectProfile",
+        "createdBy",
+        "createdAt",
+        "expiresAt",
+        "status"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0"
+        },
+        "invitationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sourceSystem": {
+          "enum": [
+            "snap5",
+            "navigator"
+          ]
+        },
+        "sourceNamespace": {
+          "type": "string"
+        },
+        "sourceSubjectRef": {
+          "type": "string",
+          "description": "Opaque, stable, source-scoped pseudonymous reference. Never the source primary key, never a name or DOB."
+        },
+        "receiverSystem": {
+          "enum": [
+            "navigator",
+            "monitor"
+          ]
+        },
+        "proposedGrant": {
+          "$ref": "threadline:connection-grant:1.0"
+        },
+        "subjectProfile": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Consistency check and prefill only. Never used to choose or match a record.",
+          "properties": {
+            "firstName": {
+              "type": "string"
+            },
+            "dateOfBirth": {
+              "type": "string",
+              "format": "date"
+            },
+            "birthYear": {
+              "type": "integer"
+            },
+            "schoolYear": {
+              "type": "string"
+            }
+          }
+        },
+        "createdBy": {
+          "type": "object",
+          "required": [
+            "role"
+          ],
+          "properties": {
+            "role": {
+              "enum": [
+                "parent",
+                "guardian",
+                "clinician"
+              ]
+            }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "createdAt + 7 days (PD-2). Fixed, not configurable per invitation."
+        },
+        "status": {
+          "enum": [
+            "awaiting_family_authorisation",
+            "issued",
+            "claimed",
+            "established",
+            "expired",
+            "revoked",
+            "superseded"
+          ]
+        },
+        "supersedes": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Set when regenerated; the superseded invitation is revoked in the same transaction."
+        },
+        "connectionRequestId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "x-token": "The redeemable token is a separate random 256-bit value delivered as link or QR. Source stores only SHA-256(token). Never logged, never in the invitation document."
+    },
+    "connectionGrant": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "threadline:connection-grant:1.0",
+      "title": "Connection Grant 1.0",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grantVersion",
+        "selectionMode",
+        "categories",
+        "instrumentScope",
+        "includeDocuments",
+        "syncMode",
+        "approvedBy",
+        "approvedAt"
+      ],
+      "properties": {
+        "grantVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "selectionMode": {
+          "enum": [
+            "all_eligible",
+            "selected"
+          ],
+          "description": "all_eligible (default, PD-5): every newly eligible released item in the granted categories is shared. selected: only listed itemKeys; new items are never added without approval."
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "Evidence Package categories or 'measurement'."
+        },
+        "selectedItemKeys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "instrumentScope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Instrument keys permitted; still subject to the export permission register."
+        },
+        "includeDocuments": {
+          "type": "boolean"
+        },
+        "syncMode": {
+          "enum": [
+            "automatic",
+            "approve_each"
+          ],
+          "description": "automatic is the default (PD-6)."
+        },
+        "approvedBy": {
+          "type": "object",
+          "required": [
+            "role",
+            "authorityBasis"
+          ],
+          "properties": {
+            "role": {
+              "enum": [
+                "parent",
+                "guardian",
+                "clinician"
+              ]
+            },
+            "authorityBasis": {
+              "type": "string"
+            }
+          }
+        },
+        "approvedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recentAuthAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Approver re-authenticated within 15 minutes for establishment and any expansion."
+        },
+        "changeKind": {
+          "enum": [
+            "initial",
+            "expansion",
+            "narrowing",
+            "mode_change"
+          ]
+        },
+        "onwardSharing": {
+          "type": "object",
+          "description": "Set on a SNAP-5 grant to Navigator only. Authorises Navigator to relay SNAP-5-origin items to the named receivers. Absent = no onward sharing.",
+          "properties": {
+            "allowedReceivers": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "monitor"
+                ]
+              }
+            },
+            "includeInEvidenceReport": {
+              "type": "boolean",
+              "description": "Allows inclusion in Navigator's professional Evidence Report (PD-13)."
+            }
+          }
+        },
+        "initiatedBy": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "enum": [
+                "parent",
+                "guardian",
+                "clinician"
+              ]
+            },
+            "system": {
+              "enum": [
+                "snap5",
+                "navigator",
+                "monitor"
+              ]
+            },
+            "connectionRequestId": {
+              "type": "string"
+            }
+          },
+          "description": "Who started the process. Never the approver unless that person also holds family authority."
+        }
+      },
+      "x-rules": [
+        "Establishment and every expansion need explicit approval by a current authority holder at the source, with recent re-authentication.",
+        "Expansion = any added category, instrument, item, document inclusion, selected->all_eligible, or approve_each->automatic.",
+        "Narrowing (removal, all_eligible->selected, automatic->approve_each) is effective immediately without re-approval and cancels affected queued entries.",
+        "Every grant version is immutable; the current version is evaluated at every transfer.",
+        "Turning on onwardSharing or includeInEvidenceReport is an expansion and needs explicit, re-authenticated approval at SNAP-5."
+      ]
+    },
+    "connection": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "threadline:connection:1.0",
+      "title": "Connection 1.0 (held independently by source and receiver)",
+      "type": "object",
+      "required": [
+        "connectionId",
+        "sourceSystem",
+        "receiverSystem",
+        "sourceSubjectRef",
+        "receiverSubjectRef",
+        "status",
+        "grantVersion",
+        "establishedAt"
+      ],
+      "properties": {
+        "connectionId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Minted by source at establishment; same value on both sides."
+        },
+        "sourceSystem": {
+          "enum": [
+            "snap5",
+            "navigator"
+          ]
+        },
+        "receiverSystem": {
+          "enum": [
+            "navigator",
+            "monitor"
+          ]
+        },
+        "sourceSubjectRef": {
+          "type": "string"
+        },
+        "receiverSubjectRef": {
+          "type": "string",
+          "description": "Opaque receiver-scoped reference; never the receiver's patient UUID."
+        },
+        "status": {
+          "enum": [
+            "active",
+            "suspended_authority",
+            "suspended_identity",
+            "suspended_failure",
+            "disconnected"
+          ]
+        },
+        "grantVersion": {
+          "type": "integer"
+        },
+        "establishedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "disconnectedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "disconnectedBy": {
+          "enum": [
+            "source_user",
+            "receiver_user",
+            "source_system",
+            "receiver_system"
+          ]
+        },
+        "feedCursor": {
+          "type": "string",
+          "description": "Receiver side only."
+        }
+      }
+    },
+    "changeEvent": {
+      "type": "object",
+      "required": [
+        "seq",
+        "eventId",
+        "connectionId",
+        "type",
+        "occurredAt"
+      ],
+      "properties": {
+        "seq": {
+          "type": "integer"
+        },
+        "eventId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "connectionId": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "item.available",
+            "item.corrected",
+            "item.withdrawn",
+            "grant.changed",
+            "connection.suspended",
+            "connection.resumed",
+            "connection.disconnected",
+            "subject.identity_changed"
+          ]
+        },
+        "itemKey": {
+          "type": "string"
+        },
+        "itemVersion": {
+          "type": "integer"
+        },
+        "supersedesVersion": {
+          "type": "integer"
+        },
+        "contract": {
+          "enum": [
+            "evidence-package/1.1",
+            "measurement-exchange/1.1"
+          ]
+        },
+        "originKey": {
+          "$ref": "#/originKey"
+        },
+        "contentSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "x-after-disconnection": "Only item.withdrawn control notices for items already delivered may still be served (read-only, no new content). Everything else returns 410."
+    },
+    "originKey": {
+      "description": "Canonical identity of a record at its point of origin, preserved unchanged through any relay.",
+      "required": [
+        "originSystem",
+        "originNamespace",
+        "originRecordId",
+        "originVersion",
+        "originContentSha256"
+      ],
+      "properties": {
+        "originSystem": {
+          "enum": [
+            "snap5",
+            "navigator"
+          ]
+        },
+        "originNamespace": {
+          "type": "string"
+        },
+        "originRecordId": {
+          "type": "string"
+        },
+        "originVersion": {
+          "type": "integer"
+        },
+        "originContentSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "originSubjectRef": {
+          "type": "string"
+        }
+      },
+      "relayChain": {
+        "type": "array",
+        "items": {
+          "system": "string",
+          "connectionId": "string",
+          "itemKey": "string",
+          "receivedAt": "date-time"
+        },
+        "description": "e.g. SNAP-5 -> Navigator -> Monitor"
+      },
+      "dedupRule": "Receiver unique index on (local_record_id, origin_system, origin_namespace, origin_record_id, origin_version). A second arrival by any route is recorded as an additional provenance route (audit 'duplicate_prevented', route listed), never a second item. Goal C (source_system, source_record_id, source_version) duplicate detection is retained.",
+      "crossRouteIdentityCheck": "If Monitor holds a direct SNAP-5 link for the patient and a relayed item's originSubjectRef differs from that link's sourceSubjectRef, the item is quarantined as an identity conflict.",
+      "onwardAuthorisation": {
+        "description": "Required on every relayed item",
+        "fields": {
+          "originConnectionId": "SNAP-5 -> Navigator connection",
+          "originGrantVersion": "integer",
+          "allowedReceiver": "monitor",
+          "checkedAt": "date-time"
+        },
+        "rules": [
+          "Navigator relays a SNAP-5-origin item only if the SNAP-5 connection is active and its current grant has onwardSharing.allowedReceivers containing the receiver, checked at enqueue AND at item fetch",
+          "Monitor quarantines any relayed item without onwardAuthorisation",
+          "If SNAP-5 narrows onward sharing, disconnects or withdraws the item, Navigator cancels queued relays and emits item.withdrawn to Monitor for items already relayed"
+        ]
+      }
+    },
+    "evidencePackage_1_1": {
+      "base": "evidence-package/1.0 (Goal C, unchanged semantics)",
+      "additive": [
+        "items[].itemKey (stable across versions)",
+        "items[].itemVersion",
+        "items[].supersedesVersion",
+        "items[].origin (originKey + relayChain)",
+        "items[].confidentiality: 'shareable'|'restricted' (restricted items are never emitted; receivers reject any that arrive)",
+        "items[].document: {documentId, originalFilename, mimeType, byteLength, contentSha256, contentUrl (partner endpoint), classification}",
+        "package.grantVersion",
+        "package.connectionId",
+        "package.exportPermissionsApplied: [{instrumentKey, registerVersion, itemWording, responses, scores}]"
+      ],
+      "compat": "1.0 payloads remain importable through the Goal C file path; sync uses 1.1 only."
+    },
+    "measurementExchange_1_1": {
+      "base": "measurement-exchange/1.0 (Goal C)",
+      "additive": [
+        "itemKey",
+        "itemVersion",
+        "supersedesVersion",
+        "origin",
+        "connectionId",
+        "grantVersion",
+        "exportPermissionsApplied"
+      ],
+      "unchanged": [
+        "instrument key, version, definitionHash",
+        "informant",
+        "measuredAt, submittedAt, exportedAt",
+        "scoring.missingAsZero=false",
+        "purpose"
+      ]
+    },
+    "connectionRequest": {
+      "$id": "threadline:connection-request:1.0",
+      "title": "Connection Request 1.0 (receiver- or clinician-initiated)",
+      "purpose": "Lets a clinician (or family) at the receiver ask for a connection. It grants nothing.",
+      "required": [
+        "requestId",
+        "receiverSystem",
+        "receiverRecordRef",
+        "sourceSystem",
+        "requestedBy",
+        "createdAt",
+        "expiresAt",
+        "status"
+      ],
+      "fields": {
+        "requestId": "uuid",
+        "receiverSystem": "monitor|navigator",
+        "receiverRecordRef": "opaque",
+        "sourceSystem": "snap5|navigator",
+        "requestedBy": {
+          "role": "clinician|guardian|parent"
+        },
+        "suggestedCategories": "array (suggestion only; family chooses)",
+        "createdAt": "date-time",
+        "expiresAt": "createdAt + 7 days",
+        "status": "issued|fulfilled|expired|revoked",
+        "requestCodeSha256": "sha256 of single-use code"
+      },
+      "flow": [
+        "Clinician with an active care relationship creates the request in Monitor (or SNAP-5 if S-00 confirms clinician accounts); Navigator clinicians have no accounts, so Navigator never originates clinician requests",
+        "Family opens the request link in the source app, signs in, chooses the child and the scope, and approves with re-authentication",
+        "Source creates a Connection Invitation bound to requestId and returns the family to the receiver with the invitation token (front channel, single use)",
+        "Receiver completes the usual preview, identity check against receiverRecordRef and establishment",
+        "A clinician acting at the source (if SNAP-5 supports clinician users) creates an invitation in status awaiting_family_authorisation; it cannot be redeemed until a family authority holder approves the grant"
+      ],
+      "rules": [
+        "The request cannot set or widen scope",
+        "Restricted items stay excluded",
+        "A clinician without an active care relationship cannot create a request",
+        "Requests appear in both apps' activity history"
+      ]
+    }
+  },
+  "contractHashes": {
+    "connectionInvitation": "3f07a9fe731196dbbc6b78b90d157763371d4610a701f2db550c485554af4c21",
+    "connectionGrant": "0f71986c7a5daab8ee2e837d3397ff228403d504661e63c3ca43bda4381989a1",
+    "connection": "23656dffb4116818c1c47cd5062261e9e4a70504e9e340569422d556037184b1",
+    "changeEvent": "8737fd046ea8a465eb58ece67c990589fbaa38b1a134af8684a38ceea8d04599",
+    "connectionRequest": "0e96d779540401a1a42b9dc0decefa22ac2114219bbda510d5b02283bf9c3bbc"
+  },
+  "partnerApi": {
+    "auth": "Goal C signed partner request on every call: HMAC-SHA256, credentialId, scope, timestamp within 5 minutes, nonce checked against a durable ledger, idempotency key. One credential per direction pair (snap5->navigator, snap5->monitor, navigator->monitor); no credential is shared across pairs or with any other product.",
+    "scopes": [
+      "connection.establish",
+      "sync.read",
+      "sync.content",
+      "sync.ack",
+      "connection.revoke"
+    ],
+    "endpoints": [
+      {
+        "method": "POST",
+        "path": "{source}/api/partner/v1/invitations/preview",
+        "scope": "connection.establish",
+        "body": {
+          "invitationToken": "string"
+        },
+        "returns": "subjectProfile, proposed grant summary, source product, expiresAt; does not claim",
+        "responses": {
+          "200": "preview",
+          "410": "expired, revoked or superseded",
+          "404": "unknown (no detail)"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "{source}/api/partner/v1/connections",
+        "scope": "connection.establish",
+        "body": {
+          "invitationToken": "string",
+          "receiverConnectionRequestId": "uuid",
+          "receiverSubjectRef": "string",
+          "identityCheck": {
+            "outcome": "consistent|minor_difference_confirmed|resolved_by_clinician",
+            "resolutionId": "uuid?"
+          }
+        },
+        "note": "The receiver performs the identity check before calling; a material mismatch is refused locally and this call is never made",
+        "responses": {
+          "201": "Connection 1.0 + current grant",
+          "200": "same connection (same idempotency key replay)",
+          "409": "invitation already claimed or established under a different idempotency key",
+          "410": "expired, revoked or superseded",
+          "403": "wrong receiver system or scope"
+        },
+        "concurrency": "Atomic claim: UPDATE invitations SET status='claimed', claim_key=:idem, claim_expires_at=now()+interval '10 minutes' WHERE token_sha256=:h AND status='issued' AND expires_at>now() RETURNING id. Zero rows -> 409/410. Connection row created in the same transaction with UNIQUE(invitation_id). Only the holder of claim_key may complete or resume."
+      },
+      {
+        "method": "GET",
+        "path": "{source}/api/partner/v1/connections/{connectionId}/changes?after={cursor}&limit={n}",
+        "scope": "sync.read",
+        "returns": "ordered change events (see changeEvent)",
+        "enforcement": "connection active, grant current, authority current, identity unsuspended, item still eligible; otherwise 410 (disconnected) or 423 (suspended) with no item data"
+      },
+      {
+        "method": "GET",
+        "path": "{source}/api/partner/v1/connections/{connectionId}/items/{itemKey}/versions/{version}",
+        "scope": "sync.read",
+        "returns": "sealed envelope: Evidence Package 1.1 or Measurement Exchange 1.1, filtered by grant and export permissions at fetch time",
+        "enforcement": "all checks re-run at fetch time, not only at enqueue"
+      },
+      {
+        "method": "GET",
+        "path": "{source}/api/partner/v1/connections/{connectionId}/items/{itemKey}/versions/{version}/content",
+        "scope": "sync.content",
+        "returns": "original document bytes",
+        "headers": {
+          "Content-Digest": "sha-256=:<base64>:",
+          "Content-Length": "bytes",
+          "Content-Type": "declared MIME",
+          "Cache-Control": "no-store"
+        },
+        "enforcement": "grant.includeDocuments, document not restricted, all checks re-run"
+      },
+      {
+        "method": "POST",
+        "path": "{source}/api/partner/v1/connections/{connectionId}/acks",
+        "scope": "sync.ack",
+        "body": {
+          "acks": [
+            {
+              "eventId": "uuid",
+              "outcome": "imported|staged|duplicate|quarantined|rejected",
+              "reason": "string?"
+            }
+          ]
+        },
+        "effect": "outbox entries -> acknowledged or rejected_by_receiver; visible in source activity history"
+      },
+      {
+        "method": "POST",
+        "path": "{other side}/api/partner/v1/connections/{connectionId}/revoke",
+        "scope": "connection.revoke",
+        "effect": "marks disconnected on the other side; local disconnection is already effective before this call; retried until accepted"
+      },
+      {
+        "method": "POST",
+        "path": "{source}/api/partner/v1/connections/{connectionId}/status",
+        "scope": "sync.read",
+        "body": {
+          "items": [
+            {
+              "itemKey": "string",
+              "itemVersion": "integer"
+            }
+          ]
+        },
+        "returns": {
+          "connectionStatus": "string",
+          "grantVersion": "integer",
+          "items": [
+            {
+              "itemKey": "string",
+              "itemVersion": "integer",
+              "stillShareable": "boolean",
+              "reason": "string?"
+            }
+          ],
+          "assertedAt": "date-time"
+        },
+        "purpose": "Commit-time recheck"
+      },
+      {
+        "method": "GET",
+        "path": "{source}/api/partner/v1/connections/{connectionId}/manifest",
+        "scope": "sync.read",
+        "returns": "every item currently shared on this connection: itemKey, current version, status, contentSha256, origin key",
+        "purpose": "Reconciliation after a gap or long outage"
+      }
+    ],
+    "polling": "Receiver pulls. Default interval 15 minutes (configuration), plus an immediate pull after establishment, grant change and manual 'Sync now'. No inbound push endpoint required at receivers."
+  },
+  "stateMachines": {
+    "invitation": {
+      "issued": [
+        "claimed",
+        "expired",
+        "revoked",
+        "superseded"
+      ],
+      "claimed": [
+        "established",
+        "issued(claim lease expired, same idempotency key may resume)",
+        "revoked"
+      ],
+      "established": [],
+      "expired": [],
+      "revoked": [],
+      "superseded": [],
+      "awaiting_family_authorisation": [
+        "issued",
+        "expired",
+        "revoked"
+      ]
+    },
+    "connection": {
+      "active": [
+        "suspended_authority",
+        "suspended_identity",
+        "suspended_failure",
+        "disconnected"
+      ],
+      "suspended_authority": [
+        "active(authority restored and re-approved)",
+        "disconnected"
+      ],
+      "suspended_identity": [
+        "active(mismatch resolved)",
+        "disconnected"
+      ],
+      "suspended_failure": [
+        "active(manual resume)",
+        "disconnected"
+      ],
+      "disconnected": []
+    },
+    "outbox_entry": {
+      "awaiting_source_approval": [
+        "ready",
+        "declined",
+        "cancelled"
+      ],
+      "ready": [
+        "delivered",
+        "cancelled"
+      ],
+      "delivered": [
+        "acknowledged",
+        "rejected_by_receiver"
+      ],
+      "acknowledged": [],
+      "rejected_by_receiver": [],
+      "declined": [],
+      "cancelled": []
+    },
+    "inbox_entry": {
+      "received": [
+        "processing"
+      ],
+      "processing": [
+        "staged",
+        "imported",
+        "duplicate",
+        "quarantined",
+        "retry_wait"
+      ],
+      "retry_wait": [
+        "processing",
+        "dead_letter"
+      ],
+      "dead_letter": [
+        "processing(manual retry)",
+        "abandoned"
+      ],
+      "staged": [
+        "imported",
+        "rejected_by_reviewer"
+      ],
+      "imported": [],
+      "duplicate": [],
+      "quarantined": [],
+      "abandoned": [],
+      "rejected_by_reviewer": []
+    },
+    "connection_request": {
+      "issued": [
+        "fulfilled",
+        "expired",
+        "revoked"
+      ],
+      "fulfilled": [],
+      "expired": [],
+      "revoked": []
+    }
+  },
+  "queues": {
+    "source_outbox": {
+      "table": "sync_outbox",
+      "written": "in the same transaction as the release (transactional outbox)",
+      "columns": [
+        "id",
+        "connection_id",
+        "seq (per connection, monotonic)",
+        "event_id",
+        "event_type",
+        "item_key",
+        "item_version",
+        "origin_key",
+        "content_sha256",
+        "status",
+        "approval_required",
+        "approved_by",
+        "approved_at",
+        "created_at",
+        "delivered_at",
+        "acked_at",
+        "ack_outcome",
+        "cancel_reason"
+      ],
+      "unique": [
+        "(connection_id, seq)",
+        "(connection_id, item_key, item_version, event_type)"
+      ]
+    },
+    "receiver_inbox": {
+      "table": "sync_inbox",
+      "columns": [
+        "id",
+        "connection_id",
+        "event_id",
+        "seq",
+        "event_type",
+        "item_key",
+        "item_version",
+        "origin_key",
+        "payload_sha256",
+        "payload (sealed, encrypted at rest by platform)",
+        "status",
+        "attempts",
+        "next_attempt_at",
+        "last_error_code",
+        "lease_owner",
+        "lease_expires_at",
+        "received_at",
+        "processed_at"
+      ],
+      "unique": [
+        "(connection_id, event_id)"
+      ],
+      "claim": "SELECT ... FOR UPDATE SKIP LOCKED with a lease; expired leases are reclaimable"
+    },
+    "retry": {
+      "backoff": [
+        "1 min",
+        "5 min",
+        "30 min",
+        "2 h",
+        "12 h"
+      ],
+      "then": "dead_letter (visible in Connected Products activity and to administrators as metadata only)",
+      "recovery": [
+        "manual retry from activity",
+        "reconciliation via /manifest",
+        "unacknowledged source entries kept until acknowledged or the connection ends"
+      ]
+    },
+    "workers": {
+      "monitor": "Cloudflare Worker Cron Trigger (included in free plan); no Cloudflare Queues (paid)",
+      "navigator": "Supabase Edge Function invoked by pg_cron (existing Supabase project)",
+      "snap5": "Codex to choose a free scheduler available in SNAP-5's current stack"
+    }
+  },
+  "authority": {
+    "source": {
+      "navigator": "subject_access role parent AND consents.parent_authority",
+      "snap5": "Codex to determine from SNAP-5 repository; must be an authenticated guardian or clinician with documented authority"
+    },
+    "receiver": {
+      "monitor": "guardian of the patient (family_independent) or approved clinician with an active care relationship (require_patient_writer)",
+      "navigator": "subject_access role parent"
+    },
+    "everyTransfer": [
+      "connection active at source and receiver",
+      "grant version current and covering the item",
+      "grant approver (or a successor approver) still holds authority",
+      "item still eligible: released, current version, not withdrawn, not restricted",
+      "export permission register allows each part",
+      "receiver record still under an authorised relationship; tracking mode respected",
+      "identity not suspended"
+    ],
+    "withdrawal": "Loss of authority at either side moves the connection to suspended_authority synchronously (database trigger on the authority row), before any next transfer; queued outbox entries are cancelled."
+  },
+  "identity": {
+    "materialMismatch": [
+      "dateOfBirth differs",
+      "birthYear differs",
+      "no DOB on one side and age differs by more than 1 year",
+      "subject type (child/adolescent) differs"
+    ],
+    "minorDifference": [
+      "first-name spelling or preferred name",
+      "school year"
+    ],
+    "atEstablishment": {
+      "material": "refused by the receiver before establishment. Nothing linked, nothing transferred.",
+      "resolution": [
+        "correct the wrong record at its own product, then regenerate the invitation",
+        "choose or create a different receiver record",
+        "Monitor clinician-connected only: approved clinician records a verified resolution with reason; audited; family users cannot override"
+      ],
+      "minor": "shown; the receiving user confirms"
+    },
+    "duringSync": {
+      "trigger": "subject.identity_changed event or profile check at fetch",
+      "effect": "connection -> suspended_identity at both ends; no further items delivered or imported until resolved"
+    },
+    "linkConflict": "a source subject already linked to another receiver record is refused"
+  },
+  "disconnection": {
+    "either_side": "Disconnect is effective locally in the same transaction: source stops serving the feed (410), cancels queued entries; receiver stops polling and drops unprocessed inbox entries for that connection except control notices.",
+    "notify": "signed revoke call to the other side, retried with backoff until accepted",
+    "previouslyTransferred": "not deleted automatically; remain with provenance and are marked 'connection ended'. Per-item withdrawal uses Goal C integration_transfer_controls.",
+    "reconnect": "needs a new invitation and explicit approval"
+  },
+  "exportPermissionRegister": {
+    "description": "Per-instrument, versioned register held by each product. Enforced at the source when building payloads AND re-checked at the receiver (defence in depth). Default for any unknown instrument or unconfirmed licence: deny wording, deny responses, deny scores.",
+    "fields": {
+      "instrumentKey": "string",
+      "instrumentVersion": "string",
+      "definitionHash": "sha256",
+      "itemWording": "allowed|denied",
+      "responses": "allowed|denied",
+      "scores": "allowed|denied",
+      "scoreDetail": "totals_only|subscales|item_level|denied",
+      "limitationStatement": "required verbatim text",
+      "licenceReference": "string",
+      "confirmedBy": "string",
+      "confirmedAt": "date-time",
+      "registerVersion": "integer"
+    },
+    "receiverRule": "If a payload contains a part the receiver's register denies, the whole item is quarantined (never partially stored) and the source is told 'rejected: export_permission'.",
+    "initialEntries": [
+      {
+        "instrumentKey": "snap-5",
+        "itemWording": "denied",
+        "responses": "pending licence",
+        "scores": "pending licence",
+        "note": "PD-1 needs scores=allowed for Navigator and Monitor. Until the SNAP-5 licence confirms this, the register stays deny and PD-1 cannot pass final acceptance."
+      },
+      {
+        "instrumentKey": "swan",
+        "itemWording": "denied",
+        "responses": "pending confirmation",
+        "scores": "pending confirmation",
+        "note": "Interim synthetic instrument in Monitor tests (phenx-px121502)."
+      },
+      {
+        "instrumentKey": "snap-iv",
+        "itemWording": "denied",
+        "responses": "pending confirmation",
+        "scores": "denied",
+        "note": "Navigator never scores SNAP-IV; responses sent only if confirmed."
+      }
+    ]
+  },
+  "documents": {
+    "source": {
+      "navigator": {
+        "storage": "Supabase Storage bucket 'evidence-documents' (existing)",
+        "allowedMime": [
+          "application/pdf",
+          "image/jpeg",
+          "image/png",
+          "image/heic",
+          "image/webp",
+          "application/msword",
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        ],
+        "maxBytes": 20971520,
+        "currentIntegrity": "release manifest hashes document METADATA only (storage_path, doc_type, filename, mime, size); no content hash is stored",
+        "required": "compute and store content SHA-256 server-side when the assessment is released, in a new table document_content_hashes (recommended: do not change the seal manifest)"
+      },
+      "snap5": {
+        "required": "Codex to establish whether SNAP-5 holds documents; if none, includeDocuments is always false for SNAP-5 grants"
+      }
+    },
+    "receiver": {
+      "monitor": {
+        "current": "public.patient_documents: PDF and text only, 2 MB max, base64 in a table column, synthetic records only (preserve_synthetic_patient_document), clinician read only",
+        "required": [
+          "received documents in a private Supabase Storage bucket in Monitor's existing project (no new paid service)",
+          "table received_documents (immutable): patient_id, connection_id, origin key, content_sha256, byte_length, mime_type, original_filename, classification, storage_path, received_at, provenance",
+          "MIME allowlist matching Navigator; non-renderable types download-only",
+          "read policy: approved clinicians; plus the sharing guardian for family-provided documents in family_independent mode",
+          "synthetic-only guard retained until privacy and security review clears real use"
+        ]
+      },
+      "navigator": {
+        "required": "only if SNAP-5 sends documents; same pattern in a new private bucket"
+      }
+    },
+    "integrity": [
+      "Source computes SHA-256 at release; feed and envelope carry it",
+      "Content endpoint sends Content-Digest and Content-Length",
+      "Receiver streams to a quarantine path, recomputes SHA-256 and length, checks MIME by magic bytes against the declared type, then moves to the final path. Any mismatch: delete, retry once with a new fetch, then dead-letter",
+      "Duplicate by content hash within a patient is recorded as a provenance route, not a second copy"
+    ],
+    "confidentiality": [
+      "Restricted documents are never emitted, whatever the grant (teacher clinician-only raw content D-121/D-122, anything marked not-for-sharing, and anything excluded by existing access rules)",
+      "Bytes never travel through browsers on the transfer path; server-to-server only",
+      "No document content in logs, audit detail or error messages; hashes and IDs only",
+      "Malware scanning is not available on free infrastructure: recorded as a dependency before any real-data use"
+    ],
+    "phase": {
+      "D3": "complete original-document transfer end to end for synthetic records",
+      "realDocuments": "blocked until all are true: malware scanning adapter returns 'clean' for the file; a recorded security approval; privacy review complete; Monitor's synthetic-only guard removed by an approved migration"
+    },
+    "guards": {
+      "source": "Navigator serves document bytes only when DOCUMENT_BYTES_MODE='synthetic' in a non-production environment and the subject is a seeded synthetic record, or when the real-document conditions are recorded as met",
+      "receiver": "Monitor stores bytes only for patients.is_synthetic=true until real-document conditions are met",
+      "scan": {
+        "interface": "scanDocument(bytes) -> clean|infected|error",
+        "D3": "test adapter for synthetic runs; no production scanner is configured, so real transfer stays blocked",
+        "onInfected": "quarantine, never stored or shown, activity entry, source told 'rejected: scan'"
+      }
+    }
+  },
+  "navigatorToEvidencePackage": [
+    {
+      "info": "demographics",
+      "source": "subjects.first_name, date_of_birth | dob_or_age, school_year",
+      "target": "Invitation.subjectProfile",
+      "reuse": "consistency check and prefill only"
+    },
+    {
+      "info": "developmental_and_clinical_history",
+      "source": "answers in released workflow runs",
+      "target": "developmental_and_clinical_background | presenting_concern",
+      "reuse": "history"
+    },
+    {
+      "info": "informant",
+      "source": "questionnaire_responses.respondent; observations.reporter; teacher_links",
+      "target": "item.informant",
+      "reuse": "yes; teacher raw content restricted (D-121, D-122)"
+    },
+    {
+      "info": "observations",
+      "source": "observations (released)",
+      "target": "historical_observation",
+      "reuse": "history"
+    },
+    {
+      "info": "measurements",
+      "source": "questionnaire_responses (snapiv_parent, snapiv_teacher)",
+      "target": "historical_measurement, no score, export register applies",
+      "reuse": "history only; never series"
+    },
+    {
+      "info": "snap5_prior_screenings",
+      "source": "prior_screenings received from SNAP-5",
+      "target": "historical_measurement with origin=SNAP-5 and relayChain",
+      "reuse": "relayed only inside released Navigator evidence; Monitor dedups against direct route"
+    },
+    {
+      "info": "child_perspective",
+      "source": "child/adolescent workflows",
+      "target": "perspective (informant child)",
+      "reuse": "yes"
+    },
+    {
+      "info": "strengths_support_priorities",
+      "source": "workflow answers",
+      "target": "strength | support_strategy | family_priority",
+      "reuse": "evidence until clinician classifies"
+    },
+    {
+      "info": "goals",
+      "source": "explicit family priorities",
+      "target": "candidate_goal",
+      "reuse": "candidate only"
+    },
+    {
+      "info": "documents",
+      "source": "documents + storage object (released, shareable)",
+      "target": "document_metadata + original bytes via content endpoint when grant.includeDocuments",
+      "reuse": "original document (PD-4)"
+    },
+    {
+      "info": "missing",
+      "source": "collected_state nil | not_collected",
+      "target": "outstanding_information",
+      "reuse": "yes"
+    },
+    {
+      "info": "drafts",
+      "source": "unreleased runs",
+      "target": null,
+      "reuse": "never eligible"
+    },
+    {
+      "info": "clinician_confirmed",
+      "source": "none in Navigator",
+      "target": null,
+      "reuse": "not available"
+    }
+  ],
+  "snap5Mapping": {
+    "toNavigator": {
+      "contract": "evidence-package/1.1 historical_measurement",
+      "display": "Prior screening card: SNAP-5's original results verbatim as reported (values, labels and limitation statement supplied by SNAP-5), attributed 'Reported by SNAP-5' with date and informant. Navigator computes, ranks, bands or interprets nothing (PD-1)."
+    },
+    "toMonitor": {
+      "contract": "measurement-exchange/1.1",
+      "purpose": "screening",
+      "series": "excluded until clinician confirms; never joined with SWAN or SNAP-IV"
+    },
+    "eligibility": "completed and submitted SNAP-5 administrations only; Codex to confirm SNAP-5's own definition of completed/released in its repository",
+    "identity": "actual instrument key; 'snap-5' only with the authoritative definition hash"
+  },
+  "longitudinalSeriesRule": {
+    "eligible_when": [
+      "same instrument key",
+      "same version",
+      "same definitionHash",
+      "same scoring methodology and version",
+      "same subscale",
+      "same informant role",
+      "same individual rater"
+    ],
+    "excluded_until_clinician_confirms": [
+      "origin=import",
+      "purpose=screening"
+    ],
+    "never": [
+      "SNAP-5 vs SWAN vs SNAP-IV",
+      "different version or definition hash",
+      "different informant or rater"
+    ],
+    "baseline": "only via confirm_measurement_baseline by a clinician",
+    "automatic_sync_note": "Automatic synchronisation delivers and stages. It never confirms, joins a series, sets a baseline or converts a hypothesis into a finding.",
+    "screening": "PD-11: a screening session may join a series only through clinician confirmation (confirm_imported_series_compatibility) and only if every compatibility condition holds; the RPC refuses otherwise. Baseline remains a separate confirm_measurement_baseline action.",
+    "familyProvided": "PD-9: family-provided items stay history until a clinician reviews them after a clinician connection exists; review is explicit and audited."
+  },
+  "connectedProductsSettings": {
+    "sections": [
+      "Connections (product, child, direction, since, status, sync mode)",
+      "Invite or connect (create, show expiry, revoke, regenerate)",
+      "Sharing preferences (all eligible or selected items; categories; instruments; documents; automatic or approve each)",
+      "Pending approvals (approve-each mode and scope expansions)",
+      "Activity history (sent, received, staged, imported, duplicate, failed, withdrawn, corrected, with time and actor)",
+      "Disconnect"
+    ],
+    "byProduct": {
+      "snap5": [
+        "outgoing to Navigator",
+        "outgoing to Monitor"
+      ],
+      "navigator": [
+        "incoming from SNAP-5",
+        "outgoing to Monitor"
+      ],
+      "monitor": [
+        "incoming from SNAP-5",
+        "incoming from Navigator"
+      ]
+    },
+    "consistency": "same section names, order, state labels and action verbs, defined once in docs/interoperability/connected-products-ux.md and copied into each app; no shared runtime code"
+  },
+  "tables": {
+    "source (snap5, navigator)": {
+      "connection_invitations": [
+        "id",
+        "subject_id",
+        "token_sha256",
+        "receiver_system",
+        "proposed_grant",
+        "created_by",
+        "created_at",
+        "expires_at",
+        "status",
+        "claim_key",
+        "claim_expires_at",
+        "supersedes",
+        "revoked_at",
+        "revoked_by"
+      ],
+      "product_connections": [
+        "id",
+        "subject_id",
+        "source_subject_ref",
+        "receiver_system",
+        "receiver_subject_ref",
+        "status",
+        "current_grant_version",
+        "established_at",
+        "disconnected_at",
+        "disconnected_by"
+      ],
+      "connection_grants": [
+        "connection_id",
+        "grant_version",
+        "grant (immutable jsonb)",
+        "change_kind",
+        "approved_by",
+        "approved_at",
+        "recent_auth_at"
+      ],
+      "sync_outbox": "see queues",
+      "connection_activity": [
+        "id",
+        "connection_id",
+        "event",
+        "actor",
+        "at",
+        "detail (no clinical content)"
+      ]
+    },
+    "receiver (navigator, monitor)": {
+      "external_subject_links": [
+        "id",
+        "local_record_id",
+        "source_system",
+        "source_namespace",
+        "source_subject_ref",
+        "linked_by",
+        "linked_role",
+        "linked_at",
+        "status",
+        "revoked_at",
+        "revoked_by",
+        "revocation_reason"
+      ],
+      "product_connections": "mirror of source fields plus feed_cursor",
+      "sync_inbox": "see queues",
+      "received_item_versions": [
+        "id",
+        "local_record_id",
+        "connection_id",
+        "item_key",
+        "item_version",
+        "supersedes_version",
+        "origin_system",
+        "origin_namespace",
+        "origin_record_id",
+        "origin_version",
+        "origin_content_sha256",
+        "relay_chain",
+        "status (current|superseded|withdrawn)",
+        "received_at"
+      ],
+      "identity_resolutions": [
+        "id",
+        "connection_or_invitation",
+        "outcome",
+        "reason",
+        "resolved_by",
+        "resolved_at"
+      ],
+      "connection_activity": "as source"
+    },
+    "uniqueness": {
+      "external_subject_links": "(source_system, source_namespace, source_subject_ref) WHERE status='active'",
+      "received_item_versions": "(local_record_id, origin_system, origin_namespace, origin_record_id, origin_version)",
+      "product_connections": "(invitation_id)"
+    }
+  },
+  "requirements": {
+    "monitor": [
+      {
+        "id": "M-01",
+        "status": "kept",
+        "change": "external_subject_links + link/revoke RPCs"
+      },
+      {
+        "id": "M-02",
+        "status": "revised",
+        "change": "import RPCs resolve via link and enforce the origin-key duplicate rule"
+      },
+      {
+        "id": "M-03",
+        "status": "kept",
+        "change": "family-provided history path for family_independent"
+      },
+      {
+        "id": "M-04",
+        "status": "kept",
+        "change": "durable nonce ledger"
+      },
+      {
+        "id": "M-05",
+        "status": "replaced",
+        "change": "connection establishment route + receiver connection registry (product_connections)"
+      },
+      {
+        "id": "M-06",
+        "status": "kept",
+        "change": "series exclusion for import/screening until clinician confirms"
+      },
+      {
+        "id": "M-07",
+        "status": "revised",
+        "change": "Connected Products settings + evidence inbox screens"
+      },
+      {
+        "id": "M-08",
+        "status": "revised",
+        "change": "genuine three-application harness"
+      },
+      {
+        "id": "M-09",
+        "status": "new",
+        "change": "sync_inbox + Cron Trigger poller + lease/backoff/dead-letter + acks"
+      },
+      {
+        "id": "M-10",
+        "status": "new",
+        "change": "received documents: private bucket, received_documents table, integrity verification, family-mode read policy"
+      },
+      {
+        "id": "M-11",
+        "status": "new",
+        "change": "export permission register and receiver-side enforcement (quarantine)"
+      },
+      {
+        "id": "M-12",
+        "status": "new",
+        "change": "identity check, refusal, clinician resolution, suspended_identity"
+      },
+      {
+        "id": "M-13",
+        "status": "new",
+        "change": "received_item_versions: corrections, supersession, withdrawal via Goal C transfer controls; flag clinician-confirmed derivatives for review"
+      },
+      {
+        "id": "M-14",
+        "status": "new",
+        "change": "authority-loss trigger -> suspended_authority; disconnect + revoke notification"
+      },
+      {
+        "id": "M-15",
+        "status": "new",
+        "change": "commit-time recheck (status call + local checks in the committing transaction)"
+      },
+      {
+        "id": "M-16",
+        "status": "new",
+        "change": "gap detection, /manifest reconciliation, sync-age warnings, suspended_failure"
+      },
+      {
+        "id": "M-17",
+        "status": "new",
+        "change": "Connection Request 1.0 for clinicians with care relationships and for guardians"
+      },
+      {
+        "id": "M-18",
+        "status": "new",
+        "change": "family-provided review on clinician connection; screening series confirmation refuses incompatible sessions"
+      },
+      {
+        "id": "M-19",
+        "status": "new",
+        "change": "The Thread copy in onboarding, settings and attribution"
+      }
+    ],
+    "navigator": [
+      {
+        "id": "N-01",
+        "status": "revised",
+        "change": "Evidence Package 1.1 adapter from released evidence; eligibility + confidentiality filter",
+        "jesse": [
+          "J-02"
+        ]
+      },
+      {
+        "id": "N-02",
+        "status": "replaced",
+        "change": "connection_invitations, product_connections, connection_grants (source side to Monitor)",
+        "jesse": [
+          "J-01",
+          "J-03"
+        ]
+      },
+      {
+        "id": "N-03",
+        "status": "replaced",
+        "change": "sync_outbox written in the release transaction; partner feed, item, content, ack, revoke routes",
+        "jesse": [
+          "J-01",
+          "J-03",
+          "J-04"
+        ]
+      },
+      {
+        "id": "N-04",
+        "status": "revised",
+        "change": "receiver side for SNAP-5: establishment, links, sync_inbox, Edge Function + pg_cron poller, prior_screenings",
+        "jesse": [
+          "J-01",
+          "J-03",
+          "J-06"
+        ]
+      },
+      {
+        "id": "N-05",
+        "status": "new",
+        "change": "Prior screening display of original SNAP-5 results (PD-1)",
+        "jesse": [
+          "J-02"
+        ]
+      },
+      {
+        "id": "N-06",
+        "status": "new",
+        "change": "document_content_hashes computed at release; content endpoint",
+        "jesse": [
+          "J-01",
+          "J-04"
+        ]
+      },
+      {
+        "id": "N-07",
+        "status": "new",
+        "change": "Connected Products settings (components, server actions) at account level, outside paid gates (PD-12)",
+        "jesse": [
+          "J-07"
+        ]
+      },
+      {
+        "id": "N-08",
+        "status": "new",
+        "change": "relay provenance for SNAP-5-origin items sent to Monitor; propagate SNAP-5 corrections/withdrawals",
+        "jesse": [
+          "J-02"
+        ]
+      },
+      {
+        "id": "N-09",
+        "status": "revised",
+        "change": "contract, privilege-posture, pgTAP and cross-app tests"
+      },
+      {
+        "id": "N-10",
+        "status": "new",
+        "change": "Evidence Report section for SNAP-5 results in new releases; manifest v3; prior releases untouched",
+        "jesse": [
+          "J-02",
+          "J-04"
+        ]
+      },
+      {
+        "id": "N-11",
+        "status": "new",
+        "change": "onward authorisation checks at enqueue and fetch; cancel and withdraw on SNAP-5 narrowing",
+        "jesse": [
+          "J-02"
+        ]
+      },
+      {
+        "id": "N-12",
+        "status": "new",
+        "change": "commit-time recheck and reconciliation as receiver of SNAP-5; no-purge outbox rule as source",
+        "jesse": [
+          "J-01"
+        ]
+      },
+      {
+        "id": "N-13",
+        "status": "new",
+        "change": "The Thread copy; Connected Products at account level outside paid gates",
+        "jesse": [
+          "J-05",
+          "J-07"
+        ]
+      },
+      {
+        "id": "N-14",
+        "status": "new",
+        "change": "DOCUMENT_BYTES_MODE guard and scan adapter interface",
+        "jesse": [
+          "J-03",
+          "J-06"
+        ]
+      }
+    ],
+    "snap5": [
+      {
+        "id": "S-00",
+        "status": "new",
+        "change": "Codex inspects the SNAP-5 repository, records commit, stack, auth, data model and release semantics, maps S-01..S-06 to files before any change"
+      },
+      {
+        "id": "S-01",
+        "status": "kept",
+        "change": "producers: Measurement Exchange 1.1 (Monitor) and Evidence Package 1.1 historical_measurement (Navigator)"
+      },
+      {
+        "id": "S-02",
+        "status": "replaced",
+        "change": "invitations, connections, grants (two outgoing directions)"
+      },
+      {
+        "id": "S-03",
+        "status": "replaced",
+        "change": "outbox + partner feed, item, ack, revoke routes; durable nonce"
+      },
+      {
+        "id": "S-04",
+        "status": "new",
+        "change": "export permission register per licence"
+      },
+      {
+        "id": "S-05",
+        "status": "new",
+        "change": "Connected Products settings"
+      },
+      {
+        "id": "S-06",
+        "status": "revised",
+        "change": "participates in the genuine three-application harness"
+      },
+      {
+        "id": "S-07",
+        "status": "new",
+        "change": "onwardSharing and includeInEvidenceReport in grants to Navigator; clinician-created invitations held for family authorisation if SNAP-5 has clinician users"
+      },
+      {
+        "id": "S-08",
+        "status": "new",
+        "change": "status and manifest endpoints; no-purge outbox; The Thread copy ('Begin the Thread with SNAP-5')"
+      }
+    ]
+  },
+  "navigatorApprovalsForJesse": [
+    {
+      "id": "J-01",
+      "surface": "Schema / data model",
+      "changes": [
+        "new tables: connection_invitations, product_connections, connection_grants, sync_outbox, sync_inbox, external_subject_links, prior_screenings, received_item_versions, identity_resolutions, document_content_hashes, connection_activity, partner_request_nonces, partner_credentials",
+        "RLS on each; explicit GRANT/REVOKE per role (privilege-posture test and pgTAP suite extended)",
+        "new SECURITY DEFINER RPCs: create/revoke/regenerate invitation, approve grant change, approve outbox entry, disconnect, enqueue_on_release (trigger), service-only feed/ack functions",
+        "trigger on assessment release that writes sync_outbox in the same transaction",
+        "no-purge rule for unacknowledged sync_outbox entries; reconciliation manifest function (service-only)"
+      ]
+    },
+    {
+      "id": "J-02",
+      "surface": "Evidence model + renderers (clinical-safety surface)",
+      "changes": [
+        "new outputs/evidence-package.ts reading released evidence with the same version filtering as sealed-pdf-package.ts (reused, not changed)",
+        "second sanctioned doctrine exception beside score-spec.md: verbatim, source-attributed SNAP-5 results only, inside the Prior screening component and the new Evidence Report section; scoped allowance in the renderers.test.ts copy scan; AGENTS.md updated",
+        "RESOLVED by PD-13: clinician-report renderer gains a 'Screening results reported by SNAP-5' section for new releases only; renderer purity gate (eslint.gates.js rule 3) still applies; no re-render of released versions",
+        "onward-authorisation checks in the evidence-package adapter (N-11)"
+      ]
+    },
+    {
+      "id": "J-03",
+      "surface": "Auth + RLS seams",
+      "changes": [
+        "partner-authenticated server routes under app/api/partner/v1/* using service.ts: a new enumerated service-client case",
+        "HMAC verification + durable nonce module",
+        "re-authentication check for grant establishment and expansion"
+      ]
+    },
+    {
+      "id": "J-04",
+      "surface": "Sealed-export integrity (crypto)",
+      "changes": [
+        "document content hashes in document_content_hashes (no manifest change needed for documents)",
+        "RESOLVED by PD-13, now required: _build_manifest v3 adds prior_screenings (id, origin key, content hash) for new releases; v2 releases verify unchanged; verify-seal and get_seal_for_verification accept both versions; a test proves an existing sealed PDF verifies byte-for-byte before and after"
+      ]
+    },
+    {
+      "id": "J-05",
+      "surface": "Gates",
+      "resolved": "PD-12",
+      "changes": [
+        "Connected Products at account level, e.g. src/app/(app)/settings/connected-products, NOT under children/[subjectId]/layout.tsx",
+        "Prior screening display and partner routes not gated by tier",
+        "no connection code reads/writes subject_access.tier or calls recompute_tier_for_subject; a test asserts this",
+        "existing paid gate otherwise unchanged"
+      ]
+    },
+    {
+      "id": "J-06",
+      "surface": "Build / config",
+      "changes": [
+        "new Supabase Edge Function for the SNAP-5 poller, pg_cron schedule, secrets (partner credentials) in Edge Function secrets and Vercel env"
+      ]
+    },
+    {
+      "id": "J-07",
+      "surface": "Content mirror",
+      "changes": [
+        "invitation and notification email templates added through Content Studio then content:pull (never a migration)"
+      ]
+    },
+    {
+      "id": "J-08",
+      "surface": "Child state machine",
+      "changes": [
+        "none: synchronisation must not call transition_stage(); stated so Jesse can confirm"
+      ]
+    }
+  ],
+  "retiredFromV1": [
+    "Transfer Offer 1.0 as the unit of authorisation (its token, hashing and single-use rules now apply to Connection Invitation 1.0)",
+    "POST /api/partner/v1/transfer-offers/redeem",
+    "transfer_offers table",
+    "metadata-only documents default",
+    "SNAP-5 stub as acceptance evidence"
+  ],
+  "goalCPreserved": [
+    "Evidence Package 1.0 and Measurement Exchange 1.0 semantics (1.1 is additive)",
+    "HMAC partner signing, scopes, timestamp window, idempotency key",
+    "staged preview and confirm",
+    "source_system/source_record_id/source_version duplicate detection",
+    "integration_transfer_controls for corrections and withdrawals",
+    "integration_request_audit (append-only)"
+  ],
+  "openProductDecisions": [],
+  "commitTimeRecheck": {
+    "rule": "Immediately before committing a received item (staging into Monitor, import RPC, Navigator prior_screenings insert, document move from quarantine), the receiver runs, in the committing transaction: local checks (connection active, link active, receiving relationship authorised, tracking mode, export register) and requires a source status assertion for that item no older than 60 seconds showing stillShareable=true and the same grantVersion.",
+    "onFailure": {
+      "notShareable": "not committed; inbox entry cancelled; ack 'rejected: no_longer_shared'",
+      "sourceUnreachable": "not committed; entry stays in retry_wait; never committed on stale permission",
+      "grantChanged": "re-evaluate against the new grant, then re-assert"
+    },
+    "atomicity": "Commit and local re-check run in one database transaction holding a row lock on the receiver's product_connections row, so a concurrent disconnect either happens first (commit refused) or after (item committed, then handled as already-shared)."
+  },
+  "outageProtection": {
+    "principle": "No silent information loss",
+    "rules": [
+      "Source never purges an unacknowledged outbox entry. Retention applies to acknowledged entries only",
+      "Receiver detects seq gaps and cursors older than the source's oldest retained acknowledged entry; either triggers reconciliation",
+      "Reconciliation: fetch /manifest, compare with received_item_versions, fetch every missing or newer version, and process normally (commit-time recheck applies)",
+      "A connection whose last successful sync is older than 24 hours shows 'Not synced since <date>' in both Connected Products sections and to administrators as metadata; older than 7 days moves to suspended_failure with a resume action that runs reconciliation first",
+      "Dead-lettered entries never expire silently; abandoning one requires a user or administrator action with a reason, and the source is told",
+      "After any outage, the Thread shows what arrived late with its original release date"
+    ],
+    "supersedes": "v1.1 '30 days retention of unacknowledged entries'"
+  },
+  "evidenceReport": {
+    "decision": "PD-13",
+    "include": "original SNAP-5 results received through an active SNAP-5 connection whose grant has onwardSharing.includeInEvidenceReport=true and whose export register allows scores for Navigator",
+    "presentation": "separate section 'Screening results reported by SNAP-5': values, labels and limitation statement verbatim; SNAP-5 attribution, administration date, informant, version; fixed statement that a screening result is not a diagnosis. No Navigator-computed value, band, rank, summary or interpretation",
+    "notPermitted": "if responses or scores are denied, the section states that a SNAP-5 screening was completed on <date> and that results were not available to include",
+    "immutability": [
+      "Only new releases include the section; previously released reports and their seals are never re-rendered or changed",
+      "prior_screenings rows included in a release are frozen into the release snapshot",
+      "A SNAP-5 correction after release appears in the app and in the next release; the earlier report keeps its original content and states the 'as reported on' date"
+    ],
+    "seal": "release manifest v3 adds prior_screenings (id, origin key, content hash) for new releases; manifest v2 releases verify exactly as today"
+  },
+  "paidAccess": {
+    "decision": "PD-12",
+    "rules": [
+      "Connected Products routes, server actions and partner endpoints sit outside paid-access gates (Navigator: account-level route, not under children/[subjectId]/layout.tsx)",
+      "No connection RPC reads or writes subject_access.tier or calls recompute_tier_for_subject",
+      "Receiving information never unlocks paid assessment or premium features in any product",
+      "Displaying received prior screenings is available without payment"
+    ]
+  },
+  "theThread": {
+    "concept": "The continuously evolving, source-attributed record of a child's journey across screening, assessment and ongoing care. A connected experience, not a shared database or a fourth app.",
+    "lines": {
+      "snap5": "Begin the Thread.",
+      "navigator": "Enrich the Thread.",
+      "monitor": "Continue the Thread.",
+      "ecosystem": [
+        "One child. One evolving Thread.",
+        "Connect once. Share automatically. Stay in control."
+      ]
+    },
+    "surfaces": [
+      "Connected Products settings header: 'Your Thread' with sub-label 'Connected products'",
+      "Onboarding in each app: 'Already started a Thread? Connect it.'",
+      "Invitation and request screens",
+      "Activity history title: 'Thread activity'",
+      "Received-item attribution: 'Added to your Thread from <product>'"
+    ],
+    "copyRules": [
+      "Each product shows only what was shared to it; never imply every product sees everything",
+      "Never imply a single shared database or record store",
+      "'Share automatically' always appears with 'Stay in control' and the way to change it",
+      "No absolute privacy or security promises",
+      "SNAP-5 is an independently branded instrument: use 'Begin the Thread with SNAP-5' inside Threadline surfaces; SNAP-5's own branding needs Jim Swanson and Dave Coghill's agreement",
+      "Sentence case, no em dashes, short sentences; final check against the Threadline Style Guide (not machine-readable from Claude's session) and clinical review"
+    ]
+  },
+  "retiredFromV1_1": [
+    "30-day retention of unacknowledged outbox entries",
+    "'SNAP-5 results not in the sealed report' recommendation",
+    "open PODs 02 to 04"
+  ]
+}

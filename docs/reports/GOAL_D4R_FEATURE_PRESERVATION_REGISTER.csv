@@ -1,0 +1,26 @@
+feature_id,previous_capability,story_first_location,status,verification,notes
+FP-01,Current patient summary and next action,Now chapter,Verified,Automated and browser checks,Replaced dashboard tiles with clinical questions and factual attention items
+FP-02,Measurement requests and resumable questionnaires,Evidence then Measurements,Verified,Cumulative application tests,Family due task opens Evidence directly
+FP-03,Measurement history and original responses,Evidence then Measurement history,Verified,Cumulative application tests,Original responses and scoring provenance remain progressively disclosed
+FP-04,Longitudinal trajectories,Evidence then Measurements over time,Verified,Story domain tests and browser checks,Compatible series share an axis while raters and versions stay separate
+FP-05,Baseline confirmation,Evidence then Measurement history,Verified,Cumulative application and database tests,Clinical confirmation boundary unchanged
+FP-06,Evidence Package and measurement import,Evidence then Historical evidence,Verified,Cumulative integration and database tests,Exact matching and immutable snapshots unchanged
+FP-07,Medication and intervention history,Record information then Medication and treatment,Verified,Cumulative application tests,Treatment context remains factual and non-causal
+FP-08,Physical health and monitoring schedules,Record information then Physical health,Verified,Cumulative scientific and database tests,Server-controlled calculations and limitations unchanged
+FP-09,Sleep and tolerability,Record information then Sleep and Tolerability,Verified,Cumulative Goal D2 tests,Missingness and provisional boundaries unchanged
+FP-10,Functioning observations strengths and goals,Now chapter plus Record information,Verified,Story domain tests and browser checks,Current meaning is surfaced and entry functions remain available
+FP-11,Clinical review preparation and completion,Start or continue review from Now,Verified,Cumulative review tests,Preparation remains concise and source-linked
+FP-12,Care team invitations revocation and consent,Care team and sharing,Verified,Cumulative access and database tests,Patient-scoped authority and lead-clinician controls unchanged
+FP-13,Connected Products and Thread controls,Care team and sharing,Verified,Cumulative D3 and D4A tests,Scope expansion remains a source-product action
+FP-14,Reports PDF delivery and structured export,Reports and export,Verified,Cumulative report and account-lifecycle tests,Approval sharing versioning and provenance unchanged
+FP-15,Preserved original documents,Reports and export then Profile and authority,Verified,Cumulative application and database tests,Clinician-only storage boundary unchanged
+FP-16,School Progress Summary,Clinical review report selection and report history,Verified,Cumulative D4C tests,Historical artifacts remain immutable
+FP-17,Medication resource review completion,Existing family resource disclosure,Verified,Cumulative D4C tests,Review does not imply comprehension consent or approval
+FP-18,Teacher-reported school supports,Record information then School context,Verified,Cumulative D4C tests,Original teacher session attribution retained
+FP-19,Synthetic FHIR and evaluation controls,Existing governed administration and integration logic,Verified,Cumulative D4C tests,No general import endpoint or conformance claim
+FP-20,Family independent monitoring,Family Story First home,Verified,Automated and browser checks,No clinical-review dependency was introduced
+FP-21,Family child creation and invitations,Family home contextual controls,Verified,Account-lifecycle tests,Authority declaration and patient-scoped consent remain auditable
+FP-22,Family reminder and communication preferences,Existing Settings and communication controls,Verified,Cumulative application and database tests,Production delivery restrictions unchanged
+FP-23,Living Line and source continuity,Patient header and family story,Verified,Browser checks and D4A regressions,No severity completeness or confidence meaning is implied
+FP-24,Scientific explanations,Contextual Evidence controls and Evidence Library,Verified,Cumulative application tests,Licensing review and activation statuses remain separate
+FP-25,Authentication RLS audit and role permissions,Existing server and database boundaries,Verified,58 migrations 647 pgTAP and 15 controls,No permission or schema change in Goal D4R

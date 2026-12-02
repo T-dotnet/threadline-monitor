@@ -1,0 +1,9 @@
+{
+  "template_key": "email_verification",
+  "proposed_version": 3,
+  "audience": "account",
+  "mandatory": true,
+  "subject": "Confirm your email address",
+  "preview_text": "One quick step to finish setting up your account.",
+  "safety_message": false
+}

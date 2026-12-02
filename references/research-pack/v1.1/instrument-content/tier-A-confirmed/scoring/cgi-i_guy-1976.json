@@ -1,0 +1,51 @@
+{
+  "packageSchemaVersion": "1.1",
+  "status": "ready",
+  "instrumentKey": "cgi-i",
+  "appliesToDefinitions": [
+    "cgi-i_guy-1976_en.json"
+  ],
+  "methodology": {
+    "name": "Single clinician rating (ECDEU 028-CGI)",
+    "version": "Guy 1976"
+  },
+  "officialScoringSources": [
+    {
+      "title": "Guy W. ECDEU Assessment Manual for Psychopharmacology, Revised 1976. DHEW Publication No. (ADM) 76-338",
+      "publisher": "US Department of Health, Education, and Welfare (digitised by Internet Archive)",
+      "url": "https://www.archive.org/download/ecdeuassessmentm1933guyw/ecdeuassessmentm1933guyw_bw.pdf",
+      "retrievedOn": "2026-11-26",
+      "documentVersion": "Revised 1976 (612-page scan)",
+      "checksumSha256": "c7a3a7ebd1fe4153e12cda0e1b8ece879d2677cade58cfd339611436f509467e",
+      "relevantPagesOrSections": "Pages 217-219"
+    }
+  ],
+  "scoredItems": [
+    "cgi_i"
+  ],
+  "responseToScore": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7
+  },
+  "notAssessedCode": 0,
+  "calculation": "The rating itself is the score. No summation.",
+  "permittedRange": [
+    1,
+    7
+  ],
+  "scoreDirection": "Lower = more improved; 4 = No change",
+  "missingResponseRules": "\"0 = Not assessed\" is stored as not assessed, never as a score.",
+  "minimumCompletion": "N/A (single item)",
+  "roundingRules": "N/A",
+  "thresholds": null,
+  "automation": "Clinician-entered only. Monitor must never generate, infer or pre-fill this rating.",
+  "comparabilityRestrictions": "CGI-I is always relative to the start of treatment (\"since admission to the project\"), not to the previous rating.",
+  "implementationAmbiguities": [
+    "Monitor must define what \"admission to the project\" maps to (e.g. treatment start date) - Threadline decision D-CGI-2."
+  ]
+}

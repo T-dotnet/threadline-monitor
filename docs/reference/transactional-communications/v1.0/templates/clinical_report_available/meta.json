@@ -1,0 +1,21 @@
+{
+ "template_key": "clinical_report_available",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Reports",
+ "audience": "clinician",
+ "trigger": "public.queue_report_availability_notification for a clinician-audience approved report",
+ "recipient": "The approving clinician",
+ "mandatory": false,
+ "subject": "An approved report is ready in Monitor",
+ "preview_text": "Sign in to view it. Reports are never sent by email.",
+ "variables_required": [
+  "action_url"
+ ],
+ "variables_optional": [],
+ "variables_used": [
+  "action_url"
+ ],
+ "cta_label": "View in Monitor",
+ "cta_destination": "{{action_url}}"
+}

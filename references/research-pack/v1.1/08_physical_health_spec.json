@@ -1,0 +1,144 @@
+{
+ "version": "1.1",
+ "status": "Specification only. No clinical thresholds or flags. Centile display gated by D-PHYS-1..7.",
+ "inputs": {
+  "ageAtMeasurementMonths": {
+   "type": "number",
+   "precision": ">=0.1 month recommended",
+   "source": "DOB+date or recorded age"
+  },
+  "sex": {
+   "type": "enum",
+   "values": [
+    "male",
+    "female"
+   ],
+   "otherHandling": "D-PHYS-5"
+  },
+  "heightCm": {
+   "type": "number",
+   "unit": "cm",
+   "plausibleRangeCheck": "implementation sanity check only, not clinical"
+  },
+  "weightKg": {
+   "type": "number",
+   "unit": "kg"
+  },
+  "systolicMmHg": {
+   "type": "integer"
+  },
+  "diastolicMmHg": {
+   "type": "integer"
+  },
+  "heartRateBpm": {
+   "type": "integer"
+  },
+  "context": [
+   "measuredBy",
+   "cuffSize",
+   "position",
+   "onMedication",
+   "hoursSinceDose",
+   "setting"
+  ]
+ },
+ "derived": {
+  "bmi": {
+   "formula": "weightKg / (heightCm/100)^2",
+   "pairing": "same occasion or within approved window (D-PHYS-6)"
+  },
+  "lmsZ": {
+   "formula": "L!=0: ((X/M)^L - 1)/(L*S); L==0: ln(X/M)/S",
+   "percentile": "100*Phi(z)",
+   "interpolation": "linear between age nodes (document; validate against CDC SAS)"
+  },
+  "bpPercentileBand": {
+   "method": "AAP 2017 table lookup by age, sex, height percentile",
+   "outputs": [
+    "<90th",
+    "90th-<95th",
+    ">=95th",
+    ">=95th+12mmHg"
+   ],
+   "status": "BLOCKED pending AAP permission (D-PHYS-3) and clinical approval",
+   "note": "Bands are descriptive table positions, not diagnoses; no flags."
+  },
+  "heartRateReference": {
+   "status": "DEFERRED (D-PHYS-4)",
+   "display": "raw value, trend, own baseline"
+  },
+  "heightVelocity": {
+   "status": "NOT COMPUTED (D-PHYS-7)",
+   "display": "height-for-age z trajectory"
+  }
+ },
+ "references": [
+  {
+   "id": "cdc2000",
+   "name": "CDC 2000 Growth Charts",
+   "indicators": [
+    "stature-for-age",
+    "weight-for-age",
+    "BMI-for-age"
+   ],
+   "ages": "2-20 years",
+   "licence": "US Government public domain",
+   "australianUse": "NHMRC Dietary Guidelines 2013 / RCH: 2-18 years (most jurisdictions)",
+   "recommended": true
+  },
+  {
+   "id": "cdc2022extbmi",
+   "name": "CDC Extended BMI-for-age (Dec 2022)",
+   "use": "BMI above 95th percentile",
+   "licence": "US Government public domain",
+   "recommended": true
+  },
+  {
+   "id": "who2007",
+   "name": "WHO Reference 2007 (5-19 years)",
+   "indicators": [
+    "height-for-age 5-19",
+    "weight-for-age 5-10",
+    "BMI-for-age 5-19"
+   ],
+   "licence": "Commercial terms unconfirmed",
+   "australianUse": "NT 2-18",
+   "recommended": false,
+   "option": "per-clinic setting if approved"
+  },
+  {
+   "id": "aap2017bp",
+   "name": "AAP 2017 paediatric BP tables (Flynn et al.)",
+   "licence": "AAP copyright: permission required",
+   "recommended": "after permission"
+  },
+  {
+   "id": "nhbpep2004",
+   "name": "Fourth Report 2004 BP regression coefficients",
+   "licence": "US Government public domain",
+   "recommended": false,
+   "note": "Superseded; includes overweight children"
+  },
+  {
+   "id": "fleming2011hr",
+   "name": "Fleming et al. 2011 heart-rate centiles",
+   "licence": "Confirm",
+   "recommended": false
+  }
+ ],
+ "schedule": {
+  "source": "AADPA 2022 5.7.6, 5.7.7, 5.1.2",
+  "height": "baseline; every 6 months",
+  "weight": "baseline; 3 and 6 months after start; every 6 months; more often if concerns",
+  "heartRateAndBP": "baseline; before and after each dose change; every 6 months",
+  "note": "Clinician-customisable defaults; reminders anchored to medication start date."
+ },
+ "validation": [
+  "CDC self-consistency (tabulated percentiles -> z within 0.001)",
+  "CDC SAS oracle comparison (tolerance 0.01)",
+  "Extended BMI continuity at P95",
+  "Method vectors GEN-LMS-01..04, GEN-BMI-01",
+  "AAP lookup round-trip after permission"
+ ],
+ "versioning": "Store reference id, version, retrieval date, checksum with every derived value; never recompute history silently."
+}

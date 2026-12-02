@@ -1,0 +1,9 @@
+Your access request
+
+Hello {{display_name}},
+
+Your request for access to Monitor was not approved.
+
+If you think this is a mistake, please contact us at support@threadline.com.au.
+
+The Threadline team

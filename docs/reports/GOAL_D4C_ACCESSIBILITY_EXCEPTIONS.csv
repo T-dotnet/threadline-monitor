@@ -1,0 +1,6 @@
+ID,Area,Status,Evidence,Remaining dependency,Release implication
+A11Y-01,Screen-reader behaviour,Not independently verified,"Accessible names and labels passed automated browser checks","Manual NVDA, JAWS, VoiceOver and TalkBack testing by qualified assessors","Required before a formal conformance claim"
+A11Y-02,Representative-user evaluation,Not started,"Keyboard, focus, contrast and reflow engineering checks passed","Recruit representative disabled users under an approved evaluation protocol","Required for production usability assurance"
+A11Y-03,PDF accessibility,Partial,"Searchable text, logical generation structure and accessible alternatives are implemented","Formal PDF/UA validation and human reading-order review","Required before claiming accessible PDF conformance"
+A11Y-04,Cross-browser and operating-system matrix,Partial,"Local current Chrome browser checks passed","Supported-browser definition plus Safari, Firefox, Edge and operating-system assistive-technology verification","Required before a broad compatibility claim"
+A11Y-05,Digital exclusion and fallback,Partial,"Mobile layouts and concise progressive disclosure passed","Approved language-access, assisted-completion and non-digital fallback service design","Tracked under canonical requirement 10.13"

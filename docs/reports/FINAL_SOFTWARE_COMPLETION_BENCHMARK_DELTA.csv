@@ -1,0 +1,12 @@
+"requirement_id","status_before","status_after","new_evidence","remaining_boundary"
+"01.06","Partial","Partial","Fresh genuine SNAP-5 to Monitor regression passed 32 of 32 checks in output/goal-d3b/live-acceptance.json.","Authoritative SNAP-5 definition, content rights and clinical release approval remain external gates."
+"01.11","Verified","Verified","Navigator transfer preserved a byte-identical original Evidence Report PDF in output/navigator-integration/navigator-monitor-e2e.json.","Primary Navigator connection remains subject to Jesse review and product-owner deployment approval."
+"03.04","Verified","Verified","Fresh dedicated teacher journey passed real hosted save, resume and submission; screenshot and manifest are retained.","Clinical release and interim SWAN licensing remain separate gates."
+"04.04","Verified","Verified","Fresh scoped teacher invitation completed against hosted Monitor services without changing curated invitations.","Clinical and instrument release gates remain."
+"10.07","Verified","Verified","Navigator family authorisation, revocation, concurrency, confidentiality and cross-patient binding passed in an isolated environment.","Production legal wording and primary deployment approval remain separate gates."
+"12.11","Partial","Partial","All eight SMS templates, limits, consent and restricted-recipient controls remain verified.","SMTP2GO ticket 421696 must enable Australian shared-pool routing before a genuine restricted-recipient SMS can pass."
+"12.12","Verified","Verified","Twenty hosted email templates, one genuine received email and provider authentication remain verified.","No remaining engineering dependency for restricted expert-evaluation email delivery."
+"15.05","Partial","Partial","The fresh 32-check regression verifies voluntary synthetic SNAP-5 progression and failure boundaries.","SNAP-5 content rights, authoritative definition and product agreement remain unresolved."
+"15.06","Verified","Verified","Actual SNAP-5 and Navigator paths now verify versioned contracts, source attribution and historical definition handling.","Cross-product clinical review remains a release gate."
+"15.07","Verified","Verified","Actual Navigator and SNAP-5 transfers verify consent, identity matching, revocation, scope and duplicate controls.","Primary Navigator deployment remains separately gated."
+

@@ -1,0 +1,9 @@
+{
+  "template_key": "family_invitation",
+  "proposed_version": 3,
+  "audience": "family",
+  "mandatory": true,
+  "subject": "Your care team has invited you to Threadline",
+  "preview_text": "Accept your secure invitation.",
+  "safety_message": false
+}

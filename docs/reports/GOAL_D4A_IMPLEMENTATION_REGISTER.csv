@@ -1,0 +1,8 @@
+Requirement,Monitor status,Implementation evidence,Executed verification,Remaining dependency
+T-01,Implemented,"src/ui/thread-line.tsx; src/domain/thread-experience.ts","test/goal-d4-thread-experience.test.tsx; family, clinician and settings browser captures","Navigator and SNAP-5 presentation remain separate product work"
+T-02,Implemented,"src/app/ThreadExperience.tsx; src/app/FamilyHome.tsx; src/app/ClinicianHome.tsx","Local Chromium family mobile and clinician desktop captures; Vitest","Navigator home strip requires Jesse approval"
+T-03,Implemented,"src/app/ThreadExperience.tsx; src/app/PatientWorkspace.tsx","Source attribution, status boundary and SNAP-5 copy tests passed","Navigator Prior screening variant requires Jesse approval"
+T-04,Implemented,"src/app/ConnectedProductsPanel.tsx","Thread settings desktop capture; accessibility test","Navigator settings restyle requires Jesse approval"
+T-05,Implemented where applicable,"src/app/ConnectedProductsPanel.tsx","Invitation preview, two-decision summary and identity-refusal tests passed","Source-product sharing controls remain in the source product"
+T-06,Implemented where applicable,"src/app/ConnectedProductsPanel.tsx","Accessible disconnection confirmation-sheet test passed","Sharing expansion is confirmed in the source product because Monitor cannot expand source authority"
+T-07,Implemented,"src/app/ThreadExperience.tsx; src/app/ConnectedProductsPanel.tsx; src/app/FamilyHome.tsx","Copy guard verifies 'as SNAP-5 reported it'; full test suite passed","Navigator copy pass requires Jesse approval"

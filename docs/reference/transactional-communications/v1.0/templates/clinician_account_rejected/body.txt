@@ -1,0 +1,14 @@
+Your access request
+
+Hello {{display_name}},
+
+Your request for access to Threadline Monitor wasn't approved.
+
+If you think this is a mistake, or your circumstances have changed, please contact us and we'll look at it again.
+
+Contact us at support@threadline.com.au.
+
+Threadline Monitor is not an emergency or continuously monitored service.
+
+Threadline Monitor
+Need help? support@threadline.com.au

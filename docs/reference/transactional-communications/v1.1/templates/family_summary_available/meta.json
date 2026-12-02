@@ -1,0 +1,9 @@
+{
+  "template_key": "family_summary_available",
+  "proposed_version": 3,
+  "audience": "family",
+  "mandatory": false,
+  "subject": "Your review summary is ready",
+  "preview_text": "Your clinician has shared a review summary.",
+  "safety_message": false
+}

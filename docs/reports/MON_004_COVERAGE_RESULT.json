@@ -1,0 +1,17 @@
+{
+  "schema": "threadline.monitor.mon004.coverage-closeout.v1",
+  "generatedOn": "2026-11-30",
+  "provider": "v8",
+  "testFilesPassed": 44,
+  "testsPassed": 267,
+  "rootCause": "The test/** exclusion matched the absolute checkout directory name monitor-communication-test and excluded all source files.",
+  "correction": "Removed only test/** from coverage.exclude. Vitest continues to exclude configured test and setup files.",
+  "thresholdsChanged": false,
+  "metrics": {
+    "statements": { "covered": 3209, "total": 6664, "percent": 48.15, "threshold": 46 },
+    "branches": { "covered": 2524, "total": 6532, "percent": 38.64, "threshold": 34 },
+    "functions": { "covered": 862, "total": 2307, "percent": 37.36, "threshold": 32 },
+    "lines": { "covered": 2500, "total": 4268, "percent": 58.57, "threshold": 57 }
+  },
+  "passed": true
+}

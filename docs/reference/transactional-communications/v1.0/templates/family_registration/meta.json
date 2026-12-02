@@ -1,0 +1,24 @@
+{
+ "template_key": "family_registration",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Account",
+ "audience": "family",
+ "trigger": "profiles insert where role = family (private.queue_profile_communication)",
+ "recipient": "Newly registered parent or carer",
+ "mandatory": true,
+ "subject": "Welcome to Threadline Monitor",
+ "preview_text": "Your account is ready. Your child's story starts here.",
+ "variables_required": [
+  "action_url"
+ ],
+ "variables_optional": [
+  "display_name"
+ ],
+ "variables_used": [
+  "action_url",
+  "display_name"
+ ],
+ "cta_label": "Open Monitor",
+ "cta_destination": "{{action_url}}"
+}

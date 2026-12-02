@@ -1,0 +1,13 @@
+instrument,owner,paper,electronic_reproduction,internal_development,private_synthetic_demo,external_demo_collaborators,research,clinical,commercial_software,private_repo,compiled_bundles,modification,scoring_algorithm,normative_data,overall_status,key_source
+SNAP-5,Jim Swanson (with UoM contributors),D,D,D,D,D,D,D,D,D,D,D,D,D,AGREED_IN_PRINCIPLE_DRAFT_v0.3_UNSIGNED,SNAP-5_Digital_Licence_v0.3.docx
+SWAN,Dr. James Swanson (PhenX distribution),P,P,P,P,P,P,P,U,P,U,U,P,NONE,PERMISSION_NOT_REQUIRED_COMMERCIAL_UNCONFIRMED,phenxtoolkit.org/protocols/view/121502
+RCADS-25,Bruce F. Chorpita and Susan H. Spence (UCLA Child FIRST),P_individual/RP_institutional,PC_810,PC_810,PC_810,U,RP,RP_or_PC_810,X_or_U,PC,U_or_X,RP,PC,PC,GRANTED_810_SCOPE_TO_CONFIRM,rcads.ucla.edu/permissionsoverview
+SDQ,Robert Goodman (youthinmind),P_noncommercial,X,X,X,X,P_paper/RP_electronic,P_paper/RP_electronic,RP,RP,RP,X,RP,RP,UNLICENSED_ELECTRONIC_PROHIBITED,sdqinfo.org
+WFIRS-P,University of British Columbia (CADDRA),P,PC,PC,PC,PC,PC,PC,U,PC,PC,X,P,NONE,PUBLIC_DOMAIN_NO_MODIFICATION,WFIRS-Parent_with_Instructions_May_2012.pdf
+CGI-S/CGI-I,US Government (Guy 1976),P,P,P,P,P,P,P,P,P,P,P,P,NONE,PUBLIC_DOMAIN,DHEW (ADM) 76-338
+Pittsburgh Side-Effects,William E. Pelham Jr / FIU CCF (unconfirmed),U,U,U,U,U,U,U,U,U,U,U,NONE_OFFICIAL,NONE,TERMS_UNKNOWN,ccf.fiu.edu/research/_assets/side-effects.pdf
+CDC 2000 growth + 2022 extended BMI,US CDC,n/a,P,P,P,P,P,P,P,P,P,n/a,P,P,PUBLIC_DOMAIN,cdc.gov/growthcharts
+WHO 2006 standards / 2007 reference,WHO,n/a,U,P,P,U,P,U,U,U,U,n/a,P,U,COMMERCIAL_UNCONFIRMED,who.int growth reference pages; Anthro licence
+AAP 2017 BP tables,American Academy of Pediatrics,n/a,RP,RP,RP,RP,RP,RP,RP,RP,RP,n/a,n/a,RP,PERMISSION_REQUIRED,Flynn et al Pediatrics 2017
+Fourth Report 2004 BP,US NHLBI,n/a,P,P,P,P,P,P,P,P,P,n/a,P,P,PUBLIC_DOMAIN_SUPERSEDED,NHBPEP Fourth Report
+Fleming 2011 HR centiles,Elsevier / authors,n/a,U,U,U,U,U,U,U,U,U,n/a,n/a,U,CONFIRM,Lancet 2011;377:1011-18

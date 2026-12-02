@@ -1,0 +1,25 @@
+{
+  "schema": "threadline.monitor.mon004.forward-containment.v2",
+  "generatedAt": "2026-11-29T23:20:25.915Z",
+  "environment": "disposable embedded PostgreSQL",
+  "destructiveRollbackExecuted": false,
+  "passed": true,
+  "assertions": [
+    {
+      "name": "representative goal, progress, lifecycle and audit history exists before containment",
+      "ok": true
+    },
+    {
+      "name": "forward containment removes authenticated access to MON-004 mutation entry points",
+      "ok": true
+    },
+    {
+      "name": "forward containment preserves MON-004 tables",
+      "ok": true
+    },
+    {
+      "name": "forward containment preserves goal, progress, lifecycle and audit history",
+      "ok": true
+    }
+  ]
+}

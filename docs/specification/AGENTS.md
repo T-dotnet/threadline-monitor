@@ -1,0 +1,11 @@
+# Threadline Monitor – agent instructions
+Version 0.1 | 26 November 2026 | Draft for implementation
+
+Build a fully functioning private synthetic-data demonstrator, not a slideware prototype. Read PRODUCT_SPEC.md, UX_SPEC.md, MEASUREMENT_REGISTER.md, TECHNICAL_ARCHITECTURE.md, INTEROPERABILITY.md and IMPLEMENTATION_PLAN.md before changing code. The decision log governs product choices; unresolved clinical or integration questions are not permission to invent answers.
+
+Four principles: clinical rigour, functional completeness, radical simplicity, seamless interoperability. Prefer a small standalone React/Vite application following SNAP-5 patterns; inspect actual reference code before reuse. Use Threadline-owned UI tokens and permitted components; Yonder is inspiration only, never copy code, assets or layouts. Do not modify reference repositories. Record source commit and permission for reused material. New private repo Threadline-Org/threadline-monitor; separate database, auth, deployment and secrets. Never use real patient data in this demonstrator, even if a live integration exists. No production connections or outbound clinical messages without explicit approval and verified test environment.
+
+Clinical boundary: organise and describe measurements and changes, never diagnose, prescribe, recommend treatment or infer causality. Preserve source and uncertainty. Do not invent instrument wording, scoring, clinical thresholds, intervals or growth references. Use approved definitions or clearly labelled synthetic test instruments; block clinical deployment until verified. Do not assume family observation inbox is monitored in real time. Make emergency/urgent-care limitations clear. AI outputs are drafts, grounded in source records; deterministic calculations outside model; clinician approves clinical report. No PHI in logs or external AI services.
+
+Work in small branches and reviewable commits; pin dependency versions and lockfile; migrations and tests checked in. Test positive and negative access paths, idempotency, persistence, audit, a11y, mobile and browser flows. Never claim integration works from a mock. Record evidence of tests, environment and limitations in release notes. Stop before provisioning paid services, touching production, or reusing disputed IP. Maintain DECISION_LOG.md and IP_PROVENANCE.md as work proceeds.
+

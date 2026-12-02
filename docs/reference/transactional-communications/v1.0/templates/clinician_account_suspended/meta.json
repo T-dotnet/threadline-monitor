@@ -1,0 +1,21 @@
+{
+ "template_key": "clinician_account_suspended",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Account",
+ "audience": "clinician",
+ "trigger": "profiles.status changes to suspended for a clinician",
+ "recipient": "Suspended clinician",
+ "mandatory": true,
+ "subject": "Your Threadline Monitor access has been paused",
+ "preview_text": "You can't sign in at the moment. Contact us for help.",
+ "variables_required": [],
+ "variables_optional": [
+  "display_name"
+ ],
+ "variables_used": [
+  "display_name"
+ ],
+ "cta_label": null,
+ "cta_destination": null
+}

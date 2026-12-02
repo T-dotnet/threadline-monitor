@@ -1,0 +1,11 @@
+Your account has been created
+
+Hello {{display_name}},
+
+Thanks for registering with Threadline.
+
+An administrator will review your access and email you with the outcome.
+
+Approval gives access to this evaluation environment. It does not verify professional registration.
+
+The Threadline team

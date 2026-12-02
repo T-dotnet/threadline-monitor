@@ -1,0 +1,21 @@
+{
+  "schema": "threadline.monitor.mon015-final-gp-correction.v1",
+  "generatedAt": "2026-12-01T22:59:35.766Z",
+  "designVersion": "2.0",
+  "rendererVersion": "phase75f-v1",
+  "normalWorkflow": true,
+  "approvedArtifactsPersisted": true,
+  "externalDelivery": false,
+  "syntheticOnly": true,
+  "reports": [
+    {
+      "reportId": "bd2428b9-5f89-4e84-a18d-51a5ca35c7c3",
+      "title": "GP Progress Letter",
+      "documentType": "primary_care_update",
+      "version": 3,
+      "sha256": "36786d1528c4734355700d5ac310a8bc872ab2277f29d20c98c32a760e5ebe74",
+      "bytes": 34829,
+      "file": "03_GP_Progress_Letter_Noah_Final.pdf"
+    }
+  ]
+}

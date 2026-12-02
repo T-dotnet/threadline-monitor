@@ -1,0 +1,14 @@
+{
+  "schema": "threadline.monitor.teacher-acceptance-fixture.v1",
+  "generatedAt": "2026-11-29T07:18:15.127Z",
+  "syntheticOnly": true,
+  "patientRef": "a19140efd818d213",
+  "requestRef": "ce74eeb41c632000",
+  "informant": "teacher",
+  "instrument": {
+    "key": "swan",
+    "version": "phenx-px121502"
+  },
+  "dueDate": "2026-12-06",
+  "curatedRecordsChanged": false
+}

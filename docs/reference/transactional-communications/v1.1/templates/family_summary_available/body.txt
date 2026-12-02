@@ -1,0 +1,9 @@
+Your review summary is ready
+
+Your clinician has shared a review summary with you.
+
+For privacy, the summary is not attached to this email.
+
+Read summary: {{action_url}}
+
+The Threadline team

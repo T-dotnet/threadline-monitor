@@ -1,0 +1,9 @@
+{
+  "template_key": "account_security_notice",
+  "proposed_version": 3,
+  "audience": "account",
+  "mandatory": true,
+  "subject": "Your account has been updated",
+  "preview_text": "Review this change by signing in directly.",
+  "safety_message": false
+}

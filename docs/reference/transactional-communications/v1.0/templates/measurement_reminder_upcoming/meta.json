@@ -1,0 +1,23 @@
+{
+ "template_key": "measurement_reminder_upcoming",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Questionnaires",
+ "audience": "family",
+ "trigger": "public.schedule_due_communications, request due within the upcoming window",
+ "recipient": "Parent or carer with an open request",
+ "mandatory": false,
+ "subject": "Reminder: your questionnaire is due {{due_date}}",
+ "preview_text": "A quick reminder. It's still waiting for you in Monitor.",
+ "variables_required": [
+  "action_url",
+  "due_date"
+ ],
+ "variables_optional": [],
+ "variables_used": [
+  "action_url",
+  "due_date"
+ ],
+ "cta_label": "Open questionnaire",
+ "cta_destination": "{{action_url}}"
+}

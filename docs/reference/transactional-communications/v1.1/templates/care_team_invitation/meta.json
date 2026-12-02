@@ -1,0 +1,9 @@
+{
+  "template_key": "care_team_invitation",
+  "proposed_version": 3,
+  "audience": "clinician",
+  "mandatory": true,
+  "subject": "You have been invited to a care team",
+  "preview_text": "Sign in with this email address to review the invitation.",
+  "safety_message": false
+}

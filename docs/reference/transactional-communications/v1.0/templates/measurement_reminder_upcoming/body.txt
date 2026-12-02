@@ -1,0 +1,12 @@
+Your questionnaire is due soon
+
+Just a reminder that your questionnaire in Threadline Monitor is due on {{due_date}}.
+
+If you've already started, you'll pick up where you left off.
+
+Open questionnaire: {{action_url}}
+
+Threadline Monitor isn't monitored continuously. If anyone is in immediate danger, call 000. For other worries, contact your care team or GP.
+
+Threadline Monitor
+Need help? support@threadline.com.au

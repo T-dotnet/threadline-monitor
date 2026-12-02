@@ -1,0 +1,8 @@
+docs/foundations/v0.2/** -text
+references/**/*.pdf binary
+references/**/*.docx binary
+references/**/*.pptx binary
+output/**/*.pdf binary
+test/fixtures/goal-e-v1.1/** -text
+test/fixtures/goal-e-v1.1/documents/*.pdf binary
+test/fixtures/goal-e-v1.1/generators/build_pack.py whitespace=-trailing-space

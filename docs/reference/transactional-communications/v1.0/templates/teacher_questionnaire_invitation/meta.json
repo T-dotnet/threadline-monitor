@@ -1,0 +1,24 @@
+{
+ "template_key": "teacher_questionnaire_invitation",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Questionnaires",
+ "audience": "teacher",
+ "trigger": "measurement_requests insert, respondent = teacher",
+ "recipient": "Invited teacher (no account)",
+ "mandatory": true,
+ "subject": "A short questionnaire about a student",
+ "preview_text": "A secure link, no account needed. It usually takes a few minutes.",
+ "variables_required": [
+  "action_url"
+ ],
+ "variables_optional": [
+  "due_date"
+ ],
+ "variables_used": [
+  "action_url",
+  "due_date"
+ ],
+ "cta_label": "Open questionnaire",
+ "cta_destination": "{{action_url}}"
+}

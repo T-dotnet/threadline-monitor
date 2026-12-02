@@ -1,0 +1,49 @@
+{
+  "schema": "threadline.monitor.mon015.deployment-evidence.v1",
+  "status": "ready_for_product_owner_review",
+  "applicationUrl": "https://threadline-monitor-integration.oliver-136.workers.dev",
+  "worker": "threadline-monitor-integration",
+  "sourceCommit": "7ae8fdc34c71592a5c0f610883be9f41d28f39fd",
+  "workerVersion": "d3b341b7-fb60-45f1-bae5-0d9f03983ffb",
+  "supabaseProjectRef": "qsocjtbeeoosufpxgqfk",
+  "region": "ap-southeast-2",
+  "syntheticOnly": true,
+  "privateGate": true,
+  "communicationsMode": "synthetic_only",
+  "externalCommunicationSent": false,
+  "incrementalCostUsd": 0,
+  "tests": {
+    "filesPassed": 49,
+    "testsPassed": 285,
+    "typeScript": "passed",
+    "securityGate": "passed",
+    "phase0Validation": "passed",
+    "productionBuild": "passed",
+    "hostedRoleVerification": "passed"
+  },
+  "coverage": {
+    "statementsPercent": 49.24,
+    "branchesPercent": 39.69,
+    "functionsPercent": 38.03,
+    "linesPercent": 59.85
+  },
+  "sonar": {
+    "executed": false,
+    "reason": "No authorised local Sonar server, scanner or Java runtime, and external code upload is prohibited."
+  },
+  "pgTap": {
+    "executed": false,
+    "reason": "Approved PGTAP_SQL_PATH and compatible portable PostgreSQL runtime were unavailable."
+  },
+  "clinicalFixtureCorrections": {
+    "appendOnlyLinks": 12,
+    "originalRowsChanged": false,
+    "cdcPhysicalReplacements": 6,
+    "medicationReplacements": 6
+  },
+  "approvedReportArtifacts": 5,
+  "reportDesignVersion": "2.0",
+  "approvedArtifactByteMatches": 5,
+  "renderedPagesVisuallyInspected": 11,
+  "finalAssetFreezePending": true
+}

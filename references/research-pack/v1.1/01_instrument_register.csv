@@ -1,0 +1,10 @@
+family,instrument,forms_in_pack,version_recorded,owner,rights_tier,content_status,scoring_status,monitor_role,candidate_stages,ages,informants,key_pending
+SNAP-5,SNAP-5,external (7 variants in snap5 repo),repo,Jim Swanson et al.,External (draft licence),external,external,Core ADHD symptoms,S1 S2 S4 S5 S6,per variant,parent;teacher;self,Signed licence; thresholds (D-SNAP5-2)
+SWAN,SWAN,informant (parent/teacher),PhenX 121502 (page Ver 49.5),Dr. James Swanson (PhenX),A,complete,ready (PhenX average),Interim symptom scale / snap5 legacy,optional,6-17 norms,parent;teacher,Code reconciliation (D-SWAN-4); commercial confirmation
+RCADS,RCADS-25 Youth,youth,RCADS-25-Y-EN (no UCLA version label),Chorpita & Spence (UCLA),B,complete,ready + interim configs,Anxiety/low mood (conditional),S1 S5 conditional,US grade 3-12 norms,child,810 scope (enquiry 2); item 18 safety (D-RCADS-2)
+RCADS,RCADS-25 Caregiver,caregiver,RCADS-25-CG-EN,Chorpita & Spence (UCLA),B,complete,ready + interim configs,Anxiety/low mood (conditional),S1 S5 conditional,US grade 3-12 norms,caregiver,810 scope; item 18 safety
+SDQ,SDQ parent,P4-10; P4-10 FU; P11-17; P11-17 FU (metadata only),English (Australia) (c) 2005,Robert Goodman (youthinmind),C,metadata-only (wording withheld),blocked_unlicensed,Broad screen (if licensed),none until licensed,4-17,parent,youthinmind licence (enquiry 1)
+WFIRS,WFIRS-P,parent,Version October 2011,UBC (CADDRA),A,complete,ready,Functional impairment,S1 S2 S4(end) S5,6-17 validated,parent,Younger-child suitability (D-WFIRS-2); thresholds (D-WFIRS-1)
+CGI,CGI-S,clinician,Guy 1976 028-CGI item 1,US Government,A,complete,ready,Clinician global severity,S2 S4 S5,any,clinician,Wording display (D-CGI-1)
+CGI,CGI-I,clinician,Guy 1976 028-CGI item 2,US Government,A,complete,ready,Clinician global improvement,S4 S5 S6,any,clinician,Reference point (D-CGI-2)
+Pittsburgh,Pittsburgh Side-Effects Rating Scale,parent/teacher,FIU CCF form (PDF 2013),Pelham / FIU CCF (unconfirmed),C,complete (held; do not render),blocked (no official scoring),Tolerability item-level,S2 S4 S5 S6,not specified,parent;teacher,Terms (enquiry 4); codes (D-PSERS-1)

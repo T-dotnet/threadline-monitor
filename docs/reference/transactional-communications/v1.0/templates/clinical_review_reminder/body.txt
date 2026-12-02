@@ -1,0 +1,12 @@
+A review is coming up
+
+Your child's next review is scheduled for {{review_date}}.
+
+If there's anything to complete beforehand, you'll find it in Monitor. It's also a good time to add anything you've noticed recently.
+
+Open Monitor: {{action_url}}
+
+Threadline Monitor isn't monitored continuously. If anyone is in immediate danger, call 000. For other worries, contact your care team or GP.
+
+Threadline Monitor
+Need help? support@threadline.com.au

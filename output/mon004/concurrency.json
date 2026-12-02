@@ -1,0 +1,23 @@
+{
+  "schema": "threadline.monitor.mon004.concurrency.v1.1",
+  "generatedAt": "2026-11-29T22:48:55.514Z",
+  "passed": true,
+  "assertions": [
+    {
+      "name": "concurrent plan confirmation commits exactly one complete plan",
+      "ok": true
+    },
+    {
+      "name": "concurrent message reads are idempotent",
+      "ok": true
+    },
+    {
+      "name": "concurrent goal transitions append one lifecycle event",
+      "ok": true
+    },
+    {
+      "name": "concurrent reviewer provisioning reconciles one active workspace",
+      "ok": true
+    }
+  ]
+}

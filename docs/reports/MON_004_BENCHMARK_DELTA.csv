@@ -1,0 +1,2 @@
+requirement_id,previous_status,current_status,change_authority,evidence,notes
+10.18,Blocked,Verified,Approved WP0 reconciliation,"monitor.threadline.com.au private gate, authentication and no-index verification","This accepted pre-implementation delta is retained. MON-004 local implementation proposes no additional canonical status changes."

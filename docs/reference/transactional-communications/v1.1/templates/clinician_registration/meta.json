@@ -1,0 +1,9 @@
+{
+  "template_key": "clinician_registration",
+  "proposed_version": 3,
+  "audience": "clinician",
+  "mandatory": true,
+  "subject": "Your Threadline account has been created",
+  "preview_text": "We will let you know when your access has been reviewed.",
+  "safety_message": false
+}

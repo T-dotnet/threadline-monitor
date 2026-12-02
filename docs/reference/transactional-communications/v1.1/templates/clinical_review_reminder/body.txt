@@ -1,0 +1,9 @@
+Your child's review is coming up
+
+Your child's review is scheduled for {{review_date}}.
+
+Anything to complete before the appointment is waiting in Monitor.
+
+Open Monitor: {{action_url}}
+
+The Threadline team

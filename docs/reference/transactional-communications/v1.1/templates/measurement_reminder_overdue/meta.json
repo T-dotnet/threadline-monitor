@@ -1,0 +1,9 @@
+{
+  "template_key": "measurement_reminder_overdue",
+  "proposed_version": 3,
+  "audience": "family",
+  "mandatory": false,
+  "subject": "Your questionnaire is still waiting",
+  "preview_text": "You can still complete it.",
+  "safety_message": true
+}

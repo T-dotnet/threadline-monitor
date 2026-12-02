@@ -1,0 +1,14 @@
+{
+  "schema": "threadline.monitor.measurement-test-vector-manifest.v1",
+  "sourceSchema": "threadline.monitor.measurement-test-vectors.v1.1",
+  "sourceSha256": "5531B220A2E35F932BBFCB5E221355E4C6CA216C027BA2CE2AC8818F15C6B878",
+  "preservedOriginal": { "path": "references/research-pack/v1.1/validation/TEST_VECTORS_v1.1.json", "count": 40, "changed": false },
+  "additional": {
+    "count": 32,
+    "acceptanceCount": 31,
+    "alternativeMethodologyCount": 1,
+    "acceptanceIds": ["CDC-G-01","CDC-G-02","CDC-G-03","CDC-G-04","CDC-G-05","CDC-G-06","CDC-B-01","CDC-B-02","CDC-B-03","CDC-G-07","BP-01","BP-02","BP-03","BP-04","BP-05","BP-06","HR-01","HR-02","HR-03","HR-04","HR-05","HR-06","PR-01","PR-02","PR-03","PR-04","PR-05","ME-01","ME-02","ME-03","ME-04"],
+    "alternativeMethodologyIds": ["CDC-G-04N"]
+  },
+  "selectedMethods": { "growth": "cdc-lms-linear-interp-v1", "heartRate": "nhanes-rpr-2011-bracket-v1", "bloodPressure": "aap2017-table-comparison-v1 structural only", "promis": "local-complete-response-table-v1 inactive" }
+}

@@ -1,0 +1,9 @@
+{
+  "template_key": "clinical_review_reminder",
+  "proposed_version": 3,
+  "audience": "family",
+  "mandatory": false,
+  "subject": "Your child's review is on {{review_date}}",
+  "preview_text": "Check Monitor for anything to complete beforehand.",
+  "safety_message": false
+}

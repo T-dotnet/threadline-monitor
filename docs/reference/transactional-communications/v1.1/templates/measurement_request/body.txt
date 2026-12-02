@@ -1,0 +1,9 @@
+A questionnaire is ready
+
+Your care team has asked you to complete a questionnaire.
+
+Please complete it by {{due_date}}. You can save your progress and return later.
+
+Start questionnaire: {{action_url}}
+
+The Threadline team

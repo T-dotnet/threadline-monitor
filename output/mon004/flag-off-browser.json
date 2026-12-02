@@ -1,0 +1,33 @@
+{
+  "schema": "threadline.monitor.mon004.flag-off-browser/1.0",
+  "generatedAt": "2026-11-29T23:28:45.078Z",
+  "source": "local production build with VITE_THREAD_CHAPTERS=false",
+  "hostedDataSource": "isolated synthetic Supabase project",
+  "communicationSent": false,
+  "humanUsabilityClaim": false,
+  "results": [
+    {
+      "role": "clinician",
+      "expected": "What needs your attention",
+      "forbidden": "Good morning",
+      "expectedPresent": true,
+      "redesignedGreetingAbsent": true,
+      "horizontalOverflow": false,
+      "screenshot": "docs/screenshots/mon004-flag-off-regression/clinician-flag-off.png",
+      "sha256": "554a42997160cd3786daed93a0d885939af5e8af54b0dadad862020336518809",
+      "passed": true
+    },
+    {
+      "role": "family",
+      "expected": "Care team connected",
+      "forbidden": "Hello",
+      "expectedPresent": true,
+      "redesignedGreetingAbsent": true,
+      "horizontalOverflow": false,
+      "screenshot": "docs/screenshots/mon004-flag-off-regression/family-flag-off.png",
+      "sha256": "36085f052c1ef188026939b55981129f6ab29ca1d65e6837fe1da9e47cd50bf5",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

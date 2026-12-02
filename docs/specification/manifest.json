@@ -1,0 +1,56 @@
+{
+  "packVersion": "0.1",
+  "receivedDate": "2026-11-26",
+  "algorithm": "sha256",
+  "files": {
+    "AGENTS.md": {
+      "sourceSha256": "fc286d577c48e23e4096b45757f164787523e2ab5e81dc798bba71097cea9279",
+      "repositorySha256": "e174600912ae142d8b45b3b1ecc26f0e135609491313d26a59f28bf6edab193d"
+    },
+    "CLINICAL_FOUNDATIONS.md": {
+      "sourceSha256": "b0ebac67c63ed1ac21a384de128aba14914717cdfbda60df89ff4818b7a2334c",
+      "repositorySha256": "51050c30a450b9e3da9f6aa2a269322d32fe8b2ebc05f872b5875139d1bb870a"
+    },
+    "DECISION_LOG.md": {
+      "sourceSha256": "6f59435e5e793f4fc0034758b8d5702227e32f9fd34bec625d28cfab1ba44e13",
+      "repositorySha256": "90b721d8c5c4f6b86eb79f3c9d1f291bc18254cec824d2ff0c265fcd32e18863"
+    },
+    "IMPLEMENTATION_PLAN.md": {
+      "sourceSha256": "667b4b07aaa1a8618839edefba3b0a9f1cb7f0baade517c9c859631344c22512",
+      "repositorySha256": "1b011eb599f450063720a1c1fd875450cf5b3dc261db4a8759ac264db36e0c1b"
+    },
+    "INTEROPERABILITY.md": {
+      "sourceSha256": "b3a715564d12e522ea42ecef6b2b63988e24a1f24bdcbe5b0ff51b0456ee341f",
+      "repositorySha256": "c7ea9bc1d6156cead66f7e636dbe898458ec19286d4cd9929f6178ddd3e442a4"
+    },
+    "IP_PROVENANCE.md": {
+      "sourceSha256": "655ebe7b0161c76753643d6b4257e1579a23515d87c7bee44d7a69aa61cb2294",
+      "repositorySha256": "735cb703ba04e8a41b30297818c2d26dde25387c1d2cb0f63025c64acd32a355"
+    },
+    "MEASUREMENT_REGISTER.md": {
+      "sourceSha256": "26dfa55b73b769023c2f2223310ebbcd31c7bca74dd089960a818bd0aaf36ca0",
+      "repositorySha256": "1379813d262a3b74a249995e9dd8f27bee8119d53668eae5d7d931aa1f3dd357"
+    },
+    "PRODUCT_SPEC.md": {
+      "sourceSha256": "62cac0ac2d25bdddd4b69a0df9a99213fe659d8c9f442232627e6bfca2be7e86",
+      "repositorySha256": "cef936e89bd532896a43effd6335711368a591638d4349c0a1dba7aeb6b40dcd"
+    },
+    "README.md": {
+      "sourceSha256": "ec0619544e85b07cabc5447576155c5559e5521e42179afd4ffb0ea4520b5fdc",
+      "repositorySha256": "fd56e4cb79dbead6931a96fa6a61ae2f2a0d5cb4f0b5e62d6d565b7884ae5489"
+    },
+    "REFERENCE_REGISTER.md": {
+      "sourceSha256": "bdcaf76655a003cd88e8e92bd0c049e8696826bf62aadca971490887526188ae",
+      "repositorySha256": "e3510f9540c3d38f768cb6116b55d91a5ed437a41fea5f506bd158719202ccdd"
+    },
+    "TECHNICAL_ARCHITECTURE.md": {
+      "sourceSha256": "aa113d342f668bdddb398979484833a25714eba217d2205eef93fdd0697f89d4",
+      "repositorySha256": "db7f9597e3d548f090b0743f3f8395a15a4947dd1aba27e207b5716452c22a04"
+    },
+    "UX_SPEC.md": {
+      "sourceSha256": "bfd31781c95028e1a01710e7dfb72a573c344b910e528bc175238850feb6ef76",
+      "repositorySha256": "f7dca8df2a02414dc555c3898d94fb934b1408f04ce4d693bca6192d776ee44e"
+    }
+  }
+}
+

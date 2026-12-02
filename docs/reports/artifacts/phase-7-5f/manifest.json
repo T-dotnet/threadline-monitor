@@ -1,0 +1,49 @@
+{
+  "schema": "threadline.monitor.phase75f-report-showcase.v1",
+  "syntheticOnly": true,
+  "source": "Persisted Priya report snapshot captured from the independent Monitor Supabase project, with governed scientific-reference snapshots added for this showcase render.",
+  "rendererVersion": "phase75f-v1",
+  "generatedAt": "2026-11-26T22:06:33.224Z",
+  "artifacts": [
+    {
+      "file": "PRIYA_CLINICAL_REVIEW_REPORT_COMPLEX.pdf",
+      "kind": "complex",
+      "audience": "clinician",
+      "sourceReportId": "66168357-be49-4c62-b863-1483e5e4db33",
+      "sourceApprovedAt": "2026-11-26T17:23:10.544962+00:00",
+      "rendererVersion": "phase75f-v1",
+      "bytes": 47977,
+      "sha256": "819398c9b7fa8ea6122ad1eb9c03c6fb990ddcb7c902d83bcca6e119f03a89c7"
+    },
+    {
+      "file": "PRIYA_FAMILY_REVIEW_SUMMARY_COMPLEX.pdf",
+      "kind": "complex",
+      "audience": "family",
+      "sourceReportId": "a789969e-9d3c-4522-92ec-ca0e9d8b0911",
+      "sourceApprovedAt": "2026-11-26T17:23:10.606528+00:00",
+      "rendererVersion": "phase75f-v1",
+      "bytes": 29708,
+      "sha256": "274173d87f37dcae657f50f869af824557059ffdfee204798ab1c6c104690d07"
+    },
+    {
+      "file": "PRIYA_CLINICAL_REVIEW_REPORT_SHORT.pdf",
+      "kind": "short",
+      "audience": "clinician",
+      "sourceReportId": "66168357-be49-4c62-b863-1483e5e4db33",
+      "sourceApprovedAt": "2026-11-26T17:23:10.544962+00:00",
+      "rendererVersion": "phase75f-v1",
+      "bytes": 43258,
+      "sha256": "9fa253f34a9091d7e0da9364a3cad3612ba26a3140f6bf2474d61e83f4f9ba5e"
+    },
+    {
+      "file": "PRIYA_FAMILY_REVIEW_SUMMARY_SHORT.pdf",
+      "kind": "short",
+      "audience": "family",
+      "sourceReportId": "a789969e-9d3c-4522-92ec-ca0e9d8b0911",
+      "sourceApprovedAt": "2026-11-26T17:23:10.606528+00:00",
+      "rendererVersion": "phase75f-v1",
+      "bytes": 29414,
+      "sha256": "8a12312f72446bdc83dcee8acc3e0dc774ebf583685a72181d6bbe506cc7b435"
+    }
+  ]
+}

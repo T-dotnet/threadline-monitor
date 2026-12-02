@@ -1,0 +1,150 @@
+{
+  "schema": "threadline.monitor.phase75g-showcase-verification.v1",
+  "generatedAt": "2026-11-26T23:08:14.030Z",
+  "syntheticOnly": true,
+  "patient": {
+    "id": "f5a8c6bf-a2ee-47d1-bfd7-8d7c22071433",
+    "givenName": "Priya"
+  },
+  "qaPatient": {
+    "id": "70a08514-fa12-4d2f-bd21-83727e71a53d",
+    "givenName": "QA Regression"
+  },
+  "corrections": {
+    "enteredInError90KgCount": 4,
+    "correctedMeasurementCount": 13,
+    "records": [
+      {
+        "id": "220d0e4f-f52f-4c4b-a46f-4de971dc0b93",
+        "observed_on": "2026-11-26",
+        "weight_kg": 90,
+        "record_status": "entered_in_error",
+        "correction_reason": "Phase 7.5G demonstrator correction: repeated synthetic QA weight entry excluded from current clinical views.",
+        "corrected_at": "2026-11-26T22:53:26.899046+00:00"
+      },
+      {
+        "id": "7184cd2a-e86f-4a57-b8b1-d9aeb67ef872",
+        "observed_on": "2026-11-26",
+        "weight_kg": 90,
+        "record_status": "entered_in_error",
+        "correction_reason": "Phase 7.5G demonstrator correction: repeated synthetic QA weight entry excluded from current clinical views.",
+        "corrected_at": "2026-11-26T22:53:26.899046+00:00"
+      },
+      {
+        "id": "740da38c-858b-439d-9d36-bcd1882540a0",
+        "observed_on": "2026-11-26",
+        "weight_kg": 90,
+        "record_status": "entered_in_error",
+        "correction_reason": "Phase 7.5G demonstrator correction: repeated synthetic QA weight entry excluded from current clinical views.",
+        "corrected_at": "2026-11-26T22:53:26.899046+00:00"
+      },
+      {
+        "id": "45f73ef3-d875-4eae-a025-194845f06edb",
+        "observed_on": "2026-11-26",
+        "weight_kg": 90,
+        "record_status": "entered_in_error",
+        "correction_reason": "Phase 7.5G demonstrator correction: repeated synthetic QA weight entry excluded from current clinical views.",
+        "corrected_at": "2026-11-26T22:53:26.899046+00:00"
+      }
+    ]
+  },
+  "activeHistory": {
+    "measurements": 7,
+    "physicalMeasurements": 3,
+    "medications": 2,
+    "tolerability": 2,
+    "goals": 1
+  },
+  "reports": [
+    {
+      "reportId": "663432f8-ff9b-4dda-8de2-5dc883983530",
+      "audience": "clinician",
+      "version": 1,
+      "status": "approved",
+      "sharingStatus": "withheld",
+      "approvedAt": "2026-11-26T23:08:12.609077+00:00",
+      "reviewerId": "a2507eee-1c40-401d-af05-86f994df0a6b",
+      "authorId": "a2507eee-1c40-401d-af05-86f994df0a6b",
+      "approverId": "a2507eee-1c40-401d-af05-86f994df0a6b",
+      "evidenceReferenceIds": [
+        "cdc-growth",
+        "aadpa-2022",
+        "nice-ng87",
+        "dundee-2015",
+        "admire-2024",
+        "lewis-2019",
+        "fortney-2017",
+        "mta-1999",
+        "lavigne-2011",
+        "epstein-2016",
+        "delosreyes-2015",
+        "achenbach-1987",
+        "narad-2015",
+        "efron-1997",
+        "cortese-2018",
+        "carucci-2021",
+        "swanson-2017",
+        "kuczmarski-2002",
+        "jacob-2017",
+        "brinkman-2013",
+        "swan-phenx",
+        "cgi-1976",
+        "busner-2007"
+      ],
+      "rendererVersion": "phase75f-v1",
+      "sha256": "df8056e53a1c0480189e45590b9cf4f7c4de819f3d9da3ba2244e99e1c32b86c",
+      "byteLength": 54650,
+      "filename": "priya-phase75g-clinical-review-report.pdf"
+    },
+    {
+      "reportId": "af0f1324-880c-4a21-8689-bcd18542b787",
+      "audience": "family",
+      "version": 1,
+      "status": "approved",
+      "sharingStatus": "shared",
+      "approvedAt": "2026-11-26T23:08:12.609077+00:00",
+      "reviewerId": "a2507eee-1c40-401d-af05-86f994df0a6b",
+      "authorId": "a2507eee-1c40-401d-af05-86f994df0a6b",
+      "approverId": "a2507eee-1c40-401d-af05-86f994df0a6b",
+      "evidenceReferenceIds": [
+        "cdc-growth",
+        "aadpa-2022",
+        "nice-ng87",
+        "dundee-2015",
+        "admire-2024",
+        "lewis-2019",
+        "fortney-2017",
+        "mta-1999",
+        "lavigne-2011",
+        "epstein-2016",
+        "delosreyes-2015",
+        "achenbach-1987",
+        "narad-2015",
+        "efron-1997",
+        "cortese-2018",
+        "carucci-2021",
+        "swanson-2017",
+        "kuczmarski-2002",
+        "jacob-2017",
+        "brinkman-2013",
+        "swan-phenx",
+        "cgi-1976",
+        "busner-2007"
+      ],
+      "rendererVersion": "phase75f-v1",
+      "sha256": "e4ad9e63092c5a72dda19220b614304c78ee1c9116d8d1c61b6288b04402072f",
+      "byteLength": 31432,
+      "filename": "priya-phase75g-family-review-summary.pdf"
+    }
+  ],
+  "accessBoundary": {
+    "clinicianDownloadedBothApprovedArtifacts": true,
+    "familyVisibleReportIds": [
+      "af0f1324-880c-4a21-8689-bcd18542b787"
+    ],
+    "familyDownloadedApprovedFamilyArtifact": true,
+    "familyDeniedClinicianArtifact": true
+  },
+  "normalGovernedWorkflow": true,
+  "externalDelivery": false
+}

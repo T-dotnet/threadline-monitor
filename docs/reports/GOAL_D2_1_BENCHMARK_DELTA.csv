@@ -1,0 +1,9 @@
+Status,Goal D2 count,Goal D2.1 count,Delta,Disposition
+Verified,187,187,0,"No status inflation. New scientific evidence strengthened implementation evidence without closing expert-gated requirements."
+Partial,43,43,0,"Clinical, licensing, operational or external dependencies remain genuine."
+Not started,1,1,0,"13.13 clinical safety owner remains unappointed."
+Excluded,33,33,0,"No new exclusion introduced."
+Decision required,2,2,0,"06.11 and 10.15 remain explicit decisions."
+Deferred,2,2,0,"Existing deferred scope retained."
+Blocked,1,1,0,"Existing external block retained."
+Total,269,269,0,"Canonical identifiers preserved."

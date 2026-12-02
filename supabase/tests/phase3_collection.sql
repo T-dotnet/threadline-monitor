@@ -1,0 +1,36 @@
+begin;
+select plan(30);
+
+select has_table('public', 'measurement_profiles', 'measurement profiles exist');
+select has_table('public', 'measurement_plans', 'measurement plans exist');
+select has_table('public', 'measurement_plan_versions', 'measurement plan versions exist');
+select has_table('public', 'measurement_plan_items', 'measurement plan items exist');
+select has_table('public', 'collection_invitations', 'collection invitations exist');
+select has_table('public', 'reminder_preferences', 'reminder preferences exist');
+select has_table('public', 'reminder_deliveries', 'reminder delivery history exists');
+select ok((select c.relrowsecurity from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='measurement_plans'), 'measurement plan RLS enabled');
+select ok((select c.relrowsecurity from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='measurement_plan_versions'), 'measurement plan version RLS enabled');
+select ok((select c.relrowsecurity from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='measurement_plan_items'), 'measurement plan item RLS enabled');
+select ok((select c.relrowsecurity from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='collection_invitations'), 'invitation RLS enabled');
+select ok((select c.relrowsecurity from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='reminder_preferences'), 'preference RLS enabled');
+select ok((select c.relrowsecurity from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='reminder_deliveries'), 'delivery RLS enabled');
+select policies_are('public', 'collection_invitations', array[]::text[], 'invitation table has no direct client policy');
+select has_function('public', 'create_measurement_plan', array['uuid','text','text','jsonb','date','text'], 'create plan RPC exists');
+select has_function('public', 'set_measurement_plan_status', array['uuid','text','text'], 'plan status RPC exists');
+select has_function('public', 'revise_measurement_plan_item', array['uuid','uuid','text','text','integer','integer','text'], 'plan item revision RPC exists');
+select has_function('public', 'issue_measurement_request', array['uuid','uuid','text','date','text','uuid','boolean'], 'issue request RPC exists');
+select has_function('public', 'family_start_measurement', array['uuid','uuid'], 'family start RPC exists');
+select has_function('public', 'create_collection_invitation', array['uuid','timestamp with time zone','text','text'], 'identity-scoped invitation creation RPC exists');
+select has_function('public', 'get_collection_invitation', array['text'], 'invitation projection RPC exists');
+select has_function('public', 'start_invited_measurement_session', array['text','jsonb'], 'invited start RPC exists');
+select has_function('public', 'save_invited_measurement_response', array['text','text','response_state','jsonb'], 'invited autosave RPC exists');
+select has_function('public', 'submit_invited_measurement_session', array['text','date'], 'invited submit RPC exists');
+select has_function('public', 'cancel_measurement_request', array['uuid','text'], 'request cancellation RPC exists');
+select has_function('public', 'reschedule_measurement_request', array['uuid','date','text'], 'request reschedule RPC exists');
+select has_function('public', 'queue_synthetic_reminder', array['uuid','text','text'], 'synthetic reminder RPC exists');
+select has_function('public', 'set_reminder_preference', array['uuid','text','boolean','integer','boolean'], 'reminder preference RPC exists');
+select has_function('public', 'materialise_due_measurement_requests', array[]::text[], 'recurring schedule materialisation RPC exists');
+select results_eq('select count(*)::bigint from public.measurement_profiles where profile_key = ''paediatric_adhd_demo'' and provisional and is_active', array[1::bigint], 'one current provisional ADHD profile is active');
+
+select * from finish();
+rollback;

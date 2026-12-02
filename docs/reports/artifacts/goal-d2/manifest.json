@@ -1,0 +1,69 @@
+{
+  "schema": "threadline.monitor.goal-d2-report-examples.v1",
+  "generatedAt": "2026-11-27T09:22:28.818Z",
+  "syntheticOnly": true,
+  "approvalStatus": "representative_approved_examples_not_persisted_or_delivered",
+  "source": "Existing synthetic Priya report snapshot with Goal D2 factual records added only for local rendering.",
+  "artifacts": [
+    {
+      "file": "PRIYA_GOAL_D2_CLINICAL_REVIEW_REPORT.pdf",
+      "documentType": "clinical_review",
+      "audience": "clinician",
+      "status": "approved_representative_example",
+      "syntheticOnly": true,
+      "uploaded": false,
+      "externallyDelivered": false,
+      "rendererVersion": "phase75f-v1",
+      "bytes": 47278,
+      "sha256": "54397ad70a390125fccb9aae6a19ba36484a88f40eed077539d5f42c0737566d"
+    },
+    {
+      "file": "PRIYA_GOAL_D2_FAMILY_REVIEW_SUMMARY.pdf",
+      "documentType": "family_summary",
+      "audience": "family",
+      "status": "approved_representative_example",
+      "syntheticOnly": true,
+      "uploaded": false,
+      "externallyDelivered": false,
+      "rendererVersion": "phase75f-v1",
+      "bytes": 29885,
+      "sha256": "47a2a2b83a96bc8d2f2531ec80680ce3e505c2e0c83611d0c3f5ef3fdf50a574"
+    },
+    {
+      "file": "PRIYA_GOAL_D2_GP_PROGRESS_REPORT.pdf",
+      "documentType": "gp_progress_report",
+      "audience": "clinician",
+      "status": "approved_representative_example",
+      "syntheticOnly": true,
+      "uploaded": false,
+      "externallyDelivered": false,
+      "rendererVersion": "phase75f-v1",
+      "bytes": 47475,
+      "sha256": "b71a1fa8f3c26a4268fa70674d27ad9fad5d31de870d3f93e4e2c64d0db9818f"
+    },
+    {
+      "file": "PRIYA_GOAL_D2_DISCHARGE_SUMMARY.pdf",
+      "documentType": "discharge_summary",
+      "audience": "clinician",
+      "status": "approved_representative_example",
+      "syntheticOnly": true,
+      "uploaded": false,
+      "externallyDelivered": false,
+      "rendererVersion": "phase75f-v1",
+      "bytes": 47475,
+      "sha256": "61af420b1a2561c4c52fe36baf9241515e860d0152da924ab3eb5f19fc64d116"
+    },
+    {
+      "file": "PRIYA_GOAL_D2_SCHOOL_MONITORING_SUMMARY.pdf",
+      "documentType": "school_monitoring_summary",
+      "audience": "clinician",
+      "status": "approved_representative_example",
+      "syntheticOnly": true,
+      "uploaded": false,
+      "externallyDelivered": false,
+      "rendererVersion": "phase75f-v1",
+      "bytes": 47351,
+      "sha256": "4d7ac52e77a7f998ccf7d65365c33e2a8a46c8a903edb9f81ca39df154725c87"
+    }
+  ]
+}

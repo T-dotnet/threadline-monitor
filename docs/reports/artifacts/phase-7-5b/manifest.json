@@ -1,0 +1,23 @@
+{
+  "syntheticOnly": true,
+  "rendererVersion": "phase75b-v2",
+  "generatedAt": "2026-11-26T17:36:32.834Z",
+  "artifacts": [
+    {
+      "file": "PRIYA_CLINICAL_REVIEW_REPORT_V4.pdf",
+      "audience": "clinician",
+      "version": 4,
+      "reportId": "66168357-be49-4c62-b863-1483e5e4db33",
+      "approvedAt": "2026-11-26T17:23:10.544962+00:00",
+      "bytes": 45936
+    },
+    {
+      "file": "PRIYA_FAMILY_REVIEW_SUMMARY_V4.pdf",
+      "audience": "family",
+      "version": 4,
+      "reportId": "a789969e-9d3c-4522-92ec-ca0e9d8b0911",
+      "approvedAt": "2026-11-26T17:23:10.606528+00:00",
+      "bytes": 29708
+    }
+  ]
+}

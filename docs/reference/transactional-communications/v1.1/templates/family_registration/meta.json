@@ -1,0 +1,9 @@
+{
+  "template_key": "family_registration",
+  "proposed_version": 3,
+  "audience": "family",
+  "mandatory": true,
+  "subject": "Welcome to Threadline",
+  "preview_text": "Your account is ready.",
+  "safety_message": false
+}

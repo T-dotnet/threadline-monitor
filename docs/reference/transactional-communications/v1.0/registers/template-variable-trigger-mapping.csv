@@ -1,0 +1,29 @@
+template_key,channel,trigger,recipient,mandatory,variables_required,variables_optional,variables_supplied_by_trigger_today,cta_destination
+clinician_registration,email,profiles insert where role = clinician (private.queue_profile_communication),Newly registered clinician,True,,"display_name, action_url","display_name, action_url ('/')",No call to action
+clinician_access_request,email,public.submit_clinician_access_request,Clinician who requested access,True,,,none,No call to action
+clinician_account_approved,email,profiles.status changes to approved for a clinician,Approved clinician,True,action_url,display_name,"display_name, action_url ('/')",{{action_url}}
+clinician_account_rejected,email,profiles.status changes to rejected for a clinician,Clinician whose request was declined,True,,display_name,"display_name, action_url ('/')",No call to action
+clinician_account_suspended,email,profiles.status changes to suspended for a clinician,Suspended clinician,True,,display_name,"display_name, action_url ('/')",No call to action
+care_team_invitation,email,public.create_patient_invitation with relationship_role = clinician,Invited clinician,True,action_url,,action_url ('/?patient-invitation=<invitation id>'),{{action_url}}
+clinical_report_available,email,public.queue_report_availability_notification for a clinician-audience approved report,The approving clinician,False,action_url,,action_url ('/'),{{action_url}}
+family_registration,email,profiles insert where role = family (private.queue_profile_communication),Newly registered parent or carer,True,action_url,display_name,"display_name, action_url ('/')",{{action_url}}
+family_invitation,email,public.create_patient_invitation with relationship_role = guardian,Invited parent or carer,True,action_url,,action_url ('/?patient-invitation=<invitation id>'),{{action_url}}
+measurement_request,email,"measurement_requests insert, respondent = parent (private.queue_measurement_request_communication)",Parent or carer,False,"action_url, due_date",,"due_date (ISO date), action_url ('/')",{{action_url}}
+measurement_reminder_upcoming,email,"public.schedule_due_communications, request due within the upcoming window",Parent or carer with an open request,False,"action_url, due_date",,"due_date (ISO date), action_url ('/')",{{action_url}}
+measurement_reminder_overdue,email,"public.schedule_due_communications, request past its due date",Parent or carer with an overdue request,False,action_url,due_date,"due_date (ISO date), action_url ('/')",{{action_url}}
+clinical_review_reminder,email,"public.schedule_due_communications, upcoming next_review_date",Parent or carer,False,"action_url, review_date",,"review_date (ISO date), action_url ('/')",{{action_url}}
+family_summary_available,email,Clinician explicitly shares an approved Family Review Summary with notification (public.share_family_review_report),Parent or carer on the care team,False,action_url,,action_url ('/'),{{action_url}}
+teacher_questionnaire_invitation,email,"measurement_requests insert, respondent = teacher",Invited teacher (no account),True,action_url,due_date,"due_date (ISO date), action_url ('/')",{{action_url}}
+child_participation_invitation,email,"measurement_requests insert, respondent = child","Child or young person, usually through a parent or carer",True,,due_date,"due_date (ISO date), action_url ('/')",No call to action
+password_recovery,email,Supabase Auth recovery (resetPasswordForEmail). Application template retained for parity,Account holder who requested a reset,True,action_url,,Sent by Supabase Auth; see auth/ templates ({{ .ConfirmationURL }}),{{action_url}}
+email_verification,email,Supabase Auth confirmation (signUp and resend). Application template retained for parity,New account holder,True,action_url,,Sent by Supabase Auth; see auth/ templates ({{ .ConfirmationURL }}),{{action_url}}
+account_security_notice,email,Care relationship revoked (public.revoke_patient_relationship); account closure resolved (public.resolve_account_closure_request),Affected account holder,True,,,none,No call to action
+account_closure_requested,email,public.request_account_closure,Account holder who requested closure,True,,,none,No call to action
+family_invitation,sms,Same trigger as email; queued only when SMS reminders are enabled and available,As email,,,,,No link (domain only)
+teacher_questionnaire_invitation,sms,Same trigger as email; queued only when SMS reminders are enabled and available,As email,,,,,No link (domain only)
+measurement_request,sms,Same trigger as email; queued only when SMS reminders are enabled and available,As email,,due_date,,,No link (domain only)
+measurement_reminder_upcoming,sms,Same trigger as email; queued only when SMS reminders are enabled and available,As email,,due_date,,,No link (domain only)
+measurement_reminder_overdue,sms,Same trigger as email; queued only when SMS reminders are enabled and available,As email,,,,,No link (domain only)
+clinical_review_reminder,sms,Same trigger as email; queued only when SMS reminders are enabled and available,As email,,review_date,,,No link (domain only)
+family_summary_available,sms,Same trigger as email; queued only when SMS reminders are enabled and available,As email,,,,,No link (domain only)
+account_security_notice,sms,Same trigger as email; queued only when SMS reminders are enabled and available,As email,,,,,No link (domain only)

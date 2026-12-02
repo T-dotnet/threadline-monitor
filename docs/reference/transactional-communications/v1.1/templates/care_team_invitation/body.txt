@@ -1,0 +1,11 @@
+You have been invited to a care team
+
+A lead clinician has invited you to join a child's care team in Monitor.
+
+Sign in with this email address to accept or decline.
+
+Review invitation: {{action_url}}
+
+This secure link is for this email address and will expire. Please do not forward it.
+
+The Threadline team

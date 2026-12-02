@@ -1,0 +1,203 @@
+{
+  "packageSchemaVersion": "1.1",
+  "status": "ready",
+  "instrumentKey": "swan",
+  "appliesToDefinitions": [
+    "swan_phenx-121502_informant_en.json"
+  ],
+  "methodology": {
+    "name": "PhenX 121502 Average Rating-Per-Item",
+    "version": "PX121502.pdf Scoring Instructions"
+  },
+  "officialScoringSources": [
+    {
+      "title": "PhenX Toolkit Data Collection Worksheet - Attention-Deficit Hyperactivity Disorder Symptoms - Child (Protocol 121502)",
+      "publisher": "PhenX Toolkit (RTI International / NHGRI)",
+      "url": "https://www.phenxtoolkit.org/protocols/view/121502",
+      "retrievedOn": "2026-11-26",
+      "documentVersion": "PDF created 2020-08-28; protocol page marked Ver 49.5 (2026-11-20)",
+      "checksumSha256": "c8d92dce9e52e4146e649b0fa6bef31727f2f623df97e4a948428719e438b70a",
+      "relevantPagesOrSections": "Scoring Instructions and scoring sheet"
+    }
+  ],
+  "scoredItems": [
+    "swan_01",
+    "swan_02",
+    "swan_03",
+    "swan_04",
+    "swan_05",
+    "swan_06",
+    "swan_07",
+    "swan_08",
+    "swan_09",
+    "swan_10",
+    "swan_11",
+    "swan_12",
+    "swan_13",
+    "swan_14",
+    "swan_15",
+    "swan_16",
+    "swan_17",
+    "swan_18"
+  ],
+  "unscoredItems": [],
+  "responseToScore": {
+    "far below": 3,
+    "below": 2,
+    "slightly below": 1,
+    "average": 0,
+    "slightly above": -1,
+    "above": -2,
+    "far above": -3
+  },
+  "reverseScoredItems": [],
+  "reverseScoringNote": "None. Weaknesses are positive and strengths negative by design.",
+  "scales": [
+    {
+      "key": "inattention",
+      "officialLabel": "ADHD-In",
+      "items": [
+        "swan_01",
+        "swan_02",
+        "swan_03",
+        "swan_04",
+        "swan_05",
+        "swan_06",
+        "swan_07",
+        "swan_08",
+        "swan_09"
+      ],
+      "outputs": [
+        "total",
+        "average"
+      ],
+      "calculation": "Sum item scores of completed items; Average = Total / number of completed items.",
+      "permittedRange": {
+        "total": [
+          -27,
+          27
+        ],
+        "average": [
+          -3,
+          3
+        ]
+      }
+    },
+    {
+      "key": "hyperactivity_impulsivity",
+      "officialLabel": "ADHD-H/Im",
+      "items": [
+        "swan_10",
+        "swan_11",
+        "swan_12",
+        "swan_13",
+        "swan_14",
+        "swan_15",
+        "swan_16",
+        "swan_17",
+        "swan_18"
+      ],
+      "outputs": [
+        "total",
+        "average"
+      ],
+      "calculation": "Sum item scores of completed items; Average = Total / number of completed items.",
+      "permittedRange": {
+        "total": [
+          -27,
+          27
+        ],
+        "average": [
+          -3,
+          3
+        ]
+      }
+    },
+    {
+      "key": "all_items",
+      "officialLabel": "Total for all 18 items / Average for all 18 items",
+      "items": [
+        "swan_01",
+        "swan_02",
+        "swan_03",
+        "swan_04",
+        "swan_05",
+        "swan_06",
+        "swan_07",
+        "swan_08",
+        "swan_09",
+        "swan_10",
+        "swan_11",
+        "swan_12",
+        "swan_13",
+        "swan_14",
+        "swan_15",
+        "swan_16",
+        "swan_17",
+        "swan_18"
+      ],
+      "outputs": [
+        "total",
+        "average"
+      ],
+      "calculation": "Sum and average across all completed items.",
+      "permittedRange": {
+        "total": [
+          -54,
+          54
+        ],
+        "average": [
+          -3,
+          3
+        ]
+      }
+    }
+  ],
+  "primaryReportedScore": "average (Average Rating-Per-Item)",
+  "missingResponseRules": "If omitted, the item is dropped, not set to 0. Averages use the number of completed items as denominator.",
+  "minimumCompletion": "If more than half the items are omitted, the use of the scale score is probably not valid (applies per scale).",
+  "roundingRules": "Not specified in source. Store full precision; display precision is an implementation decision (see GAPS).",
+  "scoreDirection": "Higher = more difficulty (weakness); lower/negative = strength.",
+  "normativeTables": null,
+  "thresholds": null,
+  "thresholdNote": "PhenX provides no cut-offs, percentiles or bands. Do not display \"elevated\" labels. NovoPsych cut-offs (Burton et al., 2019) are not part of the authoritative source.",
+  "respondentSpecificRules": "None in source. Parent and teacher use identical wording; informant must be stored with each administration and scores should not be pooled across informants without a decision.",
+  "comparabilityRestrictions": "Not comparable with sum-scored SWAN implementations (e.g. NovoPsych total -54 to 54 with percentiles).",
+  "documentedVariants": [
+    {
+      "name": "SNAP-aligned average",
+      "description": "PhenX protocol page notes the average rating-per-item aligns with the SNAP average if negative SWAN item ratings are set to 0 before averaging.",
+      "source": "PhenX protocol web page description (not in PX121502.pdf)",
+      "status": "documented only - not to be implemented without Threadline decision"
+    }
+  ],
+  "implementationAmbiguities": [
+    "Rounding/display precision of averages not specified.",
+    "\"More than half\" for a 9-item scale means 5 or more omitted; whether exactly half is valid is not applicable for odd counts but applies to the 18-item total (9 omitted = exactly half, probably valid by the wording).",
+    "snap5.org / Monitor code not yet verified against this spec (03_SWAN_SCORING_INVESTIGATION.md section 7)."
+  ],
+  "methodologyId": "swan-phenx-121502-avg-v1",
+  "profiles": {
+    "phenx_canonical": {
+      "missing": "omitted items dropped; scale flagged probably_not_valid if more than half omitted",
+      "outputs": [
+        "ADHD-In average",
+        "ADHD-H/Im average",
+        "all-18 average (optional)"
+      ]
+    },
+    "threadline_demo": {
+      "missing": "all 18 items required at submission",
+      "outputs": [
+        "ADHD-In average",
+        "ADHD-H/Im average"
+      ],
+      "source": "SWAN_INSTRUMENT_SOURCE.md 2026-11-20 (intended spec)"
+    }
+  },
+  "activeProfileDecision": "D-SWAN-1",
+  "displayConfiguration": {
+    "averageDecimals": 2,
+    "status": "Threadline display choice, not authoritative"
+  }
+}

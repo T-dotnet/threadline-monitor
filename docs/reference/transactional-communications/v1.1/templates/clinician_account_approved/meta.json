@@ -1,0 +1,9 @@
+{
+  "template_key": "clinician_account_approved",
+  "proposed_version": 3,
+  "audience": "clinician",
+  "mandatory": true,
+  "subject": "Your Threadline access is ready",
+  "preview_text": "You can now sign in to Monitor.",
+  "safety_message": false
+}

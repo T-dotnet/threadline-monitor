@@ -1,0 +1,175 @@
+{
+  "packageSchemaVersion": "1.1",
+  "status": "ready",
+  "instrumentKey": "wfirs-p",
+  "appliesToDefinitions": [
+    "wfirs-p_2011-10_en.json"
+  ],
+  "methodology": {
+    "name": "WFIRS Instructions - Scoring",
+    "version": "Instructions May 2012 / Form Version October 2011"
+  },
+  "officialScoringSources": [
+    {
+      "title": "Weiss Functional Impairment Rating Scale - Parent Report (WFIRS-P) with Instructions",
+      "publisher": "CADDRA / University of British Columbia",
+      "url": "https://www.caddra.ca",
+      "retrievedOn": "2026-11-26",
+      "documentVersion": "Form \"Version: October 2011\"; PDF created 2012-05-30",
+      "checksumSha256": "46e94d361fe005e772c25ddbf0c8d049dec6d582247aea1fffc05f7ff7f73e35",
+      "relevantPagesOrSections": "Page 1 \"Scoring\" and \"Validation\"; page 3 SCORING box"
+    }
+  ],
+  "scoredItems": "All 50 items",
+  "unscoredItems": [],
+  "responseToScore": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "n/a": null
+  },
+  "reverseScoredItems": [],
+  "scales": [
+    {
+      "key": "family",
+      "itemCount": 10,
+      "items": [
+        "wfirsp_family_01",
+        "wfirsp_family_02",
+        "wfirsp_family_03",
+        "wfirsp_family_04",
+        "wfirsp_family_05",
+        "wfirsp_family_06",
+        "wfirsp_family_07",
+        "wfirsp_family_08",
+        "wfirsp_family_09",
+        "wfirsp_family_10"
+      ]
+    },
+    {
+      "key": "school_learning",
+      "itemCount": 4,
+      "items": [
+        "wfirsp_school_learning_01",
+        "wfirsp_school_learning_02",
+        "wfirsp_school_learning_03",
+        "wfirsp_school_learning_04"
+      ]
+    },
+    {
+      "key": "school_behaviour",
+      "itemCount": 6,
+      "items": [
+        "wfirsp_school_behaviour_01",
+        "wfirsp_school_behaviour_02",
+        "wfirsp_school_behaviour_03",
+        "wfirsp_school_behaviour_04",
+        "wfirsp_school_behaviour_05",
+        "wfirsp_school_behaviour_06"
+      ]
+    },
+    {
+      "key": "life_skills",
+      "itemCount": 10,
+      "items": [
+        "wfirsp_life_skills_01",
+        "wfirsp_life_skills_02",
+        "wfirsp_life_skills_03",
+        "wfirsp_life_skills_04",
+        "wfirsp_life_skills_05",
+        "wfirsp_life_skills_06",
+        "wfirsp_life_skills_07",
+        "wfirsp_life_skills_08",
+        "wfirsp_life_skills_09",
+        "wfirsp_life_skills_10"
+      ]
+    },
+    {
+      "key": "self_concept",
+      "itemCount": 3,
+      "items": [
+        "wfirsp_self_concept_01",
+        "wfirsp_self_concept_02",
+        "wfirsp_self_concept_03"
+      ]
+    },
+    {
+      "key": "social_activities",
+      "itemCount": 7,
+      "items": [
+        "wfirsp_social_activities_01",
+        "wfirsp_social_activities_02",
+        "wfirsp_social_activities_03",
+        "wfirsp_social_activities_04",
+        "wfirsp_social_activities_05",
+        "wfirsp_social_activities_06",
+        "wfirsp_social_activities_07"
+      ]
+    },
+    {
+      "key": "risky_activities",
+      "itemCount": 10,
+      "items": [
+        "wfirsp_risky_activities_01",
+        "wfirsp_risky_activities_02",
+        "wfirsp_risky_activities_03",
+        "wfirsp_risky_activities_04",
+        "wfirsp_risky_activities_05",
+        "wfirsp_risky_activities_06",
+        "wfirsp_risky_activities_07",
+        "wfirsp_risky_activities_08",
+        "wfirsp_risky_activities_09",
+        "wfirsp_risky_activities_10"
+      ]
+    }
+  ],
+  "outputs": [
+    "1. Number of items scored 2 or 3",
+    "2. Total score",
+    "3. Mean score"
+  ],
+  "calculation": "The scale can be scored by looking at the total score or by creating a mean score for the total score/number items for each domain, omitting those rated not applicable.",
+  "perDomainAndTotal": "Scoring box lists A Family, B School (Learning, Behaviour), C Life skills, D Child's self-concept, E Social activities, F Risky activities and Total.",
+  "missingResponseRules": "Items rated n/a are omitted from mean scores. Rules for blank (unanswered) items are not specified.",
+  "minimumCompletion": "Not specified.",
+  "roundingRules": "Not specified.",
+  "scoreDirection": "Higher = more impairment.",
+  "permittedRange": {
+    "item": [
+      0,
+      3
+    ],
+    "mean": [
+      0,
+      3
+    ],
+    "total": [
+      0,
+      150
+    ]
+  },
+  "interpretationRules": {
+    "status": "authoritative_owner_guidance",
+    "itemLevel": "Any item rating 2 or 3 is clinically impaired.",
+    "domainLevel": "For clinical purposes, when defining impairment for DSM-IV, clinicians can consider that any domain with at least two items scored 2, one item scored 3 or a mean score >1.5 is impaired.",
+    "change": "A total score change of 13 would be considered a significant improvement or about half a SD.",
+    "context": "Each anchor point represents approximately one SD. Mean score for risky behaviour in children is 0.5 but increases with age; for adolescents the mean score is 1.",
+    "displayRecommendation": "Owner guidance refers to DSM-IV; whether Monitor displays impairment flags is a Threadline clinical decision (D-WFIRS-1)."
+  },
+  "normativeTables": null,
+  "implementationAmbiguities": [
+    "Whether School is scored as one domain or as Learning and Behaviour separately (scoring box lists both).",
+    "Whether the total score excludes n/a items (implied but not stated) and how a total compares across respondents with different n/a counts.",
+    "No rule for unanswered (blank) items.",
+    "\"Mean score >1.5\" vs \">=1.5\": source states >1.5."
+  ],
+  "changeEvidence": {
+    "status": "evidence only - not adopted (D-WFIRS-1)",
+    "mid_mean": "change in total mean score of 0.25 (Weiss et al. 2018 review)",
+    "mid_total": "11.31 (SEM) to 13.47 (anchor) total-score points (Setyawan, Weiss et al., CNS Spectrums)",
+    "instructions": "A total score change of 13 would be considered a significant improvement or about half a SD",
+    "remission_proposed": "final mean score below 0.65 (Weiss 2018, from ROC study)",
+    "scoringNote": "Validation trials scored the mean of non-missing items (Gajria 2015)."
+  }
+}

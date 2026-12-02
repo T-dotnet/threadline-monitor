@@ -1,0 +1,15 @@
+begin;
+select plan(11);
+select has_column('public','measurement_imports','exchange_id','exchange identifier is retained');
+select has_column('public','measurement_imports','measured_at','measurement date is retained');
+select has_column('public','measurement_imports','submitted_at','submission date is retained');
+select has_column('public','measurement_imports','definition_hash','instrument definition identity is retained');
+select has_column('public','measurement_imports','informant_identity','informant identity is retained');
+select has_column('public','measurement_imports','scoring_provenance','scoring provenance is retained');
+select has_column('public','measurement_imports','sharing_authorisation','sharing authority is retained');
+select has_column('public','measurement_imports','patient_match_snapshot','patient match evidence is retained');
+select ok((select c.relrowsecurity from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='measurement_imports'), 'measurement imports remain protected by RLS');
+select has_function('public','import_measurement',array['uuid','jsonb'],'governed measurement exchange RPC exists');
+select results_eq('select count(*)::bigint from pg_catalog.pg_indexes where schemaname=''public'' and tablename=''measurement_imports'' and indexname=''measurement_import_exchange_id_unique'' and indexdef like ''%UNIQUE%'' and indexdef like ''%WHERE (exchange_id IS NOT NULL)%''',array[1::bigint],'non-null exchange identifiers have a partial unique index');
+select * from finish();
+rollback;

@@ -1,0 +1,907 @@
+{
+ "package": "Threadline_Monitor_Transactional_Email_System_v1.0",
+ "baseline": "goal-d3-the-thread@3fddb3e",
+ "built": "2026-11-28",
+ "files": [
+  {
+   "path": "README.md",
+   "sha256": "1b93511de166675fc4109a25cbe3e4727b9785196ca9ccb827f172249b30a9f5",
+   "bytes": 1777
+  },
+  {
+   "path": "assets/threadline-email-logo.png",
+   "sha256": "c9e1ec4e87a39854293800318e859cef5d0a6bc4cc6caabbf060b2ffa680fdd7",
+   "bytes": 37120
+  },
+  {
+   "path": "auth/auth_confirm_signup.html",
+   "sha256": "f13f8f4b083edbc982af583b3f70b1bd2920ffa43fcc34d738095c00ddcac0dc",
+   "bytes": 7307
+  },
+  {
+   "path": "auth/auth_confirm_signup.txt",
+   "sha256": "64d02133fb643fc1e474c1b32fecc7de6c03df8c031f0aa0847521dc0c22f953",
+   "bytes": 445
+  },
+  {
+   "path": "auth/auth_reset_password.html",
+   "sha256": "74faa24e716d18bbc69bc926e763d88807514660ec2a10e863b3adb1ed6569e4",
+   "bytes": 7326
+  },
+  {
+   "path": "auth/auth_reset_password.txt",
+   "sha256": "4b69c77ac132262cbb793586dadd58d5427c2b5aa43c4fd7f13cc8957ac47da7",
+   "bytes": 462
+  },
+  {
+   "path": "docs/01_INVENTORY_AND_FINDINGS.md",
+   "sha256": "3c89c5399e7f869ee6b4ddad7493e4f7f1ebc3b62ec7169529baf93ad585c258",
+   "bytes": 8507
+  },
+  {
+   "path": "docs/02_DESIGN_SYSTEM.md",
+   "sha256": "f466aed39ce81fe44d2c9f5acd92386aecebf3d6238458e1b0077e68c0299c9e",
+   "bytes": 5356
+  },
+  {
+   "path": "docs/03_CODEX_IMPLEMENTATION.md",
+   "sha256": "e0fce03c86fc3dad532bdce43aecbfb03c39bf60ed2858946e8bc99b1920d3a4",
+   "bytes": 4369
+  },
+  {
+   "path": "gallery.html",
+   "sha256": "001733b5a7159ad2fdf7deb68972a98c966d348c8a1a7fc5d2c8e4d94272d9d1",
+   "bytes": 3611361
+  },
+  {
+   "path": "previews/account_closure_requested-desktop.png",
+   "sha256": "3908dddb761b3a256da64cf14bd24f93bf9b5834915d8fbd8b75caf34ce0f6ff",
+   "bytes": 79360
+  },
+  {
+   "path": "previews/account_closure_requested-images-off.png",
+   "sha256": "87b8dd54e9d4686ff58359251ec670cfe27d78040cfb926a629d78be7252bca1",
+   "bytes": 78326
+  },
+  {
+   "path": "previews/account_closure_requested-mobile.png",
+   "sha256": "882c93e1054e350104b852b2859988c0d899cc6b55446328b9800319199fac7d",
+   "bytes": 186841
+  },
+  {
+   "path": "previews/account_security_notice-desktop.png",
+   "sha256": "80833dff84d1b59b3e9c9bd87a20a26691e45e129506722791db3956de6d97cf",
+   "bytes": 83654
+  },
+  {
+   "path": "previews/account_security_notice-images-off.png",
+   "sha256": "8a670a66e9dfd071fd2e034388088b4f732761ecb61ea3997d3c7b227e27d11d",
+   "bytes": 82557
+  },
+  {
+   "path": "previews/account_security_notice-mobile.png",
+   "sha256": "746fa4f22c0008b178639c90ccc26f1c49b2b55196d0e2a6668fde274f02275d",
+   "bytes": 193382
+  },
+  {
+   "path": "previews/care_team_invitation-desktop.png",
+   "sha256": "f7a49f2cd5539a4e0267e9ff2a278f754b417efaa52c338bea78d1894dcbdda1",
+   "bytes": 94256
+  },
+  {
+   "path": "previews/care_team_invitation-images-off.png",
+   "sha256": "348e5a53640e1e1edd9801f190d98dc4266db712bd663af1a936bb132bdb108b",
+   "bytes": 93184
+  },
+  {
+   "path": "previews/care_team_invitation-mobile.png",
+   "sha256": "645eb3c997e2ca919bd55d52f1a2ed4784fe1a6e3d1d1dab7d82ed4fb96deeff",
+   "bytes": 226523
+  },
+  {
+   "path": "previews/child_participation_invitation-desktop.png",
+   "sha256": "fb797eafa81ce7ebda3a2ef81a8c19dedf4578e74cc41b0c4ad65f51fc8fe2ef",
+   "bytes": 71520
+  },
+  {
+   "path": "previews/child_participation_invitation-images-off.png",
+   "sha256": "c9c76e63404f1d5ff8957dc3295382976d59437b4cae63d1cd635974347acf46",
+   "bytes": 70426
+  },
+  {
+   "path": "previews/child_participation_invitation-mobile.png",
+   "sha256": "9e5ae591654700fa309a72c74010f058639c4a9acd14109e00cf58bd89c1e9c6",
+   "bytes": 168406
+  },
+  {
+   "path": "previews/clinical_report_available-desktop.png",
+   "sha256": "0328544436c1c2d23016e14d1e1e9c3e4a9d5910a78c63e8301f0ac0e0553e2e",
+   "bytes": 77232
+  },
+  {
+   "path": "previews/clinical_report_available-images-off.png",
+   "sha256": "53afbf175d578b43ffcbc9d7b364ceef24da64863ca2fbda5c4d2e3a8507c0b6",
+   "bytes": 76126
+  },
+  {
+   "path": "previews/clinical_report_available-mobile.png",
+   "sha256": "f4fe32a6dc32b1ec61ff9452dd029d3e2bf13d96b4f77e2632e7a498248f88b6",
+   "bytes": 183563
+  },
+  {
+   "path": "previews/clinical_review_reminder-desktop.png",
+   "sha256": "e4a859ee452018c639cb972cb99199a69bf1707fc9bfa9097ea9b51c9e2312b6",
+   "bytes": 89973
+  },
+  {
+   "path": "previews/clinical_review_reminder-images-off.png",
+   "sha256": "fae3ec1a7c6026fa69ee55aa3f0cefdef28cbb29e895b7a1f5636df2d37520bc",
+   "bytes": 88872
+  },
+  {
+   "path": "previews/clinical_review_reminder-mobile.png",
+   "sha256": "66b32b10bc6f2dbefda511acc7ca1838e31b8feca8ccbc151ea30e8de14b3652",
+   "bytes": 211520
+  },
+  {
+   "path": "previews/clinician_access_request-desktop.png",
+   "sha256": "bda2a1f6789f261de9ec6ec101afcb38906c94ed133953e2141a793ac27cf5a6",
+   "bytes": 62530
+  },
+  {
+   "path": "previews/clinician_access_request-images-off.png",
+   "sha256": "9316a108f552634a55d56b88c960fedc0a0c4d302e61a2a229213b8e8cc58c3f",
+   "bytes": 61364
+  },
+  {
+   "path": "previews/clinician_access_request-mobile.png",
+   "sha256": "3a7d531cde74b7948a9005f1b7f8404f810e25ec63a707157317c184f9c3356e",
+   "bytes": 148087
+  },
+  {
+   "path": "previews/clinician_account_approved-desktop.png",
+   "sha256": "6175b1f7415990dd0b7fa9c3da7018d2fea1a7e7d0942c4617519afc4aa3df5a",
+   "bytes": 83273
+  },
+  {
+   "path": "previews/clinician_account_approved-images-off.png",
+   "sha256": "f1b7887918ed03a14b69ab5cdc0002f36ebf483034a3c6281c9690ac35e1dd38",
+   "bytes": 82138
+  },
+  {
+   "path": "previews/clinician_account_approved-mobile.png",
+   "sha256": "c26456649abb79ecf2052b87cdc87963ba1a0d739a5deef2a637bb99d08e2dd9",
+   "bytes": 195859
+  },
+  {
+   "path": "previews/clinician_account_rejected-desktop.png",
+   "sha256": "014f15433076a72ba9ed02961a0efd7cea3e03e8368eb8b1b0398cd473723f3b",
+   "bytes": 75371
+  },
+  {
+   "path": "previews/clinician_account_rejected-images-off.png",
+   "sha256": "e26236251a5f6c21886235b382c4293c7bf74ec9b6be95ab14b47862f588ed7b",
+   "bytes": 74254
+  },
+  {
+   "path": "previews/clinician_account_rejected-mobile.png",
+   "sha256": "802efadf5c6992b27caffc8ccabbcb9f1dd9e3c4ef12cf205bbceaff17eedd27",
+   "bytes": 175432
+  },
+  {
+   "path": "previews/clinician_account_suspended-desktop.png",
+   "sha256": "f0479e29642b70d09761a4ddb8e007138caf688656e95775b46d579358f25e79",
+   "bytes": 73924
+  },
+  {
+   "path": "previews/clinician_account_suspended-images-off.png",
+   "sha256": "6c3ba63d38701b676ef39a5e79838acc9dddb2c398dec6f72c8b24c2a827364e",
+   "bytes": 72777
+  },
+  {
+   "path": "previews/clinician_account_suspended-mobile.png",
+   "sha256": "dc38043190aa3f557d8bb7e2c1b3a3c2baf2501fe455afc87a1137c925218767",
+   "bytes": 172104
+  },
+  {
+   "path": "previews/clinician_registration-desktop.png",
+   "sha256": "94dcd97840d17bc3344c60572ed388a07e3e0750d959fd6fec511a3c1327b82d",
+   "bytes": 83961
+  },
+  {
+   "path": "previews/clinician_registration-images-off.png",
+   "sha256": "5576a009dddf77fa8d9795ecb9a2f10893283a70fda9b4b15bd0e013309a6fb7",
+   "bytes": 82918
+  },
+  {
+   "path": "previews/clinician_registration-mobile.png",
+   "sha256": "5b69a7fb537e75d88e2372a3f4b78b8545b6efc20c8c85e37fa690c4c2092681",
+   "bytes": 194766
+  },
+  {
+   "path": "previews/email_verification-desktop.png",
+   "sha256": "1c0c40a9aa08648aa7272d7d16848d782431c1eefece245e926d82def4bc26d8",
+   "bytes": 83395
+  },
+  {
+   "path": "previews/email_verification-images-off.png",
+   "sha256": "c9d56eed576929ae55ef5f18675492f60cc7891a5bd365cfb1e8634e172c2930",
+   "bytes": 82293
+  },
+  {
+   "path": "previews/email_verification-mobile.png",
+   "sha256": "3f3b9074a03ec667b75ab9ace3d6e55ca587f7d147dc74559290180332e90db6",
+   "bytes": 197042
+  },
+  {
+   "path": "previews/family_invitation-desktop.png",
+   "sha256": "c53fc802d9f9520e8fb879a00d34560ad8a7f11ecf9ec441ac296666764688aa",
+   "bytes": 102013
+  },
+  {
+   "path": "previews/family_invitation-images-off.png",
+   "sha256": "c54a305cedfe2a572405f23d5cc7c31f5ff476a912d97367f17d7d19cd9d264f",
+   "bytes": 101072
+  },
+  {
+   "path": "previews/family_invitation-mobile.png",
+   "sha256": "e07e7c268f73ee553776b42c071be70488b1ac097f63507a3295f7a3303d4338",
+   "bytes": 245181
+  },
+  {
+   "path": "previews/family_registration-desktop.png",
+   "sha256": "bd5c9d551641cd835cacdc789b36c91cef83442149535abc1fd3bcedf7012c69",
+   "bytes": 88869
+  },
+  {
+   "path": "previews/family_registration-images-off.png",
+   "sha256": "9b5b2dab1a1ce025db7400f1b9a42e269aa498041249825d0185b55bbe70c001",
+   "bytes": 87800
+  },
+  {
+   "path": "previews/family_registration-mobile.png",
+   "sha256": "fd41c1afea200156a6ed5ce5c5139c60cdce7526a5c488a6d3ce6d20cd5161dc",
+   "bytes": 208644
+  },
+  {
+   "path": "previews/family_summary_available-desktop.png",
+   "sha256": "fddf7de78284d9aa2ca4f4d1bdcc3270c6eca2143dcda238af82841c09a58f74",
+   "bytes": 84974
+  },
+  {
+   "path": "previews/family_summary_available-images-off.png",
+   "sha256": "659b7e991f0af610d5c5125a8a8c6750b3e2840cab7000e45de4c4277b8998ac",
+   "bytes": 83952
+  },
+  {
+   "path": "previews/family_summary_available-mobile.png",
+   "sha256": "09094b1a848d148d6d16778c6453ad9946e5d28312d4da8cb38927e8913f12cc",
+   "bytes": 200066
+  },
+  {
+   "path": "previews/measurement_reminder_overdue-desktop.png",
+   "sha256": "0bbfb541a31cfe689e6244980f85bedfc961a7a8de8adea157fce68610ef6b7d",
+   "bytes": 88663
+  },
+  {
+   "path": "previews/measurement_reminder_overdue-images-off.png",
+   "sha256": "2c1e9ec9684cf3271e7b12712229aeb8d6ed236796d9668a58723f8d1710f29b",
+   "bytes": 87646
+  },
+  {
+   "path": "previews/measurement_reminder_overdue-mobile.png",
+   "sha256": "3b43f8811e11b343b9e048cc5349a5d277531628d4a386ef71905795a9957be7",
+   "bytes": 214151
+  },
+  {
+   "path": "previews/measurement_reminder_upcoming-desktop.png",
+   "sha256": "c8056eecb39aadd0437ad6070249ff8bd3b5253aedf74ecef164dcc8dd10891c",
+   "bytes": 86496
+  },
+  {
+   "path": "previews/measurement_reminder_upcoming-images-off.png",
+   "sha256": "8a293ed0b5d257cbfdd9698de0a53a38f8c7115e4e1e4d684fabca2f82e121ea",
+   "bytes": 85403
+  },
+  {
+   "path": "previews/measurement_reminder_upcoming-mobile.png",
+   "sha256": "b7328fa76e5f3a8e17644a1a22db9a932a58135afea04ab92097a51ad949e09f",
+   "bytes": 204119
+  },
+  {
+   "path": "previews/measurement_request-desktop.png",
+   "sha256": "9bc0990e974315fd1398999c5d059af93cb2070afe16c982a5fabe393eb62a2e",
+   "bytes": 95539
+  },
+  {
+   "path": "previews/measurement_request-images-off.png",
+   "sha256": "50f07f53f79585cd82a213501d174a77b55fd13798fef041818f8f3460a4b099",
+   "bytes": 94366
+  },
+  {
+   "path": "previews/measurement_request-mobile.png",
+   "sha256": "a652a2bda651c3ff29d971513b1193673dc3f8ab2cb83068bdcf0f37e7460ee4",
+   "bytes": 223930
+  },
+  {
+   "path": "previews/password_recovery-desktop.png",
+   "sha256": "3e5e2eac7ccf9ce29bf325736012c3c8bd92acfb6ac189b12b25a648f1103933",
+   "bytes": 86158
+  },
+  {
+   "path": "previews/password_recovery-images-off.png",
+   "sha256": "cd84ebe0a676a87dfb6f12f4108815111cfc6b6cfa6f52925983915f97493e86",
+   "bytes": 85070
+  },
+  {
+   "path": "previews/password_recovery-mobile.png",
+   "sha256": "67f9bc2755562bc2dec2306cb586e8df35fcab15365a05ff751ac13d775717e7",
+   "bytes": 205767
+  },
+  {
+   "path": "previews/teacher_questionnaire_invitation-desktop.png",
+   "sha256": "e9cdff9b21a21d0996ac12899d92c313c076c283ed05b1e34653d18d2573e959",
+   "bytes": 117873
+  },
+  {
+   "path": "previews/teacher_questionnaire_invitation-images-off.png",
+   "sha256": "e8faa52a50921f516f9ecf789ece31d101aa0d364df0193c703825f59dc1acb6",
+   "bytes": 116765
+  },
+  {
+   "path": "previews/teacher_questionnaire_invitation-mobile.png",
+   "sha256": "b122f6bf333233e62d62bdb4a915acc895c134e38cde3fcb4e29b0c655b2b24d",
+   "bytes": 287415
+  },
+  {
+   "path": "reference/audiences.json",
+   "sha256": "c5c9b0d017c195efd0d98ae285dad87d6879b2483bf8d94358f9fcef2181f22d",
+   "bytes": 802
+  },
+  {
+   "path": "reference/build.py",
+   "sha256": "0a9aee079297a563138d9a9e923ffc41891521578cfab61aca61684e7eb7fbf8",
+   "bytes": 21648
+  },
+  {
+   "path": "reference/layout.evaluation.reference.html",
+   "sha256": "34b5bfe06f295a703c0dc95873cfa79a51ec75964151ffa998d6a992ed2ac306",
+   "bytes": 5591
+  },
+  {
+   "path": "reference/layout.reference.html",
+   "sha256": "c36815072f6d743898e987641f6733702c27adc2714c7f7cfa065c682f20952f",
+   "bytes": 5207
+  },
+  {
+   "path": "reference/templates.py",
+   "sha256": "5f1a6478dee606a32bf819bb39234f2fcdab5eb3d7f52a654707cdc25318fcf8",
+   "bytes": 19623
+  },
+  {
+   "path": "registers/email-subject-preview-register.csv",
+   "sha256": "29ee9ca2f70f621d85986276076adba612062c2a0e0a4572de9ef6234aba93ac",
+   "bytes": 3292
+  },
+  {
+   "path": "registers/inventory.json",
+   "sha256": "5be4ca4560ff2ab1f26bc3a54346d5e2cdd2c74e77d70416a724d67b970f7bfe",
+   "bytes": 18043
+  },
+  {
+   "path": "registers/sms-copy-register.csv",
+   "sha256": "0cbcadb37d17fb1d8cc30b1df3dcbdda2a342299118a9e15b568ae6269d70f5a",
+   "bytes": 2817
+  },
+  {
+   "path": "registers/template-variable-trigger-mapping.csv",
+   "sha256": "09b39d94722467c3bdf479760a3b6cc1e1432f008b9bda715d59e51e8c408239",
+   "bytes": 5409
+  },
+  {
+   "path": "sql/DRAFT_goal_email_templates_v2.sql",
+   "sha256": "1463c9804b05636256402018503805e5e43dffaed433349d4e9c872775a882f2",
+   "bytes": 60723
+  },
+  {
+   "path": "templates/account_closure_requested/body.html",
+   "sha256": "e9cd72b3cae9997f5afa89411d6c0546a583623b36081a9f452d5488907eddcf",
+   "bytes": 1203
+  },
+  {
+   "path": "templates/account_closure_requested/body.txt",
+   "sha256": "f17fc1a65b4537f9643a2bd87fd27c6fd52063de8ad8b3f9b3da11422e53ed00",
+   "bytes": 444
+  },
+  {
+   "path": "templates/account_closure_requested/email.evaluation.html",
+   "sha256": "d0638f349fb1b070bd1a3d8ccef945cd7d8683cbdae5cf75336269502d2ec0d9",
+   "bytes": 6723
+  },
+  {
+   "path": "templates/account_closure_requested/email.html",
+   "sha256": "d23d0311ee4e585b490c9cb8a524c583fbc663e4e5fd45873d1d4352076becc4",
+   "bytes": 6339
+  },
+  {
+   "path": "templates/account_closure_requested/meta.json",
+   "sha256": "6f408088a8affa161ad9042f4fa30c7948cc60dbc4d1c7aef8edc8eed0016321",
+   "bytes": 536
+  },
+  {
+   "path": "templates/account_security_notice/body.html",
+   "sha256": "2845a4b6531ef4599954fa44d48cc7498cedf794b2d247079ec326184b3f706c",
+   "bytes": 1065
+  },
+  {
+   "path": "templates/account_security_notice/body.txt",
+   "sha256": "ef9c229c04e4c4f040d89c9051b74648768d5c45a7e4f450a6fa8c195f078ba1",
+   "bytes": 461
+  },
+  {
+   "path": "templates/account_security_notice/email.evaluation.html",
+   "sha256": "50117589f4d381435047c97f2fc6b2d1846f39251c3ad32fbe2a065ab8226ba9",
+   "bytes": 6584
+  },
+  {
+   "path": "templates/account_security_notice/email.html",
+   "sha256": "769b01bc38be2c84bd0ee42eb7a5466746f445e270506a70f8ae236fdf98e1e7",
+   "bytes": 6200
+  },
+  {
+   "path": "templates/account_security_notice/meta.json",
+   "sha256": "36c01d847cade4ea9e10ae1444af5dae0eba46c35a2280ac0de40a3b6941c135",
+   "bytes": 605
+  },
+  {
+   "path": "templates/care_team_invitation/body.html",
+   "sha256": "dfefc565d70ba1f6818b7fc662d6e7a13ed5501071bf888fca328fdc5d2faefb",
+   "bytes": 2294
+  },
+  {
+   "path": "templates/care_team_invitation/body.txt",
+   "sha256": "6f3ac7cb994786c4b387a252b4582ffb4cbe8ea5574a75cd4da1e5f97294a04a",
+   "bytes": 556
+  },
+  {
+   "path": "templates/care_team_invitation/email.evaluation.html",
+   "sha256": "f7644a39ef3d71e99770822e11fa67a49240350d444756e1dfebe625941b363a",
+   "bytes": 7784
+  },
+  {
+   "path": "templates/care_team_invitation/email.html",
+   "sha256": "ad1f303fb98cbcbd6f96ebad3fd22af7dc41356cdf2daf0f5baf9f1fe912d88e",
+   "bytes": 7400
+  },
+  {
+   "path": "templates/care_team_invitation/meta.json",
+   "sha256": "0bbfb4dc353339896e08b3fd5c141d6acf125c19b1e59540d96586ab77e841c7",
+   "bytes": 592
+  },
+  {
+   "path": "templates/child_participation_invitation/body.html",
+   "sha256": "6e08e1009d1d1f57ac3f3568f4ed44d83436ef383d404bfa68883fc4a65d6f77",
+   "bytes": 722
+  },
+  {
+   "path": "templates/child_participation_invitation/body.txt",
+   "sha256": "276c59ec96fa6a28a778e6f8e484fa9e22fe379ba59d49ef8d4092ff1a5172b6",
+   "bytes": 379
+  },
+  {
+   "path": "templates/child_participation_invitation/email.evaluation.html",
+   "sha256": "45374d58d13deebe49f628394b68715eb18736dd7fea46036be72ff031f6c079",
+   "bytes": 6217
+  },
+  {
+   "path": "templates/child_participation_invitation/email.html",
+   "sha256": "bb48ed1bb8729cea8d9bd7482943f6d8e37980dc5d0bd6f1738727f97bcd32a6",
+   "bytes": 5833
+  },
+  {
+   "path": "templates/child_participation_invitation/meta.json",
+   "sha256": "886688d46fa2cba479a77ec4b99512eddbfd78e9833e7c0f6b6af3417cd9b181",
+   "bytes": 559
+  },
+  {
+   "path": "templates/clinical_report_available/body.html",
+   "sha256": "130f27054830f9b569ab6e3b6c0f0496dd4bfdaa30fb7b059eae42f43305e3bc",
+   "bytes": 1692
+  },
+  {
+   "path": "templates/clinical_report_available/body.txt",
+   "sha256": "1362926dda11a8a0c601b21c675c4d2992b247517ea607b0aae1d7a62b08fd10",
+   "bytes": 333
+  },
+  {
+   "path": "templates/clinical_report_available/email.evaluation.html",
+   "sha256": "1ba30d1bc078f8c256c63a664e92ee4e437e6b440198f75f4be1caafd259ad55",
+   "bytes": 7237
+  },
+  {
+   "path": "templates/clinical_report_available/email.html",
+   "sha256": "3e2034d9203bde03ba8e4ffae61838d44ba4219950bdca73df554abdc3e2dc1e",
+   "bytes": 6853
+  },
+  {
+   "path": "templates/clinical_report_available/meta.json",
+   "sha256": "bf24df2957faab37e252eef3d83eeceafa262e2c1d933cf9db3ab80271602d1e",
+   "bytes": 613
+  },
+  {
+   "path": "templates/clinical_review_reminder/body.html",
+   "sha256": "f95327776679965068a1f81ffd7f7a8f56974638c2484780ac362f1be826e5e3",
+   "bytes": 1754
+  },
+  {
+   "path": "templates/clinical_review_reminder/body.txt",
+   "sha256": "40628c701d69d2dd923d28a444ad21dd24db86a699f88104c3ffa4e44ee0a654",
+   "bytes": 447
+  },
+  {
+   "path": "templates/clinical_review_reminder/email.evaluation.html",
+   "sha256": "ba219291afd0968e664721ef75ccaf3a4b238d741b98bdae647ffd543b72314c",
+   "bytes": 7380
+  },
+  {
+   "path": "templates/clinical_review_reminder/email.html",
+   "sha256": "ce0e76b8fc4eed8bfa9d7a2d4f48b84751fd4e64b37fb098592879d978f4c8a9",
+   "bytes": 6996
+  },
+  {
+   "path": "templates/clinical_review_reminder/meta.json",
+   "sha256": "22548f491a33c1fc84206306cc73d746282cfb7d784851514b2c2540f6f586a8",
+   "bytes": 628
+  },
+  {
+   "path": "templates/clinician_access_request/body.html",
+   "sha256": "1bd99b3ab4472bdf485ece369446c2ed7d781403789165ca52b9142b8bb5d897",
+   "bytes": 655
+  },
+  {
+   "path": "templates/clinician_access_request/body.txt",
+   "sha256": "b64f5c409d00ed9361f9ea392818b1fa27ec2a0d3472b0f1ea43c15d70e28ca2",
+   "bytes": 290
+  },
+  {
+   "path": "templates/clinician_access_request/email.evaluation.html",
+   "sha256": "fef95f8ddbd05dd60fae11628a9fb013616a2ad65be64f08e37a8a27deb5e691",
+   "bytes": 6137
+  },
+  {
+   "path": "templates/clinician_access_request/email.html",
+   "sha256": "608d33be177a550b919f87cf9867a37151c81bd38006c9af0c3401c51cd24e52",
+   "bytes": 5753
+  },
+  {
+   "path": "templates/clinician_access_request/meta.json",
+   "sha256": "a8c71886f4a6eb745322659b9c69e39b64db0022d520d44ca08a9098a11a4b45",
+   "bytes": 512
+  },
+  {
+   "path": "templates/clinician_account_approved/body.html",
+   "sha256": "a7458fa517dafe5237f517a79c62f5869358cceedca30c0d29af2f28cfc27739",
+   "bytes": 1960
+  },
+  {
+   "path": "templates/clinician_account_approved/body.txt",
+   "sha256": "2ce145bcc78d21476cb4909e74811371310c6e20354bf6ccec74ca0528fa2b0b",
+   "bytes": 430
+  },
+  {
+   "path": "templates/clinician_account_approved/email.evaluation.html",
+   "sha256": "87039517bac275d611f6ac515cf03640fd18c6ad9aad92a3996bb166f03b1e8d",
+   "bytes": 7447
+  },
+  {
+   "path": "templates/clinician_account_approved/email.html",
+   "sha256": "d40cbb31aea0da813eceeda02c6e48743fcf4e7ce150127adde7ca682250cd5c",
+   "bytes": 7063
+  },
+  {
+   "path": "templates/clinician_account_approved/meta.json",
+   "sha256": "2e800aa07595d48bb91ef0b1c59f51832c15de68d63a683952164c4ce3c97560",
+   "bytes": 610
+  },
+  {
+   "path": "templates/clinician_account_rejected/body.html",
+   "sha256": "d1852e109fc5caa0e34432557ab03a42690fa564383acce8058a6ba6b3ac893a",
+   "bytes": 1175
+  },
+  {
+   "path": "templates/clinician_account_rejected/body.txt",
+   "sha256": "4d648f9d8584c2e13ab844ed16ed74af16545b0cc23b48c65fac44ae336af1fb",
+   "bytes": 398
+  },
+  {
+   "path": "templates/clinician_account_rejected/email.evaluation.html",
+   "sha256": "9e9aa98c6a1e9044ae31439d350d59a589be59455b7a6128fd5ab196fc056d94",
+   "bytes": 6680
+  },
+  {
+   "path": "templates/clinician_account_rejected/email.html",
+   "sha256": "116f6b75baecc4891973ff6d0c4e0a728350811624161c2f8b416d9d786a7e56",
+   "bytes": 6296
+  },
+  {
+   "path": "templates/clinician_account_rejected/meta.json",
+   "sha256": "faaa1ce578e7deff2c1bda7df95911182c5f6d7de6cd3ece46661e44f29988e2",
+   "bytes": 592
+  },
+  {
+   "path": "templates/clinician_account_suspended/body.html",
+   "sha256": "3d0d8b7343a864b5b96b4ce83bf2817ff2d81749a17901c39f6946c8279b5328",
+   "bytes": 1164
+  },
+  {
+   "path": "templates/clinician_account_suspended/body.txt",
+   "sha256": "a35c4068ceb9bd33289b74b9ec277e3ea870e27ba541466ebe4455ee7aaafbd9",
+   "bytes": 387
+  },
+  {
+   "path": "templates/clinician_account_suspended/email.evaluation.html",
+   "sha256": "c31fab43a94c1ad5e375067c479357d828ed1374f105cb9afcbcd407861a9766",
+   "bytes": 6650
+  },
+  {
+   "path": "templates/clinician_account_suspended/email.html",
+   "sha256": "6d544b6d6e2aac24c4fc4498090bacd7669750eb5f2c26490cd7a2b8faf51140",
+   "bytes": 6266
+  },
+  {
+   "path": "templates/clinician_account_suspended/meta.json",
+   "sha256": "98c16665c861943e832d1dccafb52526821f5897f14adbf6fe0d74a889d95ae8",
+   "bytes": 564
+  },
+  {
+   "path": "templates/clinician_registration/body.html",
+   "sha256": "fd12221b4fbc4617d7fb6d8d6994c19ca45419eeef045a4ebec13475237370dd",
+   "bytes": 1220
+  },
+  {
+   "path": "templates/clinician_registration/body.txt",
+   "sha256": "bcd987382703f3c3b2e0e903de00674656dbb877d2e52dd88c653adc3237cf16",
+   "bytes": 512
+  },
+  {
+   "path": "templates/clinician_registration/email.evaluation.html",
+   "sha256": "d353a036329231fca61615291feee475bf69ea88d24b303ccbfd30e134e3c31a",
+   "bytes": 6722
+  },
+  {
+   "path": "templates/clinician_registration/email.html",
+   "sha256": "0ef8b12ea86c7eda36fc75cdc31269839aefd5b073c565d473ae3c89d34b0646",
+   "bytes": 6338
+  },
+  {
+   "path": "templates/clinician_registration/meta.json",
+   "sha256": "3dadab7f83536d065927d0008fbee845cbf031ed634057bf8df06a7009fffab9",
+   "bytes": 624
+  },
+  {
+   "path": "templates/email_verification/body.html",
+   "sha256": "3a0348b17fb662c507b95c6e45fe98d8a7e7385977086e11d5b126353f3da18f",
+   "bytes": 2157
+  },
+  {
+   "path": "templates/email_verification/body.txt",
+   "sha256": "b7bb1bcb7e29f18a10784129175776493bceec0816e96ed7d5e9f5f154297bd1",
+   "bytes": 437
+  },
+  {
+   "path": "templates/email_verification/email.evaluation.html",
+   "sha256": "69424c749548664a6628864a093946c4e52ac905ccb272ac38c5a627d657666e",
+   "bytes": 7669
+  },
+  {
+   "path": "templates/email_verification/email.html",
+   "sha256": "dc9cd33a9dcfa9cfd6382aaf4b35630045b4f29604120556c72a8f01451ec2a8",
+   "bytes": 7285
+  },
+  {
+   "path": "templates/email_verification/meta.json",
+   "sha256": "21bae5486a9e959ef9aacf5950aa2684a429d456091dc00842ed7dd227bc0b03",
+   "bytes": 595
+  },
+  {
+   "path": "templates/family_invitation/body.html",
+   "sha256": "ba03ac25d182bd0e9df3b55708004e391235743fb36cabb618337562b2775b32",
+   "bytes": 2509
+  },
+  {
+   "path": "templates/family_invitation/body.txt",
+   "sha256": "80b66588bd225ab6528ba40648c27765431eec8c0cf223f0cf7a559d6e3d95c1",
+   "bytes": 667
+  },
+  {
+   "path": "templates/family_invitation/email.evaluation.html",
+   "sha256": "501ff5dfb39b44a84c25ade2b182339648e654dc52ee316dce80fc1e24a8773a",
+   "bytes": 8080
+  },
+  {
+   "path": "templates/family_invitation/email.html",
+   "sha256": "412d77a53591bdf4eefe35c191427065c1f8c0f8517761a45a0b20b333c7ae97",
+   "bytes": 7696
+  },
+  {
+   "path": "templates/family_invitation/meta.json",
+   "sha256": "7c0fcc70ae4470e56dea5d0a3df3b6af3103f56f4d3601c6e128d0d6b3c40478",
+   "bytes": 620
+  },
+  {
+   "path": "templates/family_registration/body.html",
+   "sha256": "4a0ae0033c55db17df462f74cdb01fc05e495147601f2e48f75dd30a4bccc105",
+   "bytes": 1959
+  },
+  {
+   "path": "templates/family_registration/body.txt",
+   "sha256": "ca8cc459d4cc8044d504fa27b782911f21db2ae1f81123af333104e0dcdeff20",
+   "bytes": 498
+  },
+  {
+   "path": "templates/family_registration/email.evaluation.html",
+   "sha256": "5d201ba70e9376f02449d941bca6779ae71009e407a7fe40a10f36f1056283c4",
+   "bytes": 7519
+  },
+  {
+   "path": "templates/family_registration/email.html",
+   "sha256": "c49f57e6330385468d2235104f70ede0788a25daa998d18f18d2fe06939854c8",
+   "bytes": 7135
+  },
+  {
+   "path": "templates/family_registration/meta.json",
+   "sha256": "ac782e84ff284d975a32c0a46cc9323de9fdf632b3de0e8bb3999c45df9a73ed",
+   "bytes": 626
+  },
+  {
+   "path": "templates/family_summary_available/body.html",
+   "sha256": "57f1db8a10b0204480d7e37fb8c69b5e0285bdab2bdc954fb62a0fc6627f33b7",
+   "bytes": 1703
+  },
+  {
+   "path": "templates/family_summary_available/body.txt",
+   "sha256": "9eceef648d02013ef14b2ae0266f5b7b3ef24d40273b5e4e99f5eb4f010bc628",
+   "bytes": 412
+  },
+  {
+   "path": "templates/family_summary_available/email.evaluation.html",
+   "sha256": "40094fdbebed5135e034f92d9c770e2868d8b5058d463360484cdf26d5e22e40",
+   "bytes": 7335
+  },
+  {
+   "path": "templates/family_summary_available/email.html",
+   "sha256": "3830a8c80f9fb13d86926d4ddb5e6e19841c0e3c43b3ec7747c3e94329366c20",
+   "bytes": 6951
+  },
+  {
+   "path": "templates/family_summary_available/meta.json",
+   "sha256": "edca332ab47ae55626a19b89c805fe8887b0cfa6e545410196d8dbe32e67ed7d",
+   "bytes": 648
+  },
+  {
+   "path": "templates/measurement_reminder_overdue/body.html",
+   "sha256": "17f0bc5419ab6e6ce96d9fd720b7811d2dd18075352ec61fd417c46e65037c42",
+   "bytes": 1752
+  },
+  {
+   "path": "templates/measurement_reminder_overdue/body.txt",
+   "sha256": "295a3cab400356793c4a97bc29fc8f9fb306f6f2c8d33236ca93e47309ee8b75",
+   "bytes": 462
+  },
+  {
+   "path": "templates/measurement_reminder_overdue/email.evaluation.html",
+   "sha256": "9b6281e7fc52f594690c228979396d527fe6213f3e77c0d851c98cedd3fb57b5",
+   "bytes": 7397
+  },
+  {
+   "path": "templates/measurement_reminder_overdue/email.html",
+   "sha256": "b6b645aacb022c48f0eb87b75256a6171f11dbc0cc4ad811de53b51291f85b92",
+   "bytes": 7013
+  },
+  {
+   "path": "templates/measurement_reminder_overdue/meta.json",
+   "sha256": "b0e08a6a69611a23c03608378e98b3ce3e0bb5f755ea7bbd42fa5397d7b4c2f2",
+   "bytes": 653
+  },
+  {
+   "path": "templates/measurement_reminder_upcoming/body.html",
+   "sha256": "799f234692362ceeb3ac6887ad102a29d38ee90d9af23c9385aa1376118f40a7",
+   "bytes": 1724
+  },
+  {
+   "path": "templates/measurement_reminder_upcoming/body.txt",
+   "sha256": "8eee83338fa1f28a8c04905700248e80daac37ff9375a8b72030e17cefcff4af",
+   "bytes": 417
+  },
+  {
+   "path": "templates/measurement_reminder_upcoming/email.evaluation.html",
+   "sha256": "5651ad3de1969791c8c2a2f16b62a99f65dcc700493d317160fe78c9f9928031",
+   "bytes": 7346
+  },
+  {
+   "path": "templates/measurement_reminder_upcoming/email.html",
+   "sha256": "eae52e7698f474ca1b3812369f653bd0e2eb69fb6257a4069da82b3b97f4c33a",
+   "bytes": 6962
+  },
+  {
+   "path": "templates/measurement_reminder_upcoming/meta.json",
+   "sha256": "2332d3a9e32440806f3068deda0afcd8c66c40ab894eb001a6fc2803940d1583",
+   "bytes": 667
+  },
+  {
+   "path": "templates/measurement_request/body.html",
+   "sha256": "0858511f2fb97662827889c21be38eb2390f5edf6246d6baeb21d54694b96e80",
+   "bytes": 1791
+  },
+  {
+   "path": "templates/measurement_request/body.txt",
+   "sha256": "e5ac08b83e8278e0cd754fede710a9b25eddff637e5c1bf2ac59e1411587b150",
+   "bytes": 484
+  },
+  {
+   "path": "templates/measurement_request/email.evaluation.html",
+   "sha256": "d458345da6bb8039c136bb8804288f0a30b3fe1f8961b0d21a7215d239e24111",
+   "bytes": 7424
+  },
+  {
+   "path": "templates/measurement_request/email.html",
+   "sha256": "9fe36ce2329e6f06f6149c1f674d89c17b15dae692fcf5de31ca632364deea5d",
+   "bytes": 7040
+  },
+  {
+   "path": "templates/measurement_request/meta.json",
+   "sha256": "1f42c0115ac162e226834ae5d1120165a7fd8b708f22d258497ec4b041575ca7",
+   "bytes": 656
+  },
+  {
+   "path": "templates/password_recovery/body.html",
+   "sha256": "efb0193c76cb1b931ac36dbc9f22e1618d8fcda5ed07b6e72b10e3ee66160247",
+   "bytes": 2174
+  },
+  {
+   "path": "templates/password_recovery/body.txt",
+   "sha256": "ca05f0ca9c41d0cb2f0b0d69227bbdcbb0d9e4aa9fc1aa0ac60e77ea93926a18",
+   "bytes": 454
+  },
+  {
+   "path": "templates/password_recovery/email.evaluation.html",
+   "sha256": "b698e7a9a9d9d87f4531a32774504637eb24a721dab1a37caf0c7cc3abcc20d8",
+   "bytes": 7688
+  },
+  {
+   "path": "templates/password_recovery/email.html",
+   "sha256": "192aaf98c0497e98f31406eb026544f13fc89dc915e542780f50d779fb4a2d8b",
+   "bytes": 7304
+  },
+  {
+   "path": "templates/password_recovery/meta.json",
+   "sha256": "79fb129f36c0967df9fa3303536fbe8785e30528aa6cffdb9f40af84eb9c95bc",
+   "bytes": 626
+  },
+  {
+   "path": "templates/teacher_questionnaire_invitation/body.html",
+   "sha256": "471781f97e4b1ee3d4022b6a08fc92c043a6f7a817030bdab756f90c615973a7",
+   "bytes": 2633
+  },
+  {
+   "path": "templates/teacher_questionnaire_invitation/body.txt",
+   "sha256": "756e2143608ed66e1a2ff25110a89b717a12839e223b2a95a13ce36db17ee335",
+   "bytes": 764
+  },
+  {
+   "path": "templates/teacher_questionnaire_invitation/email.evaluation.html",
+   "sha256": "6d19721cc6f05e84f935a12688ca4e9de58770300a5569d0c77e4c74d7ad579c",
+   "bytes": 8195
+  },
+  {
+   "path": "templates/teacher_questionnaire_invitation/email.html",
+   "sha256": "8491323816bed72fb36a09697f96b757feba246eefcaa35e60c9f7df15f66a9f",
+   "bytes": 7811
+  },
+  {
+   "path": "templates/teacher_questionnaire_invitation/meta.json",
+   "sha256": "882240265afccb5fa6391ea9db71c794f4fc2b3c069a2bd1885d74716280db27",
+   "bytes": 636
+  }
+ ]
+}

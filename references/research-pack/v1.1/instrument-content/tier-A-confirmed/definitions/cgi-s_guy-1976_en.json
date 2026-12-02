@@ -1,0 +1,142 @@
+{
+  "packageSchemaVersion": "1.1",
+  "identity": {
+    "familyKey": "cgi",
+    "instrumentKey": "cgi-s",
+    "officialName": "Clinical Global Impressions - Severity of Illness",
+    "abbreviation": "CGI-S",
+    "formKey": "clinician",
+    "formName": "Item 1 - SEVERITY OF ILLNESS",
+    "officialVersion": "ECDEU Assessment Manual, Revised 1976 (028-CGI)",
+    "publicationDate": "1976",
+    "language": "en",
+    "locale": "",
+    "supersedesVersion": null
+  },
+  "applicability": {
+    "eligibleInformants": [
+      "clinician"
+    ],
+    "minimumAge": null,
+    "maximumAge": null,
+    "intendedPurposes": [
+      "global severity rating"
+    ],
+    "recallPeriod": "Now or within the last week",
+    "administrationContext": "Clinician-rated. Once at pretreatment and at least one post-treatment assessment. Must never be generated automatically by Monitor.",
+    "estimatedCompletionMinutes": null
+  },
+  "content": {
+    "introductoryText": [],
+    "instructions": [
+      "Complete Item 1 -SEVERITY OF ILLNESS at the initial and subsequent assessments."
+    ],
+    "domains": [
+      {
+        "key": "severity",
+        "officialLabel": "SEVERITY OF ILLNESS"
+      }
+    ],
+    "items": [
+      {
+        "key": "cgi_s",
+        "officialItemNumber": "1",
+        "prompt": "Considering your total clinical experience with this particular population, how mentally ill is the patient at this time?",
+        "domainKeys": [
+          "severity"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "0",
+            "label": "Not assessed",
+            "rawValue": 0,
+            "scoreValue": null
+          },
+          {
+            "key": "1",
+            "label": "Normal, not at all ill",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "2",
+            "label": "Borderline mentally ill",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "3",
+            "label": "Mildly ill",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "4",
+            "label": "Moderately ill",
+            "rawValue": 4,
+            "scoreValue": 4
+          },
+          {
+            "key": "5",
+            "label": "Markedly ill",
+            "rawValue": 5,
+            "scoreValue": 5
+          },
+          {
+            "key": "6",
+            "label": "Severely ill",
+            "rawValue": 6,
+            "scoreValue": 6
+          },
+          {
+            "key": "7",
+            "label": "Among the most extremely ill patients",
+            "rawValue": 7,
+            "scoreValue": 7
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "Rater must be a clinician. \"0 = Not assessed\" is a recording code, not a score."
+      }
+    ],
+    "completionText": []
+  },
+  "governance": {
+    "copyrightHolder": "None - US Government work (public domain)",
+    "publisherOrDistributor": "US Department of Health, Education, and Welfare (DHEW Publication No. (ADM) 76-338)",
+    "permissionStatus": "NOT_REQUIRED - public domain",
+    "digitalReproductionRights": "Permitted",
+    "scoringRights": "Permitted",
+    "commercialUseRights": "Permitted",
+    "modificationRestrictions": "None legally; brief requires verbatim use",
+    "attributionRequirements": "Cite Guy W (1976) ECDEU Assessment Manual for Psychopharmacology",
+    "geographicRestrictions": "None",
+    "expiryOrRenewal": "None",
+    "repositoryStoragePermitted": "yes",
+    "supportingEvidence": [
+      "US federal government publication, 1976"
+    ]
+  },
+  "provenance": {
+    "primarySources": [
+      {
+        "title": "Guy W. ECDEU Assessment Manual for Psychopharmacology, Revised 1976. DHEW Publication No. (ADM) 76-338",
+        "publisher": "US Department of Health, Education, and Welfare (digitised by Internet Archive)",
+        "url": "https://www.archive.org/download/ecdeuassessmentm1933guyw/ecdeuassessmentm1933guyw_bw.pdf",
+        "retrievedOn": "2026-11-26",
+        "documentVersion": "Revised 1976 (612-page scan)",
+        "checksumSha256": "c7a3a7ebd1fe4153e12cda0e1b8ece879d2677cade58cfd339611436f509467e",
+        "relevantPagesOrSections": "Page 218 (PDF page 220): rating form \"028 CGI Clinical Global Impressions\" items 1-2; pages 217-219 (PDF 219-221): applicability, utilization, time span rated, special instructions"
+      }
+    ],
+    "transcriptionMethod": "Transcribed manually from a 150 dpi render of the scanned rating form (page 218). The OCR text layer is unreliable on this page (e.g. \"drufl\", \"Sfieet\") and was not used for wording.",
+    "verificationNotes": "Item stem and anchors checked twice against the rendered page image.",
+    "unresolvedConflicts": [
+      "Dash and quotation mark glyphs cannot be determined reliably from the scan.",
+      "Wording is gendered (\"his condition\", \"has he changed\") and research-oriented (\"admission to the project\"); preserved verbatim per brief. Whether Monitor displays it unchanged is a Threadline decision (D-CGI-1)."
+    ]
+  }
+}

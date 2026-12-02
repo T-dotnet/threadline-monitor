@@ -1,0 +1,21 @@
+{
+ "template_key": "clinician_account_rejected",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Account",
+ "audience": "clinician",
+ "trigger": "profiles.status changes to rejected for a clinician",
+ "recipient": "Clinician whose request was declined",
+ "mandatory": true,
+ "subject": "An update on your Monitor access request",
+ "preview_text": "Your request wasn't approved. Contact us if you think this is a mistake.",
+ "variables_required": [],
+ "variables_optional": [
+  "display_name"
+ ],
+ "variables_used": [
+  "display_name"
+ ],
+ "cta_label": null,
+ "cta_destination": null
+}

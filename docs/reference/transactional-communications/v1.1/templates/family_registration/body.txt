@@ -1,0 +1,11 @@
+Welcome to Threadline
+
+Hello {{display_name}},
+
+Your account is ready.
+
+Use Monitor to complete questionnaires, record day-to-day observations and view information shared by your care team.
+
+Open Monitor: {{action_url}}
+
+The Threadline team

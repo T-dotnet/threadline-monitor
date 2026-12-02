@@ -1,0 +1,9 @@
+Confirm your email address
+
+Please confirm your email address to finish setting up your Threadline account.
+
+Confirm email: {{action_url}}
+
+This secure link can be used once and will expire. If you did not create an account, you can ignore this email.
+
+The Threadline team

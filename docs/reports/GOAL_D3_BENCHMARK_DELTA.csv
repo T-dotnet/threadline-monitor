@@ -1,0 +1,9 @@
+Status,Goal D3A baseline,Goal D3B closure,Delta,Evidence and disposition
+Verified,187,187,0,"No canonical row is upgraded. Goal D3B proves the supplementary direct SNAP-5 to Monitor pathway, but related canonical rows retain licensing, clinical, Navigator or formal assurance dependencies."
+Partial,43,43,0,"Existing Partial rows retain licensing, clinical, operational or external dependencies. Genuine direct integration evidence does not close those remaining gates."
+Not started,1,1,0,"13.13 remains Not started because a formal clinical safety owner is still not appointed."
+Decision required,2,2,0,"06.11 and 10.15 retain their existing owner or clinical decision gates."
+Deferred,2,2,0,"Existing deferred scope remains unchanged. Goal D4 and Goal E are not commenced."
+Blocked,1,1,0,"The existing canonical blocked row remains unchanged. Navigator dependencies are recorded separately and do not rewrite canonical status without genuine Navigator acceptance."
+Excluded,33,33,0,"All 33 approved exclusions are preserved. No D3 work reopens or adds an exclusion."
+Total,269,269,0,"All canonical identifiers and statuses remain unchanged in docs/strategy/FEATURE_RECONCILIATION.csv. Goal D3B acceptance remains separately traceable."

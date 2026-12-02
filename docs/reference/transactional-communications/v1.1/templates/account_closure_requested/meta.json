@@ -1,0 +1,9 @@
+{
+  "template_key": "account_closure_requested",
+  "proposed_version": 3,
+  "audience": "account",
+  "mandatory": true,
+  "subject": "We have received your account closure request",
+  "preview_text": "Your access stays the same while we review the request.",
+  "safety_message": false
+}

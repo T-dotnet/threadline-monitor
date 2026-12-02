@@ -1,0 +1,522 @@
+{
+ "version": "1.1",
+ "status": "Research-informed candidate protocol. NOT approved clinical instructions.",
+ "basisKey": {
+  "guideline": "Explicit recommendation in AADPA 2022 (Australian guideline, NHMRC-approved to July 2027)",
+  "pathway_practice": "Described practice in the Dundee (2015) or ADMiRE (2024/2026) pathways. Not an Australian guideline requirement.",
+  "threadline_candidate": "Proposed Threadline default. Requires clinical approval; clinician-customisable."
+ },
+ "references": {
+  "AADPA-5.1.2": "AADPA 2022 rec 5.1.2 (CPP): before medication, height and weight measured and recorded against the normal range for age and sex; baseline heart rate and blood pressure, appropriately sized cuff, compared with centile for age and height.",
+  "AADPA-5.1.3": "AADPA 2022 rec 5.1.3 (CCR): cardiology opinion before stimulants if listed cardiac history/symptoms or hypertension.",
+  "AADPA-5.1.4": "AADPA 2022 rec 5.1.4 (CCR): refer if BP consistently above age-based normal values, or for children and adolescents above the 95th centile for age and height.",
+  "AADPA-5.1.5": "AADPA 2022 rec 5.1.5 (CPP): before titration, baseline ADHD symptoms and level of functioning recorded; during titration adverse effects monitored and recorded at each dose change; regular review during titration.",
+  "AADPA-5.1.6": "AADPA 2022 rec 5.1.6 (CPP): titrate against symptoms, functioning and adverse effects until optimal dose.",
+  "AADPA-5.1.7": "AADPA 2022 rec 5.1.7 (CCR): slower titration and more frequent monitoring if other neurodevelopmental, mental health or physical health conditions.",
+  "AADPA-5.7.1": "AADPA 2022 rec 5.7.1 (CPP): regular and frequent follow-up until optimised and stabilised; then individualised monitoring on a chronic disease model.",
+  "AADPA-5.7.2": "AADPA 2022 rec 5.7.2 (CPP): people taking medication encouraged to monitor and record adverse effects.",
+  "AADPA-5.7.3": "AADPA 2022 rec 5.7.3 (CPP): standard symptom and adverse effect rating scales used for clinical assessment and throughout treatment.",
+  "AADPA-5.7.4": "AADPA 2022 rec 5.7.4 (CPP): regular review and follow-up according to severity, with or without medication.",
+  "AADPA-5.7.5": "AADPA 2022 rec 5.7.5 (CPP): monitor height and weight, cardiovascular function, tics, sexual function, seizures, sleep quality, worsening symptoms, mood, anxiety, diversion risk, other side effects.",
+  "AADPA-5.7.6": "AADPA 2022 rec 5.7.6 (CCR): children and adolescents: height every 6 months; weight 3 and 6 months after starting treatment and 6-monthly thereafter, or more often if concerns; plot height and weight on a growth chart.",
+  "AADPA-5.7.7": "AADPA 2022 rec 5.7.7 (CCR): heart rate and blood pressure compared with normal range for age before and after each dose change and every 6 months.",
+  "AADPA-5.9.1": "AADPA 2022 rec 5.9.1 (CPP): medication reviewed at least once a year (preferences, benefits through the day, adverse effects, optimisation, education/participation, missed doses, mental/physical health effects, support needs).",
+  "DUNDEE-ASSESS": "Coghill & Seth 2015: head circumference, height, weight, blood pressure and pulse recorded at assessment (and routinely thereafter).",
+  "DUNDEE-TITRATION": "Coghill & Seth 2015: 4-week structured titration; at baseline and each titration appointment: ADHD-RS-IV or SNAP-IV (clinician-rated interview), SKAMP (teacher), CGI-S and CGI-I, C-GAS, structured \"other symptoms\", weight, BP and pulse.",
+  "DUNDEE-CONT": "Coghill & Seth 2015: continuing care clinic about 3 months after titration; for medicated patients typical review interval 6 months; annual reviews for non-pharmacological care and for patients not actively treated.",
+  "DUNDEE-RESPONSE": "Coghill & Seth 2015: mean post-treatment item score <=1 indicates optimal control; total decrease >11 on ADHD-RS-IV suggests clinically meaningful response (SNAP-IV assumed similar).",
+  "ADMIRE-T2": "McGrath 2024 Table 2: pre-medication work-up includes baseline ADHD rating scale (parent, teacher +/- young person), baseline side-effect rating scale, heart rate and BP with centiles, height and weight plotted on centile chart.",
+  "ADMIRE-FU": "McGrath 2024: follow-up uses SNAP-IV-26 for core symptoms and side-effect scales regularly; weight, height, BP and heart rate per NICE 2018; weight, height and BP centiles calculated and reviewed.",
+  "ADMIRE-TITR": "McGrath 2024: methylphenidate increased weekly (5-10 mg steps); atomoxetine and guanfacine weekly increments.",
+  "ADMIRE-2026": "McGrath 2026: remote completion of symptom and side-effect measures before review; physical measures converted to age-adjusted centiles and displayed longitudinally."
+ },
+ "stages": [
+  {
+   "id": "S1",
+   "stage": "Initial evidence baseline (family-led, before clinician connection / Navigator)",
+   "purpose": "Describe difficulties and strengths before a clinician is involved. Not a clinical baseline.",
+   "measures": [
+    {
+     "measure": "Core ADHD symptoms",
+     "instrumentOrMethod": "SNAP-5 (age-appropriate variant)",
+     "informant": "parent; teacher (via secure link)",
+     "frequency": "once",
+     "basis": "threadline_candidate",
+     "routineOrConditional": "routine",
+     "references": [
+      "DUNDEE-ASSESS",
+      "ADMIRE-T2"
+     ],
+     "note": "Variant per snap5 repo."
+    },
+    {
+     "measure": "Functional impairment",
+     "instrumentOrMethod": "WFIRS-P",
+     "informant": "parent",
+     "frequency": "once",
+     "basis": "threadline_candidate",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.1.5"
+     ],
+     "note": "Candidate; age suitability for 5-10 (D-WFIRS-2)."
+    },
+    {
+     "measure": "Anxiety/low mood",
+     "instrumentOrMethod": "RCADS-25 Caregiver; RCADS-25 Youth",
+     "informant": "caregiver; child (age per D-RCADS-6)",
+     "frequency": "once",
+     "basis": "threadline_candidate",
+     "routineOrConditional": "conditional",
+     "references": [],
+     "note": "Conditional on concern or clinician request. T-scores only for US grade 3+ equivalent."
+    },
+    {
+     "measure": "Goals and strengths",
+     "instrumentOrMethod": "Threadline goals / strengths reflection (not validated scales)",
+     "informant": "family; child",
+     "frequency": "once",
+     "basis": "threadline_candidate",
+     "routineOrConditional": "routine",
+     "references": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "stage": "Pre-treatment clinical baseline (clinician confirms)",
+   "purpose": "Clinician-confirmed starting point before medication. Refresh S1 evidence if stale.",
+   "measures": [
+    {
+     "measure": "ADHD symptoms",
+     "instrumentOrMethod": "SNAP-5",
+     "informant": "parent; teacher",
+     "frequency": "once (refresh if S1 older than the approved window)",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.1.5",
+      "ADMIRE-T2",
+      "DUNDEE-TITRATION"
+     ],
+     "note": "Guideline requires baseline symptoms; instrument choice and staleness window are Threadline decisions (D-PROT-1)."
+    },
+    {
+     "measure": "Level of functioning",
+     "instrumentOrMethod": "WFIRS-P",
+     "informant": "parent",
+     "frequency": "once",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.1.5"
+     ],
+     "note": "Guideline requires baseline functioning; WFIRS-P is the candidate instrument."
+    },
+    {
+     "measure": "Pre-treatment \"side effects\" (baseline somatic/mood symptoms)",
+     "instrumentOrMethod": "Pittsburgh Side-Effects Rating Scale (item level)",
+     "informant": "parent; teacher",
+     "frequency": "once before first dose",
+     "basis": "pathway_practice",
+     "routineOrConditional": "routine",
+     "references": [
+      "ADMIRE-T2",
+      "DUNDEE-TITRATION"
+     ],
+     "note": "Lets later reports separate new symptoms from pre-existing ones. Rights pending."
+    },
+    {
+     "measure": "Clinician global severity",
+     "instrumentOrMethod": "CGI-S",
+     "informant": "clinician",
+     "frequency": "once",
+     "basis": "pathway_practice",
+     "routineOrConditional": "routine",
+     "references": [
+      "DUNDEE-TITRATION"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Height and weight (with centiles)",
+     "instrumentOrMethod": "Measured; CDC 2000 percentiles (D-PHYS-1)",
+     "informant": "clinician/authorised contributor",
+     "frequency": "once",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.1.2",
+      "ADMIRE-T2"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Heart rate and blood pressure (with BP centile for age, sex and height)",
+     "instrumentOrMethod": "Measured; appropriately sized cuff",
+     "informant": "clinician",
+     "frequency": "once",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.1.2",
+      "ADMIRE-T2"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Cardiac history screen",
+     "instrumentOrMethod": "Clinician checklist (not a Monitor algorithm)",
+     "informant": "clinician",
+     "frequency": "once",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.1.3"
+     ],
+     "note": "Monitor records completion only; it does not assess risk."
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "stage": "Medication initiation (first dose)",
+   "purpose": "Anchor date for the medication timeline and the AADPA 3- and 6-month weight checks.",
+   "measures": [
+    {
+     "measure": "Medication start (agent, formulation, dose, date)",
+     "instrumentOrMethod": "Medication record (record only)",
+     "informant": "clinician",
+     "frequency": "event",
+     "basis": "threadline_candidate",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.7.6"
+     ],
+     "note": "Start date drives reminders for weight at 3 and 6 months."
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "stage": "Titration and optimisation",
+   "purpose": "Titrate against symptoms, functioning and adverse effects until optimal dose (AADPA 5.1.6).",
+   "measures": [
+    {
+     "measure": "Adverse effects",
+     "instrumentOrMethod": "Pittsburgh (item level) plus free text",
+     "informant": "parent; teacher",
+     "frequency": "at each dose change",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.1.5",
+      "AADPA-5.7.3"
+     ],
+     "note": "Guideline: AEs recorded at each dose change."
+    },
+    {
+     "measure": "ADHD symptoms",
+     "instrumentOrMethod": "SNAP-5",
+     "informant": "parent; teacher (school weeks)",
+     "frequency": "at each dose change (weekly in Dundee/ADMiRE practice)",
+     "basis": "pathway_practice",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.7.3",
+      "DUNDEE-TITRATION",
+      "ADMIRE-TITR"
+     ],
+     "note": "Weekly cadence is pathway practice, not an AADPA interval."
+    },
+    {
+     "measure": "Heart rate and blood pressure",
+     "instrumentOrMethod": "Measured",
+     "informant": "clinician / local health service",
+     "frequency": "before and after each dose change",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.7.7",
+      "DUNDEE-TITRATION"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Weight",
+     "instrumentOrMethod": "Measured",
+     "informant": "clinician",
+     "frequency": "each titration visit (Dundee practice); guideline minimum 3 and 6 months after start",
+     "basis": "pathway_practice",
+     "routineOrConditional": "conditional",
+     "references": [
+      "DUNDEE-TITRATION",
+      "AADPA-5.7.6"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Clinician global improvement and severity",
+     "instrumentOrMethod": "CGI-I (vs treatment start), CGI-S",
+     "informant": "clinician",
+     "frequency": "each titration review",
+     "basis": "pathway_practice",
+     "routineOrConditional": "routine",
+     "references": [
+      "DUNDEE-TITRATION"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Adherence",
+     "instrumentOrMethod": "Structured adherence observation (not a validated scale)",
+     "informant": "parent; child; clinician",
+     "frequency": "each titration review",
+     "basis": "threadline_candidate",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.7.5"
+     ],
+     "note": "AADPA 5.8 covers adherence support."
+    },
+    {
+     "measure": "Functioning",
+     "instrumentOrMethod": "WFIRS-P",
+     "informant": "parent",
+     "frequency": "end of titration",
+     "basis": "threadline_candidate",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.1.6"
+     ],
+     "note": "One-month recall makes weekly WFIRS-P inappropriate."
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "stage": "Stable continuing care",
+   "purpose": "Individualised chronic-disease-model monitoring (AADPA 5.7.1).",
+   "measures": [
+    {
+     "measure": "Height",
+     "instrumentOrMethod": "Measured; percentile",
+     "informant": "clinician",
+     "frequency": "every 6 months",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.7.6"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Weight",
+     "instrumentOrMethod": "Measured; percentile; BMI",
+     "informant": "clinician",
+     "frequency": "3 and 6 months after start, then every 6 months (more often if concerns)",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.7.6"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Heart rate and blood pressure",
+     "instrumentOrMethod": "Measured; BP percentile",
+     "informant": "clinician",
+     "frequency": "every 6 months",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.7.7"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "ADHD symptoms",
+     "instrumentOrMethod": "SNAP-5",
+     "informant": "parent; teacher",
+     "frequency": "before each review (Dundee: typically 6-monthly)",
+     "basis": "pathway_practice",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.7.3",
+      "DUNDEE-CONT",
+      "ADMIRE-2026"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Adverse effects",
+     "instrumentOrMethod": "Pittsburgh (item level)",
+     "informant": "parent",
+     "frequency": "before each review",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.7.3",
+      "AADPA-5.7.5"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Functioning",
+     "instrumentOrMethod": "WFIRS-P",
+     "informant": "parent",
+     "frequency": "before each review",
+     "basis": "threadline_candidate",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.7.4"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Mood/anxiety",
+     "instrumentOrMethod": "RCADS-25 Y/CG",
+     "informant": "child; caregiver",
+     "frequency": "conditional (concern, or baseline elevation)",
+     "basis": "threadline_candidate",
+     "routineOrConditional": "conditional",
+     "references": [
+      "AADPA-5.7.5"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Clinician global",
+     "instrumentOrMethod": "CGI-S, CGI-I",
+     "informant": "clinician",
+     "frequency": "each review",
+     "basis": "pathway_practice",
+     "routineOrConditional": "routine",
+     "references": [
+      "DUNDEE-CONT"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Sleep, tics, seizures, sexual function, diversion risk",
+     "instrumentOrMethod": "Structured clinician checklist items (completeness reminders only)",
+     "informant": "clinician",
+     "frequency": "each review",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.7.5"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "stage": "Medication change (dose, formulation or agent)",
+   "purpose": "Re-enter titration monitoring for the change.",
+   "measures": [
+    {
+     "measure": "Heart rate and blood pressure",
+     "instrumentOrMethod": "Measured",
+     "informant": "clinician",
+     "frequency": "before and after the change",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.7.7"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Adverse effects",
+     "instrumentOrMethod": "Pittsburgh",
+     "informant": "parent; teacher",
+     "frequency": "after the change",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.1.5"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "ADHD symptoms",
+     "instrumentOrMethod": "SNAP-5",
+     "informant": "parent; teacher",
+     "frequency": "after the change",
+     "basis": "pathway_practice",
+     "routineOrConditional": "routine",
+     "references": [
+      "DUNDEE-TITRATION"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "CGI-I",
+     "instrumentOrMethod": "CGI-I",
+     "informant": "clinician",
+     "frequency": "after the change",
+     "basis": "pathway_practice",
+     "routineOrConditional": "routine",
+     "references": [
+      "DUNDEE-TITRATION"
+     ],
+     "note": "Reference point remains original treatment start unless D-CGI-2 decides otherwise."
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "stage": "Periodic clinical review (clinician-scheduled)",
+   "purpose": "Frequency per severity and individual factors (AADPA 5.7.1, 5.7.4).",
+   "measures": [
+    {
+     "measure": "Pre-review measure bundle",
+     "instrumentOrMethod": "Clinician-selected subset of S5",
+     "informant": "per measure",
+     "frequency": "before each scheduled review",
+     "basis": "threadline_candidate",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.7.1",
+      "ADMIRE-2026"
+     ],
+     "note": "Default bundle is a Threadline candidate; clinician customises."
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "stage": "Annual review",
+   "purpose": "Comprehensive annual medication review (AADPA 5.9.1).",
+   "measures": [
+    {
+     "measure": "Benefits, adverse effects, optimisation, education/participation, missed doses, physical and mental health effects, support needs, preferences",
+     "instrumentOrMethod": "Structured annual review (S5 bundle plus child and family preferences)",
+     "informant": "clinician; family; child",
+     "frequency": "at least once a year",
+     "basis": "guideline",
+     "routineOrConditional": "routine",
+     "references": [
+      "AADPA-5.9.1"
+     ],
+     "note": ""
+    },
+    {
+     "measure": "Trial off-medication or dose reduction consideration",
+     "instrumentOrMethod": "Clinician decision recorded",
+     "informant": "clinician",
+     "frequency": "annual or as indicated",
+     "basis": "guideline",
+     "routineOrConditional": "conditional",
+     "references": [
+      "AADPA-5.9.1"
+     ],
+     "note": "AADPA 5.9.3 (CCR) covers trial periods; Monitor records only."
+    }
+   ]
+  }
+ ]
+}

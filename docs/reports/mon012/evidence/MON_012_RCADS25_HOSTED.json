@@ -1,0 +1,35 @@
+{
+  "schema": "threadline.monitor.mon012.rcads25-hosted/1.0",
+  "generatedAt": "2026-12-01T06:52:06.018Z",
+  "syntheticOnly": true,
+  "patient": "Maya",
+  "definition": {
+    "key": "rcads-25-youth",
+    "version": "ucla-digital-en-us-2024-07",
+    "contentHash": "12b40e44e0c70bc9844f528f5f901a7bafaa3a306f532105768cac7aa76c9373",
+    "availabilityScope": "synthetic_only"
+  },
+  "invitation": {
+    "disabledBeforeSafeguards": true,
+    "guardianAuthorityRequired": true,
+    "assentRecorded": true,
+    "sharingAcknowledged": true,
+    "oneUseEnforced": true
+  },
+  "collection": {
+    "autosaveAndResumePassed": true,
+    "submitted": true,
+    "responseCount": 25,
+    "allResponsesExplicit": true
+  },
+  "scoring": {
+    "scoreKeysPresent": true,
+    "missingAsZero": false,
+    "informationScope": "clinician_only"
+  },
+  "permissions": {
+    "familyYouthResultRows": 0,
+    "clinicianOnlyPassed": true
+  },
+  "passed": true
+}

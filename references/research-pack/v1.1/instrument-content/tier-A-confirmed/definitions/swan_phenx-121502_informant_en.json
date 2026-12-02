@@ -1,0 +1,1123 @@
+{
+  "packageSchemaVersion": "1.1",
+  "identity": {
+    "familyKey": "swan",
+    "instrumentKey": "swan",
+    "officialName": "Strengths and Weaknesses of ADHD Symptoms and Normal Behavior Scale",
+    "abbreviation": "SWAN",
+    "formKey": "informant",
+    "formName": "Parent or teacher report (PhenX Protocol 121502 - Attention-Deficit Hyperactivity Disorder Symptoms - Child)",
+    "officialVersion": "PhenX 121502 (protocol page Ver 49.5, 2026-11-20; original release 2010-05-12)",
+    "publicationDate": "2010-05-12",
+    "language": "en",
+    "locale": "",
+    "supersedesVersion": null
+  },
+  "applicability": {
+    "eligibleInformants": [
+      "parent",
+      "teacher"
+    ],
+    "minimumAge": null,
+    "maximumAge": null,
+    "intendedPurposes": [
+      "ADHD symptom rating"
+    ],
+    "recallPeriod": "over the past month",
+    "administrationContext": "Self- or proxy-administered questionnaire (PhenX)",
+    "estimatedCompletionMinutes": null
+  },
+  "content": {
+    "introductoryText": [],
+    "instructions": [
+      "For each item listed below, how does this child compare to other children of the same age? Please select the best rating based on your observations over the past month.",
+      "Compared to other children, how does this child do the following:"
+    ],
+    "domains": [
+      {
+        "key": "inattention",
+        "officialLabel": "ADHD-In"
+      },
+      {
+        "key": "hyperactivity_impulsivity",
+        "officialLabel": "ADHD-H/Im"
+      }
+    ],
+    "items": [
+      {
+        "key": "swan_01",
+        "officialItemNumber": "1",
+        "prompt": "Give close attention to detail and avoid careless mistakes",
+        "domainKeys": [
+          "inattention"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Close_Attention_To_Detail (SOURCE_VARIABLE_ID PX121502010000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_02",
+        "officialItemNumber": "2",
+        "prompt": "Sustain attention on tasks or play activities",
+        "domainKeys": [
+          "inattention"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Sustain_Attention (SOURCE_VARIABLE_ID PX121502020000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_03",
+        "officialItemNumber": "3",
+        "prompt": "Listen when spoken to directly",
+        "domainKeys": [
+          "inattention"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Listen_When_Spoken_To (SOURCE_VARIABLE_ID PX121502030000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_04",
+        "officialItemNumber": "4",
+        "prompt": "Follow through on instructions & finish school work/chores",
+        "domainKeys": [
+          "inattention"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Follow_Through_Chores (SOURCE_VARIABLE_ID PX121502040000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_05",
+        "officialItemNumber": "5",
+        "prompt": "Organize tasks and activities",
+        "domainKeys": [
+          "inattention"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Organize_Tasks_Activities (SOURCE_VARIABLE_ID PX121502050000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_06",
+        "officialItemNumber": "6",
+        "prompt": "Engage in tasks that require sustained mental effort",
+        "domainKeys": [
+          "inattention"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Engage_Mental_Effort (SOURCE_VARIABLE_ID PX121502060000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_07",
+        "officialItemNumber": "7",
+        "prompt": "Keep track of things necessary for activities",
+        "domainKeys": [
+          "inattention"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Keep_Track_Of_Activity_Items (SOURCE_VARIABLE_ID PX121502070000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_08",
+        "officialItemNumber": "8",
+        "prompt": "Ignore extraneous stimuli",
+        "domainKeys": [
+          "inattention"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Ignore_Extraneous_Stimuli (SOURCE_VARIABLE_ID PX121502080000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_09",
+        "officialItemNumber": "9",
+        "prompt": "Remember daily activities",
+        "domainKeys": [
+          "inattention"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Remember_Daily_Activities (SOURCE_VARIABLE_ID PX121502090000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_10",
+        "officialItemNumber": "10",
+        "prompt": "Sit still (control movement of hands/feet or control squirming)",
+        "domainKeys": [
+          "hyperactivity_impulsivity"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Sit_Still (SOURCE_VARIABLE_ID PX121502100000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_11",
+        "officialItemNumber": "11",
+        "prompt": "Stay seated (when required by class rules/social conventions)",
+        "domainKeys": [
+          "hyperactivity_impulsivity"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Stay_Seated (SOURCE_VARIABLE_ID PX121502110000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_12",
+        "officialItemNumber": "12",
+        "prompt": "Modulate motor activity (inhibit inappropriate running/climbing)",
+        "domainKeys": [
+          "hyperactivity_impulsivity"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Modulate_Motor_Activity (SOURCE_VARIABLE_ID PX121502120000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_13",
+        "officialItemNumber": "13",
+        "prompt": "Play quietly (keep noise level reasonable)",
+        "domainKeys": [
+          "hyperactivity_impulsivity"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Play_Quietly (SOURCE_VARIABLE_ID PX121502130000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_14",
+        "officialItemNumber": "14",
+        "prompt": "Settle down and rest (control constant activity)",
+        "domainKeys": [
+          "hyperactivity_impulsivity"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Settle_Down (SOURCE_VARIABLE_ID PX121502140000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_15",
+        "officialItemNumber": "15",
+        "prompt": "Modulate verbal activity (control excess talking)",
+        "domainKeys": [
+          "hyperactivity_impulsivity"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Control_Excess_Talking (SOURCE_VARIABLE_ID PX121502150000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_16",
+        "officialItemNumber": "16",
+        "prompt": "Reflect on questions (control blurting out answers)",
+        "domainKeys": [
+          "hyperactivity_impulsivity"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Control_Blurting_Out (SOURCE_VARIABLE_ID PX121502160000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_17",
+        "officialItemNumber": "17",
+        "prompt": "Await turn (stand in line and take turns)",
+        "domainKeys": [
+          "hyperactivity_impulsivity"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Await_Turns (SOURCE_VARIABLE_ID PX121502170000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      },
+      {
+        "key": "swan_18",
+        "officialItemNumber": "18",
+        "prompt": "Enter into conversation & games (control interrupting/intruding)",
+        "domainKeys": [
+          "hyperactivity_impulsivity"
+        ],
+        "responseType": "single_choice",
+        "required": true,
+        "options": [
+          {
+            "key": "far_below",
+            "label": "far below",
+            "rawValue": 3,
+            "scoreValue": 3
+          },
+          {
+            "key": "below",
+            "label": "below",
+            "rawValue": 2,
+            "scoreValue": 2
+          },
+          {
+            "key": "slightly_below",
+            "label": "slightly below",
+            "rawValue": 1,
+            "scoreValue": 1
+          },
+          {
+            "key": "average",
+            "label": "average",
+            "rawValue": 0,
+            "scoreValue": 0
+          },
+          {
+            "key": "slightly_above",
+            "label": "slightly above",
+            "rawValue": -1,
+            "scoreValue": -1
+          },
+          {
+            "key": "above",
+            "label": "above",
+            "rawValue": -2,
+            "scoreValue": -2
+          },
+          {
+            "key": "far_above",
+            "label": "far above",
+            "rawValue": -3,
+            "scoreValue": -3
+          }
+        ],
+        "validation": {},
+        "conditionalLogic": null,
+        "notes": "PhenX variable PX121502_Control_Interrupting (SOURCE_VARIABLE_ID PX121502180000). rawValue/scoreValue from PX121502.pdf Scoring Instructions."
+      }
+    ],
+    "completionText": []
+  },
+  "governance": {
+    "copyrightHolder": "Dr. James Swanson (© printed on PhenX worksheet)",
+    "publisherOrDistributor": "PhenX Toolkit (RTI International, funded by NHGRI)",
+    "permissionStatus": "NOT_REQUIRED - PhenX protocol page states \"This protocol is freely available; permission not required for use.\"",
+    "digitalReproductionRights": "Permitted per PhenX availability statement; no explicit digital-specific terms",
+    "scoringRights": "Permitted (scoring instructions published in protocol)",
+    "commercialUseRights": "Not explicitly addressed by PhenX - confirm with Dr Swanson before commercial use",
+    "modificationRestrictions": "None stated; brief requires verbatim use",
+    "attributionRequirements": "Retain \"© Dr. James Swanson\" and cite PhenX protocol 121502",
+    "geographicRestrictions": "None stated",
+    "expiryOrRenewal": "None stated",
+    "repositoryStoragePermitted": "yes",
+    "supportingEvidence": [
+      "PhenX protocol page availability statement (https://www.phenxtoolkit.org/protocols/view/121502)",
+      "PX121502.pdf footer \"© Dr. James Swanson\""
+    ]
+  },
+  "provenance": {
+    "primarySources": [
+      {
+        "title": "PhenX Toolkit Data Collection Worksheet - Attention-Deficit Hyperactivity Disorder Symptoms - Child (Protocol 121502)",
+        "publisher": "PhenX Toolkit (RTI International / NHGRI)",
+        "url": "https://www.phenxtoolkit.org/protocols/view/121502",
+        "retrievedOn": "2026-11-26",
+        "documentVersion": "PDF created 2020-08-28; protocol page marked Ver 49.5 (2026-11-20)",
+        "checksumSha256": "c8d92dce9e52e4146e649b0fa6bef31727f2f623df97e4a948428719e438b70a",
+        "relevantPagesOrSections": "Pages 1-8: instructions, items 1-18, response options, Scoring Instructions, subscale labels ADHD-In / ADHD-H/Im"
+      },
+      {
+        "title": "PhenX Data Dictionary - Protocol 121502",
+        "publisher": "PhenX Toolkit (RTI International / NHGRI)",
+        "url": "https://www.phenxtoolkit.org/protocols/view/121502",
+        "retrievedOn": "2026-11-26",
+        "documentVersion": "DD_121502_finalized",
+        "checksumSha256": "f231eabb075aa030a3d3dcbf12cf99c0d2ffc23e09cf73c919d12ad989d470d8",
+        "relevantPagesOrSections": "All rows: VARDESC (item text) and VALUES (option labels)"
+      }
+    ],
+    "transcriptionMethod": "Item text and option labels parsed programmatically from DD_121502_finalized.csv and cross-checked character-for-character against PX121502.pdf text layer. Scores transcribed from PDF Scoring Instructions.",
+    "verificationNotes": "All 18 item prompts in the CSV match the PDF exactly. Domain labels are the scoring-sheet column headings in the PDF.",
+    "unresolvedConflicts": [
+      "Option labels in item list are \"slightly below\"/\"slightly above\" but Scoring Instructions say \"Somewhat Below Average\"/\"Somewhat Above Average\"; definition uses item-list labels.",
+      "Data dictionary contains labels only; numeric codes come from PDF Scoring Instructions.",
+      "PhenX defines no separate parent and teacher forms; informant is recorded at administration.",
+      "NovoPsych-formatted SWAN files supplied by Threadline use sum scores and cut-offs not present in PhenX; not used as source (see GAPS_AND_DECISIONS.md)."
+    ]
+  }
+}

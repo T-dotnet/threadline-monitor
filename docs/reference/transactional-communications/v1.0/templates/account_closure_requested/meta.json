@@ -1,0 +1,17 @@
+{
+ "template_key": "account_closure_requested",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Security",
+ "audience": "account",
+ "trigger": "public.request_account_closure",
+ "recipient": "Account holder who requested closure",
+ "mandatory": true,
+ "subject": "We've received your request to close your account",
+ "preview_text": "Nothing changes until it's reviewed. We'll let you know the outcome.",
+ "variables_required": [],
+ "variables_optional": [],
+ "variables_used": [],
+ "cta_label": null,
+ "cta_destination": null
+}

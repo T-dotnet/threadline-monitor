@@ -1,0 +1,21 @@
+{
+ "template_key": "email_verification",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Security",
+ "audience": "account",
+ "trigger": "Supabase Auth confirmation (signUp and resend). Application template retained for parity",
+ "recipient": "New account holder",
+ "mandatory": true,
+ "subject": "Confirm your email address",
+ "preview_text": "One quick step to finish setting up your Threadline account.",
+ "variables_required": [
+  "action_url"
+ ],
+ "variables_optional": [],
+ "variables_used": [
+  "action_url"
+ ],
+ "cta_label": "Confirm email",
+ "cta_destination": "{{action_url}}"
+}

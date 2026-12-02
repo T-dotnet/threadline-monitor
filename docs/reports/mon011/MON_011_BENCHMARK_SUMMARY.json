@@ -1,0 +1,31 @@
+{
+  "reconciledAsOf": "2026-12-01",
+  "sourceCommit": "1af25db87a943013448de4308711b6237618cc79",
+  "rowCount": 269,
+  "previousUnresolved": 31,
+  "closedByExecutedEvidence": 4,
+  "remainingUnresolved": 27,
+  "counts": {
+    "Decision required": 1,
+    "Deferred": 6,
+    "Excluded": 33,
+    "Not started": 1,
+    "Partial": 25,
+    "Verified": 203
+  },
+  "categories": {
+    "Candidate for formal deferral, subject to approval": 6,
+    "Clinical decision or approval required": 4,
+    "Engineering work outstanding": 2,
+    "External dependency or integration approval": 6,
+    "Founder or operational decision required": 4,
+    "Hosted verification outstanding": 4,
+    "Independent QA outstanding": 5
+  },
+  "upgradedRequirements": [
+    "01.06",
+    "03.12",
+    "07.12",
+    "15.05"
+  ]
+}

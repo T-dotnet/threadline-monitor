@@ -1,0 +1,19 @@
+{
+ "template_key": "child_participation_invitation",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Questionnaires",
+ "audience": "child",
+ "trigger": "measurement_requests insert, respondent = child",
+ "recipient": "Child or young person, usually through a parent or carer",
+ "mandatory": true,
+ "subject": "Something for you to fill in",
+ "preview_text": "A few questions about how things are going for you.",
+ "variables_required": [],
+ "variables_optional": [
+  "due_date"
+ ],
+ "variables_used": [],
+ "cta_label": null,
+ "cta_destination": null
+}

@@ -1,0 +1,9 @@
+{
+  "template_key": "measurement_request",
+  "proposed_version": 3,
+  "audience": "family",
+  "mandatory": false,
+  "subject": "A questionnaire is ready for you",
+  "preview_text": "Please complete it by {{due_date}}.",
+  "safety_message": true
+}

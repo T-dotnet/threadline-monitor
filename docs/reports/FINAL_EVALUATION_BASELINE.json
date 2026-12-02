@@ -1,0 +1,48 @@
+{
+  "schema": "threadline.monitor.final-evaluation-baseline.v1",
+  "recordedAt": "2026-11-29T00:00:00+11:00",
+  "applicationUrl": "https://monitor.threadline.com.au",
+  "sourceCommit": "73b57b4644f7a4d77d17b9f9dffe4d40d1134957",
+  "sourceTag": "expert-evaluation-v1.3-2026-11-29",
+  "workerVersion": "0076f613-ebc3-45fb-8f94-22bf34b3ef4c",
+  "branch": "feat/navigator-evidence-import",
+  "privateGate": true,
+  "dataMode": "synthetic-only",
+  "originalFreezeTagPreserved": true,
+  "applicationTests": {
+    "files": 42,
+    "tests": 259,
+    "passed": true
+  },
+  "databaseTests": {
+    "migrations": 79,
+    "suites": 28,
+    "assertions": 690,
+    "passed": true,
+    "pgTapVersion": "1.3.3",
+    "pgTapSha256": "7be61f3cacc0e85547eae17a4829438029d149e05a1b2cacb7f2727c46326bd6"
+  },
+  "hostedBrowser": {
+    "screenshots": 17,
+    "checks": 18,
+    "passed": 18,
+    "dedicatedQaRecordsOnly": true
+  },
+  "security": {
+    "repositorySecurityGate": "passed",
+    "productionDependencyAudit": "no known vulnerabilities",
+    "privateGateInvalidPasswordStatus": 401,
+    "authenticatedHealthStatus": 200,
+    "securityHeaders": "passed"
+  },
+  "canonicalRequirements": {
+    "Verified": 197,
+    "Partial": 34,
+    "Not started": 1,
+    "Decision required": 2,
+    "Deferred": 2,
+    "Blocked": 0,
+    "Excluded": 33,
+    "total": 269
+  }
+}

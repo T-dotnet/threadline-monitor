@@ -1,0 +1,14 @@
+Reset your password
+
+We received a request to reset the password for your Threadline Monitor account.
+
+Choose a new password: {{action_url}}
+
+Secure link. This link can be used once and expires shortly. Never share it.
+
+If you didn't ask for this, you can ignore this email. Your password won't change.
+
+Threadline Monitor isn't monitored continuously. If anyone is in immediate danger, call 000.
+
+Threadline Monitor
+Need help? support@threadline.com.au

@@ -1,0 +1,17 @@
+{
+ "template_key": "account_security_notice",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Security",
+ "audience": "account",
+ "trigger": "Care relationship revoked (public.revoke_patient_relationship); account closure resolved (public.resolve_account_closure_request)",
+ "recipient": "Affected account holder",
+ "mandatory": true,
+ "subject": "A change to your Threadline account",
+ "preview_text": "Sign in directly to check it. Contact us if you don't recognise it.",
+ "variables_required": [],
+ "variables_optional": [],
+ "variables_used": [],
+ "cta_label": null,
+ "cta_destination": null
+}

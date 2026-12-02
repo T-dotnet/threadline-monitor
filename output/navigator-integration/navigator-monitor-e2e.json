@@ -1,0 +1,62 @@
+{
+  "schema": "threadline.navigator-monitor.acceptance/1.0",
+  "generatedAt": "2026-11-28T12:27:37.811Z",
+  "environments": {
+    "navigator": "http://127.0.0.1:3000",
+    "monitor": "http://127.0.0.1:8787"
+  },
+  "syntheticOnly": true,
+  "results": [
+    {
+      "check": "complete_import",
+      "passed": true,
+      "evidenceImportId": "5c93e815-6b53-42d4-abe6-60f9781bee94",
+      "packageId": "902133f7-e07d-57c5-9333-0ec07399a430",
+      "manifestHash": "462c88ea3de39403a4dbec8f70135b7f20528ac58b2c833560d77facc5d7ec68",
+      "originalPdfSha256": "d360661b475b49d720681aca237380d9c6995a6f3174ac98e43ccc26f23d9ad5",
+      "storedPdfSha256": "d360661b475b49d720681aca237380d9c6995a6f3174ac98e43ccc26f23d9ad5",
+      "pdfBytes": 1067191,
+      "structuredItemCount": 148,
+      "historicalDefinitionCount": 1,
+      "informantRoles": [
+        "child",
+        "document",
+        "parent",
+        "teacher"
+      ],
+      "familyVisibleItemCount": 109,
+      "clinicianOnlyItemCount": 39,
+      "matchStatus": "match"
+    },
+    {
+      "check": "duplicate_prevention",
+      "passed": true,
+      "stagedNewAttempt": false,
+      "priorCommittedAt": "2026-11-28T12:21:12.487141+00:00"
+    },
+    {
+      "check": "family_revocation",
+      "passed": true,
+      "monitorImportBlocked": true
+    },
+    {
+      "check": "concurrent_authorisations",
+      "passed": true,
+      "independentlyBoundRequests": 2,
+      "bothRevokedBeforeImport": true
+    },
+    {
+      "check": "share_link_and_confidentiality",
+      "passed": true,
+      "shareLinkUsedAsAuthority": false,
+      "confidentialIdentifiersFound": false
+    },
+    {
+      "check": "cross_patient_package_binding",
+      "passed": true,
+      "documentCommitted": false,
+      "failedAttemptAudited": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,82 @@
+{
+  "inspectedAt": "2026-12-01T01:08:02.646Z",
+  "sourceRepository": "Threadline-Org/snap5",
+  "sourceBoundary": "read_only",
+  "activationStatus": "blocked",
+  "blocker": "Authoritative versioned scoring methodology and evaluation-use approval are not present in the inspected definitions.",
+  "identityBoundary": "SNAP-5 remains distinct from SWAN, SNAP-IV and all historical measurements.",
+  "forms": [
+    {
+      "file": "adolescent-parent.json",
+      "formKey": "adolescent-parent",
+      "version": "adolescent-parent-provisional-1",
+      "reviewStatus": "provisional",
+      "ageGroup": "adolescent",
+      "respondent": "parent",
+      "itemCount": 26,
+      "domainCount": 0,
+      "hasScoringMethodology": false,
+      "sha256": "1f468930c55990c00c0a4b5b94246ffc10ee1d24f623adb551c8bca5761f1720"
+    },
+    {
+      "file": "adolescent-self.json",
+      "formKey": "adolescent-self",
+      "version": "adolescent-self-provisional-1",
+      "reviewStatus": "provisional",
+      "ageGroup": "adolescent",
+      "respondent": "self",
+      "itemCount": 18,
+      "domainCount": 0,
+      "hasScoringMethodology": false,
+      "sha256": "bda2d5042b5bd190288ad59967aa9aef10b473c2d644393d8a48ce7fc5283b80"
+    },
+    {
+      "file": "adolescent-teacher.json",
+      "formKey": "adolescent-teacher",
+      "version": "adolescent-teacher-provisional-1",
+      "reviewStatus": "provisional",
+      "ageGroup": "adolescent",
+      "respondent": "teacher",
+      "itemCount": 26,
+      "domainCount": 0,
+      "hasScoringMethodology": false,
+      "sha256": "66f07c3b96d2cce2f887adfd5305fde6512b5e8970a1d90d2bfc7a44bc4c508b"
+    },
+    {
+      "file": "adult-self.json",
+      "formKey": "adult-self",
+      "version": "adult-self-provisional-1",
+      "reviewStatus": "provisional",
+      "ageGroup": "adult",
+      "respondent": "self",
+      "itemCount": 18,
+      "domainCount": 0,
+      "hasScoringMethodology": false,
+      "sha256": "4fddf9a1fa109fd27cf1e1b4388bae334911558a03fed755969f9c9d518105df"
+    },
+    {
+      "file": "child-parent.json",
+      "formKey": "child-parent",
+      "version": "child-parent-provisional-1",
+      "reviewStatus": "provisional",
+      "ageGroup": "child",
+      "respondent": "parent",
+      "itemCount": 26,
+      "domainCount": 0,
+      "hasScoringMethodology": false,
+      "sha256": "da340fdffb870d6bfc9c4234f54a046df4690e6b855d729fee1ce4f987e5168e"
+    },
+    {
+      "file": "child-teacher.json",
+      "formKey": "child-teacher",
+      "version": "child-teacher-provisional-1",
+      "reviewStatus": "provisional",
+      "ageGroup": "child",
+      "respondent": "teacher",
+      "itemCount": 26,
+      "domainCount": 0,
+      "hasScoringMethodology": false,
+      "sha256": "52a0b94964f3dbf537e8f70d1b966981d581f6d61d3defde18d349f443c3ab28"
+    }
+  ]
+}

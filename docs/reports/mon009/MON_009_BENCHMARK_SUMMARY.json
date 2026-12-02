@@ -1,0 +1,14 @@
+{
+  "reconciledAsOf": "2026-12-01",
+  "rowCount": 269,
+  "outstandingCount": 39,
+  "counts": {
+    "Excluded": 33,
+    "Verified": 197,
+    "Partial": 34,
+    "Decision required": 2,
+    "Deferred": 2,
+    "Not started": 1
+  },
+  "statusChanges": 0
+}

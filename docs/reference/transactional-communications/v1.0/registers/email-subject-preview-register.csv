@@ -1,0 +1,21 @@
+template_key,group,audience,subject,subject_length,preview_text,cta_label
+clinician_registration,Account,clinician,Your Threadline Monitor account has been created,48,Your access will be ready after approval. We'll email you when it is.,
+clinician_access_request,Account,clinician,We've received your Monitor access request,42,An administrator will review it and let you know.,
+clinician_account_approved,Account,clinician,Your Threadline Monitor access is ready,39,You can now sign in and see the children in your care.,Open Monitor
+clinician_account_rejected,Account,clinician,An update on your Monitor access request,40,Your request wasn't approved. Contact us if you think this is a mistake.,
+clinician_account_suspended,Account,clinician,Your Threadline Monitor access has been paused,46,You can't sign in at the moment. Contact us for help.,
+care_team_invitation,Care team,clinician,You've been invited to join a care team,39,Sign in with this email address to review the invitation.,Review invitation
+clinical_report_available,Reports,clinician,An approved report is ready in Monitor,38,Sign in to view it. Reports are never sent by email.,View in Monitor
+family_registration,Account,family,Welcome to Threadline Monitor,29,Your account is ready. Your child's story starts here.,Open Monitor
+family_invitation,Care team,family,Your child's care team has invited you to Threadline Monitor,60,Accept the invitation to see requests and share updates securely.,Accept invitation
+measurement_request,Questionnaires,family,A questionnaire is ready for you,32,Please complete it by {{due_date}}. It usually takes a few minutes.,Start questionnaire
+measurement_reminder_upcoming,Questionnaires,family,Reminder: your questionnaire is due {{due_date}},48,A quick reminder. It's still waiting for you in Monitor.,Open questionnaire
+measurement_reminder_overdue,Questionnaires,family,Your questionnaire is still waiting,35,"You can still complete it, or let your care team know if it's no longer needed.",Open questionnaire
+clinical_review_reminder,Reviews,family,Your child's review is coming up on {{review_date}},51,Anything to do before the appointment is waiting in Monitor.,Open Monitor
+family_summary_available,Reports,family,Your review summary is ready,28,Your clinician has shared a summary of your child's recent review.,Read summary
+teacher_questionnaire_invitation,Questionnaires,teacher,A short questionnaire about a student,37,"A secure link, no account needed. It usually takes a few minutes.",Open questionnaire
+child_participation_invitation,Questionnaires,child,Something for you to fill in,28,A few questions about how things are going for you.,
+password_recovery,Security,account,Reset your Threadline password,30,Use the secure link to choose a new password. It expires soon.,Choose a new password
+email_verification,Security,account,Confirm your email address,26,One quick step to finish setting up your Threadline account.,Confirm email
+account_security_notice,Security,account,A change to your Threadline account,35,Sign in directly to check it. Contact us if you don't recognise it.,
+account_closure_requested,Security,account,We've received your request to close your account,49,Nothing changes until it's reviewed. We'll let you know the outcome.,

@@ -1,0 +1,23 @@
+{
+ "template_key": "measurement_reminder_overdue",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Questionnaires",
+ "audience": "family",
+ "trigger": "public.schedule_due_communications, request past its due date",
+ "recipient": "Parent or carer with an overdue request",
+ "mandatory": false,
+ "subject": "Your questionnaire is still waiting",
+ "preview_text": "You can still complete it, or let your care team know if it's no longer needed.",
+ "variables_required": [
+  "action_url"
+ ],
+ "variables_optional": [
+  "due_date"
+ ],
+ "variables_used": [
+  "action_url"
+ ],
+ "cta_label": "Open questionnaire",
+ "cta_destination": "{{action_url}}"
+}

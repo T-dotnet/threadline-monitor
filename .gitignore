@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-preview/
+storybook-static/
+coverage/
+playwright-report/
+test-results/
+tmp/
+.env
+.env.*
+.wrangler/
+.supabase/
+supabase/.temp/
+*.local
+*.log
+restricted-instruments/
+

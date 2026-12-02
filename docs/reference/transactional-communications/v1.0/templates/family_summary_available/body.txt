@@ -1,0 +1,12 @@
+Your review summary is ready
+
+Your clinician has shared a summary of your child's recent review with you.
+
+Read summary: {{action_url}}
+
+For privacy, the summary isn't attached to this email. Sign in to read it.
+
+Threadline Monitor isn't monitored continuously. If anyone is in immediate danger, call 000. For other worries, contact your care team or GP.
+
+Threadline Monitor
+Need help? support@threadline.com.au

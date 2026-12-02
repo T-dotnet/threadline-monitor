@@ -1,0 +1,21 @@
+{
+ "template_key": "family_invitation",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Care team",
+ "audience": "family",
+ "trigger": "public.create_patient_invitation with relationship_role = guardian",
+ "recipient": "Invited parent or carer",
+ "mandatory": true,
+ "subject": "Your child's care team has invited you to Threadline Monitor",
+ "preview_text": "Accept the invitation to see requests and share updates securely.",
+ "variables_required": [
+  "action_url"
+ ],
+ "variables_optional": [],
+ "variables_used": [
+  "action_url"
+ ],
+ "cta_label": "Accept invitation",
+ "cta_destination": "{{action_url}}"
+}

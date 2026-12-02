@@ -1,0 +1,9 @@
+{
+  "template_key": "clinician_access_request",
+  "proposed_version": 3,
+  "audience": "clinician",
+  "mandatory": true,
+  "subject": "We have received your access request",
+  "preview_text": "An administrator will review your request.",
+  "safety_message": false
+}

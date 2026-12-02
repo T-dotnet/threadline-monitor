@@ -1,0 +1,31 @@
+begin;
+select plan(25);
+
+select has_table('public', 'instrument_catalogue', 'instrument catalogue exists');
+select has_table('public', 'instrument_licensing_records', 'instrument licensing register exists');
+select ok((select c.relrowsecurity from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='instrument_catalogue'), 'catalogue RLS enabled');
+select ok((select c.relrowsecurity from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='instrument_licensing_records'), 'licensing RLS enabled');
+select policies_are('public', 'instrument_catalogue', array['instrument_catalogue_admin_read'], 'catalogue is administrator only');
+select policies_are('public', 'instrument_licensing_records', array['instrument_licensing_admin_read'], 'licensing is administrator only');
+select policies_are('public', 'instrument_definitions', array['instrument_definitions_governed_read'], 'definition read policy is availability governed');
+select has_column('public', 'instrument_definitions', 'family_key', 'definitions reference a family');
+select has_column('public', 'instrument_definitions', 'technical_status', 'technical status is separate');
+select has_column('public', 'instrument_definitions', 'availability_scope', 'availability scope is separate');
+select has_column('public', 'instrument_definitions', 'source_references', 'version source references are retained');
+select has_function('public', 'get_instrument_usage_summary', array[]::text[], 'aggregate usage RPC exists');
+select has_function('public', 'set_instrument_synthetic_availability', array['uuid','boolean','text'], 'governed activation RPC exists');
+select has_function('public', 'record_instrument_license_review', array['uuid','text','text','jsonb'], 'licensing review RPC exists');
+select results_eq('select count(*)::bigint from public.instrument_catalogue', array[10::bigint], 'ten governed families are registered after scientific completion');
+select results_eq('select count(*)::bigint from public.instrument_licensing_records', array[10::bigint], 'ten licensing records are registered after scientific completion');
+select results_eq('select count(*)::bigint from public.instrument_catalogue where family_key = ''vanderbilt''', array[0::bigint], 'Vanderbilt is excluded');
+select results_eq('select count(*)::bigint from public.instrument_catalogue where technical_status = ''planned''', array[5::bigint], 'five families remain metadata-only planned entries');
+select results_eq('select count(*)::bigint from public.instrument_definitions where family_key = ''swan'' and technical_status = ''validated''', array[1::bigint], 'SWAN retains one validated definition');
+select results_eq('select count(*)::bigint from public.instrument_catalogue where family_key = ''rcads25'' and licensing_status = ''approved_with_limits''', array[1::bigint], 'RCADS permission is recorded with limits');
+select results_eq('select count(*)::bigint from public.instrument_licensing_records where family_key = ''rcads25'' and permission_request_id = ''810''', array[1::bigint], 'RCADS request 810 is retained');
+select results_eq('select count(*)::bigint from public.instrument_catalogue where clinical_status = ''approved''', array[0::bigint], 'no instrument is represented as clinically approved');
+select results_eq('select count(*)::bigint from public.instrument_catalogue where availability = ''clinical''', array[0::bigint], 'no instrument is clinically available');
+select results_eq('select count(*)::bigint from public.instrument_catalogue where availability = ''synthetic_only''', array[3::bigint], 'only the three governed permitted families are available for synthetic testing');
+select results_eq('select count(*)::bigint from public.instrument_definitions where is_active and availability_scope = ''synthetic_only''', array[4::bigint], 'four governed synthetic definitions are active');
+
+select * from finish();
+rollback;

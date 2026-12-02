@@ -1,0 +1,189 @@
+{
+  "schema": "threadline.monitor.goal-d3a.database-verification.v1",
+  "generatedAt": "2026-11-27T17:31:29.767Z",
+  "engine": "PostgreSQL 17.12 embedded native",
+  "migrationCount": 48,
+  "assertions": [
+    {
+      "name": "d2.1 migration present",
+      "ok": true
+    },
+    {
+      "name": "D3 request RLS enabled",
+      "ok": true
+    },
+    {
+      "name": "D3 grant history immutable",
+      "ok": true
+    },
+    {
+      "name": "D3A preview function present",
+      "ok": true
+    },
+    {
+      "name": "D3A control function service only",
+      "ok": true
+    },
+    {
+      "name": "partner nonces deny authenticated table access",
+      "ok": true
+    },
+    {
+      "name": "received documents use RLS",
+      "ok": true
+    }
+  ],
+  "pgTap": {
+    "sourceVersion": "1.3.3",
+    "sourceSha256": "7be61f3cacc0e85547eae17a4829438029d149e05a1b2cacb7f2727c46326bd6",
+    "suiteCount": 24,
+    "assertionCount": 629,
+    "suites": [
+      {
+        "file": "goal_a_clinical_functionality.sql",
+        "assertions": 15,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "goal_b_family_clinician.sql",
+        "assertions": 25,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "goal_c_connected_ecosystem.sql",
+        "assertions": 36,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "goal_d2_1_scientific_reconciliation.sql",
+        "assertions": 17,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "goal_d2_final_functional_completion.sql",
+        "assertions": 47,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "goal_d3_thread.sql",
+        "assertions": 54,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "goal_d3a_closure.sql",
+        "assertions": 14,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "goal_d_platform_operations.sql",
+        "assertions": 72,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase1_rls.sql",
+        "assertions": 22,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase21_instrument_governance.sql",
+        "assertions": 25,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase2_measurement_engine.sql",
+        "assertions": 23,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase3_collection.sql",
+        "assertions": 30,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase4_longitudinal.sql",
+        "assertions": 19,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase53_communications.sql",
+        "assertions": 24,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase5_clinical_reviews.sql",
+        "assertions": 9,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase61_snap5_exchange.sql",
+        "assertions": 11,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase62_synthetic_healthlink.sql",
+        "assertions": 22,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase63_evidence_continuity.sql",
+        "assertions": 19,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase71_account_lifecycle.sql",
+        "assertions": 18,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase72_structured_export.sql",
+        "assertions": 6,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase75b_independent_assurance.sql",
+        "assertions": 34,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase75d_behavioral.sql",
+        "assertions": 35,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase75f_integrity_and_mbc.sql",
+        "assertions": 36,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "file": "phase75g_final_corrections.sql",
+        "assertions": 16,
+        "passed": true,
+        "failures": []
+      }
+    ]
+  },
+  "passed": true
+}

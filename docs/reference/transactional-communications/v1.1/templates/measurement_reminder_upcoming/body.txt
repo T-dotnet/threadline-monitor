@@ -1,0 +1,9 @@
+Your questionnaire is due soon
+
+A quick reminder that your questionnaire is due on {{due_date}}.
+
+If you have already started, you can continue where you left off.
+
+Open questionnaire: {{action_url}}
+
+The Threadline team

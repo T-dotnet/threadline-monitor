@@ -1,0 +1,23 @@
+{
+ "template_key": "measurement_request",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Questionnaires",
+ "audience": "family",
+ "trigger": "measurement_requests insert, respondent = parent (private.queue_measurement_request_communication)",
+ "recipient": "Parent or carer",
+ "mandatory": false,
+ "subject": "A questionnaire is ready for you",
+ "preview_text": "Please complete it by {{due_date}}. It usually takes a few minutes.",
+ "variables_required": [
+  "action_url",
+  "due_date"
+ ],
+ "variables_optional": [],
+ "variables_used": [
+  "action_url",
+  "due_date"
+ ],
+ "cta_label": "Start questionnaire",
+ "cta_destination": "{{action_url}}"
+}

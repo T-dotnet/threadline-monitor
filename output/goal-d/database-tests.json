@@ -1,0 +1,117 @@
+{
+  "schema": "threadline.monitor.database-verification.v1",
+  "generatedAt": "2026-11-27T08:04:14.3952783Z",
+  "database": "monitor_goal_d_test4",
+  "postgresVersion": "16.11",
+  "migrationCount": 44,
+  "testFileCount": 20,
+  "assertionCount": 497.0,
+  "passed": true,
+  "suites": [
+    {
+      "file": "goal_a_clinical_functionality.sql",
+      "assertions": 15,
+      "passed": true
+    },
+    {
+      "file": "goal_b_family_clinician.sql",
+      "assertions": 25,
+      "passed": true
+    },
+    {
+      "file": "goal_c_connected_ecosystem.sql",
+      "assertions": 36,
+      "passed": true
+    },
+    {
+      "file": "goal_d_platform_operations.sql",
+      "assertions": 72,
+      "passed": true
+    },
+    {
+      "file": "phase1_rls.sql",
+      "assertions": 22,
+      "passed": true
+    },
+    {
+      "file": "phase2_measurement_engine.sql",
+      "assertions": 23,
+      "passed": true
+    },
+    {
+      "file": "phase21_instrument_governance.sql",
+      "assertions": 25,
+      "passed": true
+    },
+    {
+      "file": "phase3_collection.sql",
+      "assertions": 30,
+      "passed": true
+    },
+    {
+      "file": "phase4_longitudinal.sql",
+      "assertions": 19,
+      "passed": true
+    },
+    {
+      "file": "phase5_clinical_reviews.sql",
+      "assertions": 9,
+      "passed": true
+    },
+    {
+      "file": "phase53_communications.sql",
+      "assertions": 24,
+      "passed": true
+    },
+    {
+      "file": "phase61_snap5_exchange.sql",
+      "assertions": 11,
+      "passed": true
+    },
+    {
+      "file": "phase62_synthetic_healthlink.sql",
+      "assertions": 22,
+      "passed": true
+    },
+    {
+      "file": "phase63_evidence_continuity.sql",
+      "assertions": 19,
+      "passed": true
+    },
+    {
+      "file": "phase71_account_lifecycle.sql",
+      "assertions": 18,
+      "passed": true
+    },
+    {
+      "file": "phase72_structured_export.sql",
+      "assertions": 6,
+      "passed": true
+    },
+    {
+      "file": "phase75b_independent_assurance.sql",
+      "assertions": 34,
+      "passed": true
+    },
+    {
+      "file": "phase75d_behavioral.sql",
+      "assertions": 35,
+      "passed": true
+    },
+    {
+      "file": "phase75f_integrity_and_mbc.sql",
+      "assertions": 36,
+      "passed": true
+    },
+    {
+      "file": "phase75g_final_corrections.sql",
+      "assertions": 16,
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Isolated PostgreSQL with Supabase-compatible auth stubs",
+    "Not a penetration test",
+    "Synthetic test data only"
+  ]
+}

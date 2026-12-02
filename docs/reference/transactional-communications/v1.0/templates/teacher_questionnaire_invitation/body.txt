@@ -1,0 +1,16 @@
+Could you complete a short questionnaire?
+
+A student's family and care team would value your view of how things are going in class.
+
+The questionnaire is secure and doesn't need an account. You'll see how long it usually takes before you start. If you can, please complete it by {{due_date}}.
+
+Open questionnaire: {{action_url}}
+
+Secure link. This link is for this questionnaire only, can be used once and expires. If it has expired, contact the student's family or care team for a new one.
+
+Your answers go only to the student's care team. Please don't forward this email.
+
+Threadline Monitor isn't monitored continuously. If a student is in immediate danger, call 000 and follow your school's procedures.
+
+Threadline Monitor
+Need help? support@threadline.com.au

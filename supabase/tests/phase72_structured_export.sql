@@ -1,0 +1,10 @@
+begin;
+select plan(6);
+select has_table('public','data_export_records','persistent export evidence exists');
+select ok((select c.relrowsecurity from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='data_export_records'), 'export evidence is protected by RLS');
+select has_column('public','data_export_records','manifest','export manifest is retained');
+select has_column('public','data_export_records','checksum','export checksum is retained');
+select has_column('public','data_export_records','schema_version','export schema version is retained');
+select has_function('public','create_patient_data_export',array['uuid'],'authorised structured export RPC exists');
+select * from finish();
+rollback;

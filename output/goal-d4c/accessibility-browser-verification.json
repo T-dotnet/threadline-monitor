@@ -1,0 +1,518 @@
+{
+  "schema": "threadline.monitor.goal-d4c.accessibility-browser-verification.v1",
+  "generatedAt": "2026-11-27T23:32:21.538Z",
+  "browser": "Local Google Chrome headless via DevTools Protocol",
+  "scope": "Representative synthetic clinician, family, teacher, administrator, review, report, measurement and Thread surfaces",
+  "formalConformanceClaim": false,
+  "cases": [
+    {
+      "name": "family-measures-mobile",
+      "view": "family",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 1
+      },
+      "seriousViolations": [],
+      "allViolations": [],
+      "horizontalOverflow": false,
+      "focusableCount": 11,
+      "keyboardFocusCount": 10,
+      "keyboardFocusSequence": [
+        {
+          "tag": "BUTTON",
+          "name": "Add child",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Open Priya's Thread",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "A",
+          "name": "View Australian crisis support services",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Complete questionnaire",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Complete demonstration",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "View progress",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Complete demonstration",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "View progress",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Open Thread",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Reminder preferences",
+          "visible": true,
+          "outlineStyle": "auto",
+          "outlineWidth": "1px"
+        }
+      ],
+      "focusIndicatorFailures": [],
+      "screenshot": "docs/screenshots/goal-d4c/family-measures-mobile.png"
+    },
+    {
+      "name": "clinician-patient-desktop",
+      "view": "clinician",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "devicePixelRatio": 1
+      },
+      "seriousViolations": [],
+      "allViolations": [],
+      "horizontalOverflow": false,
+      "focusableCount": 5,
+      "keyboardFocusCount": 5,
+      "keyboardFocusSequence": [
+        {
+          "tag": "BUTTON",
+          "name": "Open Priya's shared history",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Open Priya",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Mark reviewed",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Open Priya",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Mark reviewed",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        }
+      ],
+      "focusIndicatorFailures": [],
+      "screenshot": "docs/screenshots/goal-d4c/clinician-patient-desktop.png"
+    },
+    {
+      "name": "teacher-questionnaire-mobile",
+      "view": "teacher",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 1
+      },
+      "seriousViolations": [],
+      "allViolations": [],
+      "horizontalOverflow": false,
+      "focusableCount": 8,
+      "keyboardFocusCount": 7,
+      "keyboardFocusSequence": [
+        {
+          "tag": "BUTTON",
+          "name": "Below",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Average",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Above",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "TEXTAREA",
+          "name": "",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Cannot provide an answer",
+          "visible": true,
+          "outlineStyle": "auto",
+          "outlineWidth": "1px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Below",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Average",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        }
+      ],
+      "focusIndicatorFailures": [],
+      "screenshot": "docs/screenshots/goal-d4c/teacher-questionnaire-mobile.png"
+    },
+    {
+      "name": "administrator-desktop",
+      "view": "admin",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "devicePixelRatio": 1
+      },
+      "seriousViolations": [],
+      "allViolations": [],
+      "horizontalOverflow": false,
+      "focusableCount": 7,
+      "keyboardFocusCount": 7,
+      "keyboardFocusSequence": [
+        {
+          "tag": "BUTTON",
+          "name": "Sign out",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Clinician access",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Instrument Library",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Evidence Library",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Communications",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Operations",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Legal and privacy",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        }
+      ],
+      "focusIndicatorFailures": [],
+      "screenshot": "docs/screenshots/goal-d4c/administrator-desktop.png"
+    },
+    {
+      "name": "review-preparation-desktop",
+      "view": "review",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "devicePixelRatio": 1
+      },
+      "seriousViolations": [],
+      "allViolations": [],
+      "horizontalOverflow": false,
+      "focusableCount": 7,
+      "keyboardFocusCount": 6,
+      "keyboardFocusSequence": [
+        {
+          "tag": "BUTTON",
+          "name": "Back to patient",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "SELECT",
+          "name": "Continuing careTreatment optimisationAd hoc",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "SELECT",
+          "name": "",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Start review",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "PDF",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Share through Secure Messaging",
+          "visible": true,
+          "outlineStyle": "auto",
+          "outlineWidth": "1px"
+        }
+      ],
+      "focusIndicatorFailures": [],
+      "screenshot": "docs/screenshots/goal-d4c/review-preparation-desktop.png"
+    },
+    {
+      "name": "report-history-desktop",
+      "view": "reports",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "devicePixelRatio": 1
+      },
+      "seriousViolations": [],
+      "allViolations": [],
+      "horizontalOverflow": false,
+      "focusableCount": 3,
+      "keyboardFocusCount": 2,
+      "keyboardFocusSequence": [
+        {
+          "tag": "BUTTON",
+          "name": "PDF",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Share through Secure Messaging",
+          "visible": true,
+          "outlineStyle": "auto",
+          "outlineWidth": "1px"
+        }
+      ],
+      "focusIndicatorFailures": [],
+      "screenshot": "docs/screenshots/goal-d4c/report-history-desktop.png"
+    },
+    {
+      "name": "thread-desktop",
+      "view": "thread",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "devicePixelRatio": 1
+      },
+      "seriousViolations": [],
+      "allViolations": [],
+      "horizontalOverflow": false,
+      "focusableCount": 7,
+      "keyboardFocusCount": 6,
+      "keyboardFocusSequence": [
+        {
+          "tag": "SUMMARY",
+          "name": "Connect another product",
+          "visible": true,
+          "outlineStyle": "auto",
+          "outlineWidth": "1px"
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Information shared with Monitor",
+          "visible": true,
+          "outlineStyle": "auto",
+          "outlineWidth": "1px"
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Thread activity",
+          "visible": true,
+          "outlineStyle": "auto",
+          "outlineWidth": "1px"
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Connect another product",
+          "visible": true,
+          "outlineStyle": "auto",
+          "outlineWidth": "1px"
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Information shared with Monitor",
+          "visible": true,
+          "outlineStyle": "auto",
+          "outlineWidth": "1px"
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Thread activity",
+          "visible": true,
+          "outlineStyle": "auto",
+          "outlineWidth": "1px"
+        }
+      ],
+      "focusIndicatorFailures": [],
+      "screenshot": "docs/screenshots/goal-d4c/thread-desktop.png"
+    },
+    {
+      "name": "measurement-presentation-200-percent",
+      "view": "measures",
+      "viewport": {
+        "width": 640,
+        "height": 900,
+        "devicePixelRatio": 1
+      },
+      "seriousViolations": [],
+      "allViolations": [],
+      "horizontalOverflow": false,
+      "focusableCount": 10,
+      "keyboardFocusCount": 9,
+      "keyboardFocusSequence": [
+        {
+          "tag": "BUTTON",
+          "name": "Add child",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Open Priya's Thread",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "A",
+          "name": "View Australian crisis support services",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Complete questionnaire",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Open Thread",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Reminder preferences",
+          "visible": true,
+          "outlineStyle": "auto",
+          "outlineWidth": "1px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "PDF",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Share through Secure Messaging",
+          "visible": true,
+          "outlineStyle": "auto",
+          "outlineWidth": "1px"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Add child",
+          "visible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        }
+      ],
+      "focusIndicatorFailures": [],
+      "screenshot": "docs/screenshots/goal-d4c/measurement-presentation-200-percent.png"
+    }
+  ],
+  "passed": true
+}

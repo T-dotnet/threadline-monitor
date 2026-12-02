@@ -1,0 +1,9 @@
+{
+  "template_key": "child_participation_invitation",
+  "proposed_version": 3,
+  "audience": "child",
+  "mandatory": true,
+  "subject": "We would like to hear from you",
+  "preview_text": "A few questions about how things are going.",
+  "safety_message": true
+}

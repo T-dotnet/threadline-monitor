@@ -1,0 +1,14 @@
+Confirm your email address
+
+Please confirm this is your email address to finish setting up your Threadline Monitor account.
+
+Confirm email: {{action_url}}
+
+Secure link. This link can be used once and expires. Never share it.
+
+If you didn't create an account, you can ignore this email.
+
+Threadline Monitor isn't monitored continuously. If anyone is in immediate danger, call 000.
+
+Threadline Monitor
+Need help? support@threadline.com.au

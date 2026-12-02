@@ -1,0 +1,12 @@
+A report is ready
+
+An approved report is now available in Threadline Monitor.
+
+View in Monitor: {{action_url}}
+
+For privacy, reports are never attached to email. Sign in to view, download or share it.
+
+Threadline Monitor is not an emergency or continuously monitored service.
+
+Threadline Monitor
+Need help? support@threadline.com.au

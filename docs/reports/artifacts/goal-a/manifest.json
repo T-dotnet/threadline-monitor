@@ -1,0 +1,27 @@
+{
+  "schema": "threadline.monitor.goal-a-report-examples.v1",
+  "generatedAt": "2026-11-27T05:29:14.737Z",
+  "syntheticOnly": true,
+  "approvalStatus": "draft_examples_not_approved_artifacts",
+  "source": "Existing synthetic Priya report snapshot with Goal A factual records added only for local rendering.",
+  "artifacts": [
+    {
+      "file": "PRIYA_GOAL_A_CLINICAL_REVIEW_REPORT_DRAFT.pdf",
+      "audience": "clinician",
+      "status": "draft",
+      "syntheticOnly": true,
+      "rendererVersion": "phase75f-v1",
+      "bytes": 46421,
+      "sha256": "d3040c2a1d74df64987638cb7a9eb2d6598f6b1591e071f80d6276426f4d7d4d"
+    },
+    {
+      "file": "PRIYA_GOAL_A_FAMILY_REVIEW_SUMMARY_DRAFT.pdf",
+      "audience": "family",
+      "status": "draft",
+      "syntheticOnly": true,
+      "rendererVersion": "phase75f-v1",
+      "bytes": 29953,
+      "sha256": "16ce7ba04ba7586f7f310162a2b271a369474e1ae79cd33f33a6f42e36e8af6a"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+You have been invited
+
+Your child's care team has invited you to Threadline.
+
+Accept the invitation to complete questionnaires and view information shared with you.
+
+Accept invitation: {{action_url}}
+
+This secure link is for this email address and will expire. This email does not include your child's name or health information.
+
+The Threadline team

@@ -1,0 +1,24 @@
+{
+  "schema": "threadline.monitor.expert-reviewer-isolation.v1",
+  "verifiedAt": "2026-11-29T00:00:00+11:00",
+  "externalReviewersProvisioned": 0,
+  "provisioningStatus": "ready pending approved reviewer list",
+  "controls": {
+    "individualPracticePerReviewer": true,
+    "individualWritableAnikaCopyPerReviewer": true,
+    "sharedCuratedRecordsReadOnly": true,
+    "crossReviewerWorkspaceAccessDenied": true,
+    "provisioningAudited": true,
+    "resetAudited": true,
+    "resetRevokesPriorRelationship": true,
+    "resetCreatesNewPatientIdentity": true
+  },
+  "verification": {
+    "testFile": "supabase/tests/final_evaluation_reviewer_isolation.test.sql",
+    "assertions": 13,
+    "passed": true,
+    "cumulativeDatabaseAssertions": 690
+  },
+  "runbook": "docs/operations/EXPERT_REVIEWER_PROVISIONING_RUNBOOK.md",
+  "script": "scripts/manage-expert-reviewers.mjs"
+}

@@ -1,0 +1,21 @@
+{
+ "template_key": "care_team_invitation",
+ "channel": "email",
+ "proposed_version": 2,
+ "group": "Care team",
+ "audience": "clinician",
+ "trigger": "public.create_patient_invitation with relationship_role = clinician",
+ "recipient": "Invited clinician",
+ "mandatory": true,
+ "subject": "You've been invited to join a care team",
+ "preview_text": "Sign in with this email address to review the invitation.",
+ "variables_required": [
+  "action_url"
+ ],
+ "variables_optional": [],
+ "variables_used": [
+  "action_url"
+ ],
+ "cta_label": "Review invitation",
+ "cta_destination": "{{action_url}}"
+}
