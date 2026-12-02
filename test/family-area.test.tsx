@@ -6,6 +6,7 @@ import { FamilySharedSummaries, FamilyStoryView } from "../src/app/FamilyStoryVi
 import { CareCommunication } from "../src/app/FamilyClinicianPanels";
 import { FamilyQuestionnairesView } from "../src/app/FamilyQuestionnairesView";
 import { StrictMode } from "react";
+import { interimSwanDefinition } from "../src/data/instruments/swan";
 import { homeLocation, locationHref, readLocation } from "../src/app/app-navigation";
 
 let hook: any;
@@ -113,7 +114,7 @@ describe("Family content boundaries", () => {
 });
 
 describe("Family questionnaires", () => {
-  it("shows parent questionnaires first and keeps results and technical information on request", () => {
+  it("shows parent questionnaires without the removed results section and keeps background information on request", () => {
     const request = hook.state.measurementRequests.find((item: any) => item.respondent === "parent");
     const open = vi.fn();
     render(<FamilyQuestionnairesView patientId="patient-priya" onOpenRequest={open} onShowAll={vi.fn()} />);
@@ -121,7 +122,7 @@ describe("Family questionnaires", () => {
     expect(queue.getByRole("heading", { name: request.displayName })).toBeVisible();
     expect(queue.queryByText("Teacher")).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Measurements" })).not.toBeInTheDocument();
-    expect(screen.getByText("Previous questionnaires and results").closest("details")).not.toHaveAttribute("open");
+    expect(screen.queryByText("Previous questionnaires and results")).not.toBeInTheDocument();
     expect(screen.getByText("About these questionnaires").closest("details")).not.toHaveAttribute("open");
     fireEvent.click(queue.getByRole("button", { name: `Start ${request.displayName}` }));
     expect(open).toHaveBeenCalledExactlyOnceWith(request.id);
@@ -140,6 +141,10 @@ describe("Family questionnaires", () => {
 
   it("opens the selected form in one step, avoids a duplicate start, and returns to the list on save and close", async () => {
     const request = hook.state.measurementRequests.find((item: any) => item.respondent === "parent");
+    request.instrumentKey = interimSwanDefinition.key;
+    request.instrumentVersion = interimSwanDefinition.version;
+    request.instrumentDefinitionId = "existing-synthetic-definition";
+    hook.state.instrumentDefinitions = [{ id: request.instrumentDefinitionId, key: interimSwanDefinition.key, version: interimSwanDefinition.version, definition: interimSwanDefinition }];
     const close = vi.fn();
     hook.state.measurementSessions = [];
     hook.startMeasurementSession = vi.fn().mockImplementation(async () => {
