@@ -63,10 +63,21 @@ describe("MON-004 interface behaviour", () => {
 
   it("opens current and previous reviews through visible record navigation", () => {
     hook.user = { ...hook.user, role: "clinician", status: "approved" };
+    const previous = {
+      id: "previous-mon004", patientId: "patient-mon004", reviewerId: hook.user.id,
+      reviewType: "continuing_care", status: "approved", configurationKey: "synthetic-review", configurationVersion: 1,
+      scheduledOn: "2026-11-28", startedAt: "2026-11-28T00:00:00Z", approvedAt: "2026-11-28T01:00:00Z",
+      previousReviewId: null, preparationSnapshot: {}, createdAt: "2026-11-28T00:00:00Z",
+    };
+    hook.state.reviewInstances = [previous, {
+      ...previous, id: "current-mon004", status: "in_progress", previousReviewId: previous.id,
+      scheduledOn: "2026-12-03", startedAt: "2026-12-03T00:00:00Z", approvedAt: null, createdAt: "2026-12-03T00:00:00Z",
+    }];
     render(<ThreadlinePatientWorkspace patientId="patient-mon004" onBack={vi.fn()} />);
     fireEvent.click(screen.getByRole("link", { name: "Reviews" }));
     expect(screen.getByRole("heading", { name: "Current review" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Resume review" })).toBeVisible();
     expect(screen.getByRole("heading", { name: "Previous reviews" })).toBeInTheDocument();
-    expect(screen.getByText("Completed reviews and their reports will appear here.")).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Previous reviews" })).toHaveTextContent("28 Nov 2026");
   });
 });

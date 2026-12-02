@@ -35,7 +35,8 @@ describe("Recording checklist dialog", () => {
     expect(within(setup).getByRole("button", { name: "View checklist" })).toBeInTheDocument();
     fireEvent.click(within(setup).getByRole("button", { name: "Close dialog" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(screen.getByLabelText("Browse care records")).toHaveValue("records");
+    expect(screen.queryByRole("combobox", { name: "Browse care records" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "No care events recorded yet" })).toBeVisible();
     expect(screen.getByRole("heading", { name: "Care history" })).toHaveFocus();
   });
 
