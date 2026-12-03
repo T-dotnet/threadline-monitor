@@ -14,13 +14,13 @@ export function ThreadHomeStrip({ state, patientId, childName, audience, onOpen 
   return <button type="button" onClick={onOpen} className="divider-row mt-6 block w-full py-5 text-left transition" aria-label={`Open ${title}`}>
     <span className="flex items-start justify-between gap-4">
       <span>
-        <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-primary">{title}</span>
+        <span className="block text-xs font-semibold uppercase tracking-label text-primary">{title}</span>
         <span className="mt-1 block text-sm text-text-secondary">{audience === "family" ? "Continue the Thread, at your own pace." : "Source-attributed information shared with Threadline."}</span>
       </span>
       <ChevronRight className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
     </span>
     <ThreadLine contributions={contributions} size="strip" className="mt-2" />
-    <span className="block text-sm font-medium text-heading">{threadSummary(contributions)}</span>
+    <span className="block text-sm font-semibold text-heading">{threadSummary(contributions)}</span>
     <span className="mt-1 block text-xs text-text-secondary">Each product shows only what has been shared with it.</span>
   </button>;
 }
@@ -35,7 +35,7 @@ export function NewThreadItemCard({ state, patientId, childName, audience }: { s
       <div className="flex items-start gap-3">
         <ThreadMark contribution={contribution} />
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{audience === "family" ? "New in your Thread" : `New in ${childName}'s shared history`}</p>
+          <p className="text-xs font-semibold uppercase tracking-label text-primary">{audience === "family" ? "New in your Thread" : `New in ${childName}'s shared history`}</p>
           <h2 className="mt-2 font-serif text-2xl text-heading">{receivedItemLabel(item)}</h2>
           <ThreadAttribution item={item} audience={audience} compact />
           {item.originSystem === "snap5" ? <p className="mt-3 text-xs text-text-secondary">A screening result is not a diagnosis. Threadline shows the information as SNAP-5 reported it and does not interpret it.</p> : null}

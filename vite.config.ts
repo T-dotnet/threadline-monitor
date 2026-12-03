@@ -6,6 +6,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   test: {
     environment: "jsdom",
+    // jsdom owns browser storage; Node 26 otherwise exposes an unavailable native getter.
+    execArgv: process.allowedNodeEnvironmentFlags.has("--no-experimental-webstorage") ? ["--no-experimental-webstorage"] : [],
     maxWorkers: 4,
     testTimeout: 15000,
     hookTimeout: 15000,

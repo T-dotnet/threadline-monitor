@@ -6,7 +6,7 @@ export { buildReviewOutputs, createReviewApprovalArtifact, prepareReview } from 
 // an artifact from a service. Cached bytes belong to synthetic example reports.
 export const examplePdfArtifacts = new Map<string, Uint8Array>();
 export async function downloadReviewPdf(report: ReviewReport, patient: Patient, reviewerName: string) {
-  if (report.sourceSnapshot.syntheticExample !== true) throw new Error("Only local synthetic example reports can be downloaded in this sandbox.");
+  if (report.sourceSnapshot.syntheticExample !== true) throw new Error("Only local reports can be downloaded in this sandbox.");
   const key = `${report.id}:${report.version}`;
   const bytes = examplePdfArtifacts.get(key) ?? await createProfessionalReportPdf(report, patient, reviewerName);
   if (report.status === "approved") examplePdfArtifacts.set(key, bytes);

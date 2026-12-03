@@ -63,16 +63,16 @@ export function AddMeasureForm({ patientId, onBusyChange, onSaved }: {
         </Select>
       </FormField>
       <FormField label="Measure" required>
-        <Select required className="mt-2 min-h-11 w-full rounded-xl border border-field bg-surface px-3 font-normal" value={definition.id} onChange={(event) => {
+        <Select required className="mt-2" value={definition.id} onChange={(event) => {
           const next = definitions.find((item) => item.id === event.target.value);
           setDefinitionId(event.target.value); setSelectedInformant(next?.definition.eligibleInformants[0] ?? "parent");
         }}>{definitions.map((item) => <option key={item.id} value={item.id}>{item.displayName}</option>)}</Select>
       </FormField>
       <FormField label="Person reporting" required>
-        <Select required className="mt-2 min-h-11 w-full rounded-xl border border-field bg-surface px-3 font-normal" value={informant ?? ""} onChange={(event) => setSelectedInformant(event.target.value as Informant)}>{informants.map((item) => <option key={item} value={item}>{label(item)}</option>)}</Select>
+        <Select required className="mt-2" value={informant ?? ""} onChange={(event) => setSelectedInformant(event.target.value as Informant)}>{informants.map((item) => <option key={item} value={item}>{label(item)}</option>)}</Select>
       </FormField>
       {action === "plan" ? <FormField label="Frequency" required>
-        <Select required className="mt-2 min-h-11 w-full rounded-xl border border-field bg-surface px-3 font-normal" value={cadence} onChange={(event) => setCadence(event.target.value as Cadence)}><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="review">At review</option><option value="ad_hoc">Ad hoc</option></Select>
+        <Select required className="mt-2" value={cadence} onChange={(event) => setCadence(event.target.value as Cadence)}><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="review">At review</option><option value="ad_hoc">Ad hoc</option></Select>
       </FormField> : <div className="space-y-2"><FormField label="Due date" required><Input name="dueDate" type="date" required min={localCalendarDate()} value={dueDate} onInput={(event) => setDueDate(event.currentTarget.value)} onChange={(event) => setDueDate(event.target.value)} /></FormField><p className="text-sm text-text-secondary">Choose the deadline for this request.</p></div>}
     </div>
     {!plan || plan.status === "completed" ? <p className="text-sm text-text-secondary">{plan ? "This monitoring plan is completed." : "No monitoring plan is recorded."} You can issue a one-off or review request. Set up a monitoring plan to add a recurring measure.</p> : null}

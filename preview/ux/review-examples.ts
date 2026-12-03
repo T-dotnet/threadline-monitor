@@ -41,12 +41,12 @@ export function seedReviewExamples(state: DemoState, patientId: string, reviewer
   const current = review("ux-review-current", "2026-12-02", "in_progress", recent.id);
   state.reviewInstances = [older, recent, current];
   const content: Record<string, Record<string, string>> = {
-    symptoms: { progress: "Synthetic example: the family brought notes about everyday morning routines.", perspectives: "Anika would like more time for music before school. This is illustrative content for the review layout." },
+    symptoms: { progress: "The family brought notes about everyday morning routines.", perspectives: "Anika would like more time for music before school. This is illustrative content for the review layout." },
     treatment: { treatmentDiscussion: "No treatment decision is supplied in this interface example.", sleepDiscussion: "The parent's recorded uncertainty is retained; no sleep conclusion is inferred." },
     physical: { physicalDiscussion: "No physical health finding has been added to this example.", referenceDiscussion: "No reference comparison or automated interpretation is supplied." },
     goals: { goalsDiscussion: "Morning routine remains the family's example priority. Anika's interest in music is recorded as a strength." },
     findings: { findings: "Draft example: discussed the family's notes and the information available for the conversation.", decisions: "Draft example: agree which questions to bring to the next discussion.", familyDiscussion: "We talked about your morning routine and what you would like to discuss next." },
-    actions: { actions: "Family: bring the morning-routine notes to the next conversation.\nClinician: record the questions agreed with the family.", supportStrategies: "No treatment or support recommendation is supplied.", responsibilities: "Family and reviewing clinician, as recorded in this synthetic example.", familyNextSteps: "Bring your notes and any questions you would like to talk through.", nextReviewDate: "2026-12-07" },
+    actions: { actions: "Family: bring the morning-routine notes to the next conversation.\nClinician: record the questions agreed with the family.", supportStrategies: "No treatment or support recommendation is supplied.", responsibilities: "Family and reviewing clinician.", familyNextSteps: "Bring your notes and any questions you would like to talk through.", nextReviewDate: "2026-12-07" },
   };
   state.reviewSections = Object.entries(content).map(([sectionKey, sectionContent]): ReviewSection => ({
     id: `${current.id}-${sectionKey}`, reviewId: current.id, patientId, sectionKey,

@@ -9,7 +9,8 @@ import { Button } from "../ui/button";
 import { Disclosure } from "../ui/disclosure";
 import { EmptyState, SectionHeading } from "../ui/section";
 import { RecordFilterField, RecordListControls, RecordSearchField } from "../ui/record-list-controls";
-import { RecordMetadata, RecordTimeline, RecordTimelineEntry } from "../ui/record-timeline";
+import { RecordMetadata, RecordTimeline } from "../ui/record-timeline";
+import { StoryContributionEntry } from "./StoryContributionEntry";
 import { EarlierChapters } from "./StoryRecord";
 import { GoalExperience } from "./GoalExperience";
 import { useDemo } from "./use-demo";
@@ -20,9 +21,7 @@ const kinds: Record<StoryDevelopment["kind"], string> = {
 };
 
 export function FamilyContributionList({ items, label = "Family story contributions" }: { items: StoryDevelopment[]; label?: string }) {
-  return <RecordTimeline label={label}>{items.map((item) => <RecordTimelineEntry key={item.id} title={item.title} date={item.date} kind={kinds[item.kind]} source={item.source}>
-    {item.detail ? <p className="whitespace-pre-wrap">{item.detail}</p> : null}
-  </RecordTimelineEntry>)}</RecordTimeline>;
+  return <RecordTimeline label={label}>{items.map((item) => <StoryContributionEntry key={item.id} item={item} />)}</RecordTimeline>;
 }
 
 export function FamilyStoryView({ patientId, summaryId, onAddNote }: { patientId: string; summaryId: string | null; onAddNote(): void }) {

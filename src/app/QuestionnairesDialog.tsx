@@ -2,6 +2,7 @@ import { useState, type RefObject } from "react";
 import { formatExpectedTime, outstandingCheckInWorkload } from "../domain/check-in-burden";
 import { Modal } from "../ui/modal";
 import { MeasurementPanel } from "./MeasurementPanel";
+import { CheckInEffortDetails } from "./CheckInEffortDetails";
 import { useDemo } from "./use-demo";
 
 export function QuestionnairesDialog({ patientId, onClose, onNavigateAway, returnFocusRef }: { patientId: string; onClose(): void; onNavigateAway(): void; returnFocusRef: RefObject<HTMLElement | null> }) {
@@ -17,6 +18,7 @@ export function QuestionnairesDialog({ patientId, onClose, onNavigateAway, retur
       <section aria-label="Questionnaire summary" className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm font-normal leading-6">
         <p className="min-w-0 text-sm leading-6 text-text-secondary">{outstanding ? `${outstanding} outstanding` : "No outstanding questionnaires"}{hasEstimate ? <> · {formatExpectedTime(workload.expectedSeconds)} total{workload.activeDiary ? ", including sleep diary" : ""}</> : null}</p>
       </section>
+      <CheckInEffortDetails patientId={patientId} />
       <MeasurementPanel patientId={patientId} showPlan={false} sections="requests" onBusyChange={setBusy} onEditingChange={setEditing} />
   </Modal>;
 }

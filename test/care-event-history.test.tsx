@@ -17,15 +17,22 @@ describe("Care event history", () => {
     state.everydayObservations = [{ id: "observation", patientId, observationDate: "2026-12-02", category: "school", observation: "Synthetic observation saved through Record", informant: "parent", version: 2, supersedesId: "earlier-observation", correctionReason: "Updated synthetic wording", sourceKind: "family_entry", sourceRecordKey: "observation-reference" }, { id: "another-child", patientId: "another-child", observationDate: "2026-12-02", category: "everyday", observation: "Another child's observation", informant: "parent", sourceKind: "family_entry" }];
     render(<CareEventHistory patientId={patientId} />);
     expect(screen.getByText("Synthetic observation saved through Record")).toBeInTheDocument();
-    expect(screen.getByText("Reported by Parent")).toBeInTheDocument();
+    expect(screen.getByText(/Reported by Parent/)).toBeInTheDocument();
     expect(screen.getByText("Version 2")).toBeInTheDocument();
     expect(screen.getByText(/Correction of an earlier observation.*Updated synthetic wording/)).toBeInTheDocument();
     expect(screen.queryByText("Another child's observation")).not.toBeInTheDocument();
     const record = within(screen.getByRole("list", { name: "Care records" })).getByRole("listitem");
     expect(record.querySelector("time")).toHaveAttribute("dateTime", "2026-12-02");
-    expect(within(record).getByText("Source: Family entry")).toBeVisible();
-    expect(within(record).getByText("Record reference: observation-reference")).toBeVisible();
-    expect(within(record).queryByRole("button", { name: /Source details/ })).not.toBeInTheDocument();
+    expect(within(record).queryByText("Source: Family entry")).not.toBeInTheDocument();
+    expect(within(record).queryByText("observation-reference")).not.toBeInTheDocument();
+    expect(within(record).getByText(/Corrected observation/)).toBeVisible();
+    const disclosure = within(record).getByRole("button", { name: /Record details/ });
+    fireEvent.click(disclosure);
+    expect(disclosure).toHaveAttribute("aria-expanded", "true");
+    expect(within(record).getByText("Family entry")).toBeVisible();
+    expect(within(record).getByText("observation-reference")).toBeVisible();
+    fireEvent.click(disclosure);
+    expect(within(record).queryByText("observation-reference")).not.toBeInTheDocument();
   });
   it("preserves numeric goal values and notes alongside dated status changes", () => {
     state.personalisedGoals = [{ id: "goal", patientId, title: "Morning routine", measurementType: "numeric", unit: "mornings" }];
@@ -78,4 +85,45 @@ describe("Care event history", () => {
     expect(screen.queryByRole("searchbox", { name: "Search records" })).not.toBeInTheDocument();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
+
+  it("keeps reported status and setting visible while moving secondary type and provenance into details", () => {
+    state.clinicalInformationRecords = [{ id: "school", patientId, observedOn: "2026-12-02", recordType: "school_performance", status: "reported", title: "School routines update", detail: "Synthetic routines context.", setting: "School", sourceKind: "local_fixture", sourceRecordKey: "school-reference" }];
+    render(<CareEventHistory patientId={patientId} />);
+    const row = screen.getByRole("heading", { name: "School routines update" }).closest("li")!;
+    expect(within(row).getByText("Reported · School")).toBeVisible();
+    expect(within(row).queryByText("School performance")).not.toBeInTheDocument();
+    expect(within(row).queryByText("Local fixture")).not.toBeInTheDocument();
+    expect(within(row).queryByRole("button", { name: /Read more/ })).not.toBeInTheDocument();
+    fireEvent.click(within(row).getByRole("button", { name: /Record details/ }));
+    expect(within(row).getByText("School performance")).toBeVisible();
+    expect(within(row).getByText("Local fixture")).toBeVisible();
+    expect(within(row).getByText("school-reference")).toBeVisible();
+  });
+
+  it("uses the shared long-text reader and still searches the final paragraph", () => {
+    const scroll = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(240);
+    try {
+      const note = "Synthetic care narrative. ".repeat(50) + "Final searchable paragraph.";
+      state.everydayObservations = [{ id: "long", patientId, observationDate: "2026-12-02", category: "everyday", observation: note, informant: "parent", version: 1, sourceKind: "family_entry", sourceRecordKey: "long-reference" }];
+      render(<CareEventHistory patientId={patientId} />);
+      expect(screen.getByRole("heading", { name: "Everyday observation" })).toBeVisible();
+      expect(screen.getByText("Observation", { exact: true })).toBeVisible();
+      const read = screen.getByRole("button", { name: /Read more of Everyday observation/ });
+      const content = document.getElementById(read.getAttribute("aria-controls")!)!;
+      expect(content).toHaveClass("line-clamp-3");
+      fireEvent.click(read);
+      expect(content).not.toHaveClass("line-clamp-3");
+      expect(content.textContent).toBe(note);
+      fireEvent.change(screen.getByRole("searchbox", { name: "Search records" }), { target: { value: "Final searchable paragraph" } });
+      expect(screen.getByRole("status")).toHaveTextContent("Showing 1 of 1 care records");
+    } finally { scroll.mockRestore(); }
+  });
+
+  it.each(["qa_long_observation", "qa_long_Observation"])("does not add a second observation suffix to %s", (category) => {
+    state.everydayObservations = [{ id: "category", patientId, observationDate: "2026-12-02", category, observation: "Synthetic category note.", informant: "parent", version: 1, sourceKind: "family_entry", sourceRecordKey: "category-reference" }];
+    render(<CareEventHistory patientId={patientId} />);
+    expect(screen.getByRole("heading", { name: /^Qa long observation$/i })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: /observation observation/i })).not.toBeInTheDocument();
+  });
+
 });

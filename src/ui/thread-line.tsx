@@ -3,10 +3,10 @@ import { threadSummary } from "../domain/thread-experience";
 import { cn } from "./utils";
 
 const roleStyle: Record<ThreadContributorRole, { colour: string; offset: number }> = {
-  parent: { colour: "#0b4636", offset: 0 },
-  child: { colour: "#24966f", offset: -5 },
-  school: { colour: "#285d72", offset: 5 },
-  clinician: { colour: "#8a5b16", offset: 9 },
+  parent: { colour: "var(--color-contributor-parent)", offset: 0 },
+  child: { colour: "var(--color-contributor-child)", offset: -5 },
+  school: { colour: "var(--color-contributor-school)", offset: 5 },
+  clinician: { colour: "var(--color-contributor-clinician)", offset: 9 },
 };
 
 export function ThreadLine({ contributions, size = "strip", className, newContributionId }: { contributions: ThreadContribution[]; size?: "hero" | "strip" | "mark"; className?: string; newContributionId?: string | null }) {
@@ -33,13 +33,13 @@ export function ThreadLine({ contributions, size = "strip", className, newContri
       }).join(" ");
       return <polyline key={role} points={points} fill="none" stroke={roleStyle[role].colour} strokeWidth={size === "mark" ? 1.4 : 1.8} strokeLinecap="round" strokeLinejoin="round" opacity="0.78" />;
     })}
-    {visible.length === 0 ? <circle cx={width * 0.28} cy={height / 2} r={size === "mark" ? 2.8 : 4} fill="white" stroke={roleStyle.parent.colour} strokeWidth="1.8" /> : null}
+    {visible.length === 0 ? <circle cx={width * 0.28} cy={height / 2} r={size === "mark" ? 2.8 : 4} fill="var(--color-surface)" stroke={roleStyle.parent.colour} strokeWidth="1.8" /> : null}
     {visible.map((item, index) => <circle
       key={item.id}
       cx={x(index)}
       cy={y(item.role, index)}
       r={size === "mark" ? 2.2 : 3.8}
-      fill={item.id === visible.at(-1)?.id ? "white" : roleStyle[item.role].colour}
+      fill={item.id === visible.at(-1)?.id ? "var(--color-surface)" : roleStyle[item.role].colour}
       stroke={roleStyle[item.role].colour}
       strokeWidth="1.8"
       className={item.id === newContributionId ? "thread-knot-new" : undefined}

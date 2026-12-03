@@ -69,3 +69,7 @@ node scripts/reconcile-strategic-register.mjs
 node scripts/test-live-auth.mjs <synthetic-test-password>
 ```
 
+
+## Checkpoint 5188 component catalogue
+
+The feature-parity preview remains at [port 5188](http://127.0.0.1:5188/). Its matching shared component catalogue runs at [port 6009](http://127.0.0.1:6009/) with `npm run storybook:5188` in this checkout. The toolbar identifies its source branch and commit. Use `npm run check:ui`, `npm run check:storybook`, `npm test` and `npm run build` to validate master changes. The preserved checkout and its catalogue on port 6007 remain separate.

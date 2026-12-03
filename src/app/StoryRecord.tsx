@@ -24,7 +24,8 @@ import { EmptyState, Section, SectionContent, SectionHeader } from "../ui/sectio
 import { EvidenceInfo } from "../ui/evidence-info";
 import { Input, Textarea, Select } from "../ui/input";
 import { RecordFilterField, RecordListControls, RecordSearchField } from "../ui/record-list-controls";
-import { RecordTimeline, RecordTimelineEntry } from "../ui/record-timeline";
+import { RecordTimeline } from "../ui/record-timeline";
+import { StoryContributionEntry } from "./StoryContributionEntry";
 import { ThreadLine } from "../ui/thread-line";
 import { useDemo } from "./use-demo";
 import { StoryContributorsDialog } from "./StoryContributorsDialog";
@@ -89,7 +90,7 @@ export function CurrentStoryChapter({ patientId, emptyAction }: { patientId: str
   function clearFilters() { setKind("all"); setQuery(""); search.current?.focus(); }
 
   return <section aria-labelledby="current-story-heading" className="min-w-0">
-    <header><div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-2"><h2 id="current-story-heading" className="font-serif text-2xl text-heading">Current chapter</h2>{developments.length ? <Button ref={contributorsTrigger} variant="ghost" className="px-0 py-0 hover:bg-transparent" aria-haspopup="dialog" onClick={() => setContributorsOpen(true)}><Badge tone="info">{contributors.count ? <>{contributors.count}{contributors.hasUnattributed ? " identified" : ""} contributor{contributors.count === 1 ? "" : "s"}</> : "Contributors"}</Badge></Button> : null}</div><p className="mt-2 text-sm text-text-secondary">Since {displayDate(since)}. Contributions keep their dates and sources.</p></header>
+    <header><div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-2"><h2 id="current-story-heading" className="font-serif text-2xl text-heading">Current chapter</h2>{developments.length ? <Button ref={contributorsTrigger} variant="ghost" className="px-0 py-0 hover:bg-transparent" aria-haspopup="dialog" onClick={() => setContributorsOpen(true)}><Badge tone="info">{contributors.count ? <>{contributors.count}{contributors.hasUnattributed ? " identified" : ""} contributor{contributors.count === 1 ? "" : "s"}</> : "Contributors"}</Badge></Button> : null}</div><p className="mt-2 text-sm text-text-secondary">Since {displayDate(since)}. Contributions keep their dates and sources.</p></header>
     {developments.length ? <>
       <RecordListControls>
         <RecordFilterField label="Browse story contributions" value={kind} onChange={setKind} options={[{ value: "all", label: "All contributions" }, ...Object.entries(developmentKinds).map(([value, label]) => ({ value, label }))]} />
@@ -118,7 +119,7 @@ export function FamilyStory({ patientId, onOpenCheckIn, onOpenSharing, embedded 
   const contributions = useMemo(() => threadContributions(state, patientId), [state, patientId]);
   return <div className="space-y-6">
     <div className="flex flex-wrap items-start justify-between gap-4"><div><Heading className="font-serif text-3xl text-heading">{patient.givenName}'s story</Heading><p className="mt-2 text-text-secondary">What is happening now, what matters to your family, and what came before.</p></div><Button variant="ghost" onClick={onOpenSharing}>Sharing</Button></div>
-    <Section className="py-5"><ThreadLine contributions={contributions} size="strip" /><p className="mt-2 text-sm font-medium text-heading">{threadSummary(contributions)}</p></Section>
+    <Section className="py-5"><ThreadLine contributions={contributions} size="strip" /><p className="mt-2 text-sm font-semibold text-heading">{threadSummary(contributions)}</p></Section>
     <FamilyTasks requests={requests} actions={actions} childName={patient.givenName} onOpen={onOpenCheckIn} />
     {showNoteEntry ? <FamilyObservationForm patientId={patientId} childName={patient.givenName} /> : null}
     <section aria-labelledby="family-now-heading"><h2 id="family-now-heading" className="font-serif text-3xl text-heading">{patient.mode === "clinician_connected" ? `Since your last appointment on ${displayDate(since)}` : "Since you started"}</h2>
@@ -143,7 +144,7 @@ export function EarlierChapters({ state, patientId, audience }: { state: ReturnT
   const older = chapters.filter((chapter) => chapter.key < cutoffKey);
   const years = new Map<string, StoryChapter[]>();
   for (const chapter of older) years.set(chapter.year, [...(years.get(chapter.year) ?? []), chapter]);
-  return <section aria-labelledby={`${audience}-earlier-heading`}><h2 id={`${audience}-earlier-heading`} className="font-serif text-2xl text-heading">Earlier chapters</h2><div className="mt-4 space-y-3">{recent.map((chapter) => <Chapter key={chapter.key} chapter={chapter} />)}{[...years.entries()].sort(([left], [right]) => right.localeCompare(left)).map(([year, entries]) => <Disclosure key={year} className="py-4"><summary className="cursor-pointer font-semibold text-heading">{year}<span className="ml-2 text-sm font-normal text-text-secondary">{entries.length} chapter{entries.length === 1 ? "" : "s"}</span></summary><div className="mt-3 space-y-3">{entries.map((chapter) => <Chapter key={chapter.key} chapter={chapter} nested />)}</div></Disclosure>)}</div></section>;
+  return <section aria-labelledby={`${audience}-earlier-heading`}><h2 id={`${audience}-earlier-heading`} className="font-serif text-2xl text-heading">Earlier chapters</h2><div className="mt-4 space-y-3">{recent.map((chapter) => <Chapter key={chapter.key} chapter={chapter} />)}{[...years.entries()].sort(([left], [right]) => right.localeCompare(left)).map(([year, entries]) => <Disclosure key={year} className="py-4"><summary>{year}<span className="ml-2 text-sm font-normal text-text-secondary">{entries.length} chapter{entries.length === 1 ? "" : "s"}</span></summary><div className="mt-3 space-y-3">{entries.map((chapter) => <Chapter key={chapter.key} chapter={chapter} nested />)}</div></Disclosure>)}</div></section>;
 }
 
 export function FamilyObservationForm({ patientId, childName, embedded = false, open: controlledOpen, onOpenChange }: { patientId: string; childName: string; embedded?: boolean; open?: boolean; onOpenChange?(open: boolean): void }) {
@@ -179,7 +180,7 @@ export function FamilyObservationForm({ patientId, childName, embedded = false, 
     }
   }
   if (!open) return <div>{notice ? <p role="status" className="mb-3 rounded-xl bg-success-light p-3 text-sm text-success">{notice}</p> : null}{controlledOpen === undefined ? <Button className="w-full sm:w-auto" variant="secondary" onClick={() => { setError(""); setOpen(true); }}><MessageSquarePlus className="h-4 w-4" aria-hidden="true" />Add a note</Button> : null}</div>;
-  return <Container>{!embedded ? <SectionHeader><h2 className="font-serif text-2xl text-heading">Add to {childName}'s Thread</h2></SectionHeader> : null}<SectionContent className={embedded ? "p-0 pt-0" : undefined}><form className="form-field" onSubmit={(event) => void submit(event)} aria-busy={pending}><fieldset disabled={pending} className="min-w-0 space-y-4"><label className="block text-sm font-semibold">What did you notice?<Textarea name="text" className="mt-2 min-h-24 font-normal" autoFocus required /></label><div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold">Type<Select name="kind" className="mt-2 font-normal"><option value="observation">Something we noticed</option><option value="strength">Something going well</option></Select></label><label className="text-sm font-semibold">Date<Input name="date" type="date" className="mt-2 font-normal" defaultValue={localDate} required /></label></div>{error ? <p role="alert" className="text-sm leading-6 text-error">{error}</p> : null}<div className="flex flex-wrap gap-2"><Button type="submit">{pending ? "Adding note..." : `Add to ${childName}'s Thread`}</Button><Button type="button" variant="ghost" onClick={() => setOpen(false)}>Cancel</Button></div></fieldset></form></SectionContent></Container>;
+  return <Container>{!embedded ? <SectionHeader heading={<>Add to {childName}'s Thread</>}></SectionHeader> : null}<SectionContent variant={embedded ? "flush" : "section"}><form className="form-field" onSubmit={(event) => void submit(event)} aria-busy={pending}><fieldset disabled={pending} className="min-w-0 space-y-4"><label className="block text-sm font-semibold">What did you notice?<Textarea name="text" className="mt-2" autoFocus required /></label><div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold">Type<Select name="kind" className="mt-2"><option value="observation">Something we noticed</option><option value="strength">Something going well</option></Select></label><label className="text-sm font-semibold">Date<Input name="date" type="date" className="mt-2" defaultValue={localDate} required /></label></div>{error ? <p role="alert" className="text-sm leading-6 text-error">{error}</p> : null}<div className="flex flex-wrap gap-2"><Button type="submit">{pending ? "Adding note..." : `Add to ${childName}'s Thread`}</Button><Button type="button" variant="ghost" onClick={() => setOpen(false)}>Cancel</Button></div></fieldset></form></SectionContent></Container>;
 }
 
 function MeasurementComparisonTable({ comparisons }: { comparisons: ReturnType<typeof storyMeasurementComparisons> }) {
@@ -190,8 +191,8 @@ function MeasurementComparisonTable({ comparisons }: { comparisons: ReturnType<t
 function FamilyTasks({ requests, actions, childName, onOpen }: { requests: ReturnType<typeof familyVisibleRequests>; actions: ReturnType<typeof familyVisibleActions>; childName: string; onOpen(): void }) {
   const request = requests[0];
   if (!request && !actions.length) return <EmptyState icon={CheckCircle2} title="Nothing to do today" description="New questionnaires and tasks will appear here. You can still add an observation or a note when something changes." />;
-  if (request) return <Section className=""><SectionContent className=""><p className="text-xs font-semibold uppercase tracking-[0.16em] text-heading">Due now</p><h2 className="mt-2 font-serif text-2xl text-heading">{request.status === "in_progress" ? "Continue" : "Complete"} {request.displayName}</h2><p className="mt-2 text-sm text-text-secondary">Your answers stay separate from teacher contributions. {request.dueLabel}.</p><Button className="mt-4" onClick={onOpen}>{request.status === "in_progress" ? "Resume questionnaire" : "Start questionnaire"}<ChevronRight className="h-4 w-4" aria-hidden="true" /></Button></SectionContent></Section>;
-  return <Section><SectionContent className=""><p className="text-xs font-semibold uppercase tracking-[0.16em] text-heading">Due now</p><h2 className="mt-2 font-serif text-2xl text-heading">{actions[0].title}</h2><p className="mt-2 text-sm text-text-secondary">{actions[0].detail}</p><Button className="mt-4" onClick={onOpen}>Open {childName}'s record</Button></SectionContent></Section>;
+  if (request) return <Section className=""><SectionContent className=""><p className="text-xs font-semibold uppercase tracking-label text-heading">Due now</p><h2 className="mt-2 font-serif text-2xl text-heading">{request.status === "in_progress" ? "Continue" : "Complete"} {request.displayName}</h2><p className="mt-2 text-sm text-text-secondary">Your answers stay separate from teacher contributions. {request.dueLabel}.</p><Button className="mt-4" onClick={onOpen}>{request.status === "in_progress" ? "Resume questionnaire" : "Start questionnaire"}<ChevronRight className="h-4 w-4" aria-hidden="true" /></Button></SectionContent></Section>;
+  return <Section><SectionContent className=""><p className="text-xs font-semibold uppercase tracking-label text-heading">Due now</p><h2 className="mt-2 font-serif text-2xl text-heading">{actions[0].title}</h2><p className="mt-2 text-sm text-text-secondary">{actions[0].detail}</p><Button className="mt-4" onClick={onOpen}>Open {childName}'s record</Button></SectionContent></Section>;
 }
 
 function QuestionCard({ title, empty, children }: { title: string; empty?: string; children?: ReactNode }) {
@@ -206,13 +207,11 @@ const developmentKinds: Record<StoryDevelopment["kind"], string> = {
 
 function DevelopmentList({ items }: { items: StoryDevelopment[] }) {
   if (!items.length) return null;
-  return <RecordTimeline label="Story contributions">{items.map((item) => <RecordTimelineEntry key={item.id} title={item.title} date={item.date} kind={developmentKinds[item.kind]} source={item.source} badge={item.clinicianOnly ? <Badge tone="warning">Clinician only</Badge> : undefined}>
-    {item.detail ? <p className="whitespace-pre-wrap">{item.detail}</p> : null}
-  </RecordTimelineEntry>)}</RecordTimeline>;
+  return <RecordTimeline label="Story contributions">{items.map((item) => <StoryContributionEntry key={item.id} item={item} />)}</RecordTimeline>;
 }
 
 function Chapter({ chapter, nested = false }: { chapter: StoryChapter; nested?: boolean }) {
-  return <Disclosure className={nested ? "rounded-xl bg-workspace-bg p-3" : "divider-row py-4"}><summary className="cursor-pointer font-semibold text-heading">{chapter.label}<span className="ml-2 text-sm font-normal text-text-secondary">{chapter.items.length} development{chapter.items.length === 1 ? "" : "s"}</span></summary><div className="mt-3"><DevelopmentList items={chapter.items} /></div></Disclosure>;
+  return <Disclosure className={nested ? "rounded-xl bg-workspace-bg p-3" : "divider-row py-4"}><summary>{chapter.label}<span className="ml-2 text-sm font-normal text-text-secondary">{chapter.items.length} development{chapter.items.length === 1 ? "" : "s"}</span></summary><div className="mt-3"><DevelopmentList items={chapter.items} /></div></Disclosure>;
 }
 
 function StoryFact({ label, value }: { label: string; value: string }) {

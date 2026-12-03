@@ -8,6 +8,9 @@ import { seedEvidenceExamples } from './evidence-examples';
 import { exampleReport, exampleReviewConfiguration, seedReviewExamples } from './review-examples';
 import { examplePdfArtifacts } from './review-preview';
 
+import { PreviewToolbar } from '../../src/ui/preview-toolbar';
+import { ButtonLink } from '../../src/ui/button';
+
 const id = 'ux-client-anika';
 const context = createContext<any>(null);
 const clinician = {id:'ux-clinician',displayName:'Local UX reviewer',givenName:'Dan',role:'clinician',status:'approved',subtitle:'Synthetic clinician'};
@@ -15,7 +18,7 @@ const family = {id:'ux-family',displayName:'Local family reviewer',givenName:'Da
 function fixture() {
  const state:any = structuredClone(initialDemoState);
  state.users=[clinician,family]; state.currentUserId=clinician.id;
- state.patients=[{...state.patients[0],id,givenName:'Anika - UX sandbox',age:10,createdAt:'2026-07-01T00:00:00Z',nextReviewDate:'2026-12-07'}, {...state.patients[0],id:'ux-client-noah',givenName:'Noah - UX sandbox',age:9,nextReviewDate:'2026-12-14'}];
+ state.patients=[{...state.patients[0],id,givenName:'Anika',age:10,createdAt:'2026-07-01T00:00:00Z',nextReviewDate:'2026-12-07'}, {...state.patients[0],id:'ux-client-noah',givenName:'Noah',age:9,nextReviewDate:'2026-12-14'}];
  state.relationships=[{id:'ux-relationship',patientId:id,userId:clinician.id,displayName:'Your clinician',role:'lead_clinician',status:'active',createdAt:'2026-07-01T00:00:00Z'}];
  state.actions=[{id:'ux-task-1',patientId:id,audience:'family',status:'open',title:'Weekly check-in (UI fixture)',detail:'A synthetic task for testing findability. Completion is not connected in this sandbox.'},{id:'ux-task-2',patientId:id,audience:'family',status:'open',title:'Review your everyday goal (UI fixture)',detail:'A second synthetic task for testing the complete task list.'}]; state.measurementRequests=[]; state.timeline=[]; state.clinicalReviews=[];
  state.careCommunicationThreads=[{id:'ux-message',patientId:id,subject:'A synthetic message for your family',communicationType:'care_coordination',status:'open'}];
@@ -28,13 +31,13 @@ function fixture() {
  state.strengthReflections=[{id:'ux-strength',patientId:id,category:'strength',reflection:'Musical',observedOn:'2026-11-30',informant:'parent',sourceKind:'family_entry',sourceRecordKey:'ux-strength'}];
  state.everydayObservations=[{id:'ux-note',patientId:id,category:'everyday',observationDate:'2026-12-02',observation:'A local synthetic note for testing the current chapter and record navigation.',informant:'parent',version:1,sourceKind:'family_entry',sourceRecordKey:'ux-note',submittedAt:'2026-12-02T00:00:00Z'}];
  state.personalisedGoals=[{id:'ux-goal',patientId:id,title:'Morning routine',description:'A synthetic everyday goal for interface testing.',ownerType:'family_defined',measurementType:'numeric',unit:'mornings',targetDate:null,status:'active',sourceKind:'family_entry',sourceRecordKey:'ux-goal'}];
- state.goalProgress=[{id:'ux-example-goal-update',goalId:'ux-goal',patientId:id,observedOn:'2026-12-01',value:{kind:'numeric',value:3},note:'Synthetic example showing a numeric goal update with its accompanying note.',sourceKind:'synthetic_example',sourceRecordKey:'ux-example-goal-update'}];
+ state.goalProgress=[{id:'ux-example-goal-update',goalId:'ux-goal',patientId:id,observedOn:'2026-12-01',value:{kind:'numeric',value:3},note:'Progress recorded as a count of mornings.',sourceKind:'local_fixture',sourceRecordKey:'ux-example-goal-update'}];
  state.goalStatusEvents=[];
- state.clinicalInformationRecords=[{id:'ux-example-school',patientId:id,recordType:'school_performance',status:'reported',title:'School routines update (example)',detail:'A clearly labelled synthetic example of information shared about everyday school routines. No clinical interpretation is generated.',observedOn:'2026-12-02',setting:'School',structuredData:{provisionalConfiguration:true,interpretation:'none'},clinicianId:clinician.id,sourceKind:'synthetic_example',sourceRecordKey:'ux-example-school',createdAt:'2026-12-02T01:00:00Z'},{id:'ux-example-home',patientId:id,recordType:'daily_functioning',status:'reported',title:'Family routines discussion (example)',detail:'Synthetic care record for reviewing the date, setting, recorded status and narrative layout.',observedOn:'2026-11-30',setting:'Home',structuredData:{provisionalConfiguration:true,interpretation:'none'},clinicianId:clinician.id,sourceKind:'synthetic_example',sourceRecordKey:'ux-example-home',createdAt:'2026-11-30T01:00:00Z'}];
- state.interventionEvents=[{id:'ux-example-support',patientId:id,interventionType:'school_adjustment',title:'Learning support discussion (example)',detail:'Synthetic example of a recorded support discussion. This is not a treatment recommendation.',occurredOn:'2026-11-29',endedOn:null,sourceKind:'synthetic_example',sourceRecordKey:'ux-example-support'}];
- state.careActivityRecords=[{id:'ux-example-activity',patientId:id,activityType:'psychoeducation',title:'Family information session (example)',status:'completed',occurredOn:'2026-12-01',endedOn:null,reportedBy:'clinician',detail:'Synthetic example of a completed care activity, with its reporter and date retained.',sourceKind:'synthetic_example',sourceRecordKey:'ux-example-activity'}];
- state.sleepObservations=[{id:'ux-example-sleep',patientId:id,observedOn:'2026-12-01',informant:'parent',responseState:'not_sure',sleepLatencyBand:null,bedtime:null,wakeTime:null,context:'Synthetic example of an uncertain sleep observation. No times or clinical conclusions are supplied.',baselineStatus:'not_baseline',sourceKind:'synthetic_example',sourceRecordKey:'ux-example-sleep',createdAt:'2026-12-01T01:00:00Z'}];
- state.clinicalReviews=[{id:'ux-example-review',patientId:id,reviewedOn:'2026-11-28',summary:'Synthetic example recording that a care discussion took place. Clinical findings and treatment recommendations are not supplied.',sourceKind:'synthetic_example',sourceRecordKey:'ux-example-review'}];
+ state.clinicalInformationRecords=[{id:'ux-example-school',patientId:id,recordType:'school_performance',status:'reported',title:'School routines update',detail:'Information shared about everyday school routines. No clinical interpretation is generated.',observedOn:'2026-12-02',setting:'School',structuredData:{provisionalConfiguration:true,interpretation:'none'},clinicianId:clinician.id,sourceKind:'local_fixture',sourceRecordKey:'ux-example-school',createdAt:'2026-12-02T01:00:00Z'},{id:'ux-example-home',patientId:id,recordType:'daily_functioning',status:'reported',title:'Family routines discussion',detail:'A record of the family routines discussion.',observedOn:'2026-11-30',setting:'Home',structuredData:{provisionalConfiguration:true,interpretation:'none'},clinicianId:clinician.id,sourceKind:'local_fixture',sourceRecordKey:'ux-example-home',createdAt:'2026-11-30T01:00:00Z'}];
+ state.interventionEvents=[{id:'ux-example-support',patientId:id,interventionType:'school_adjustment',title:'Learning support discussion',detail:'A recorded support discussion. This is not a treatment recommendation.',occurredOn:'2026-11-29',endedOn:null,sourceKind:'local_fixture',sourceRecordKey:'ux-example-support'}];
+ state.careActivityRecords=[{id:'ux-example-activity',patientId:id,activityType:'psychoeducation',title:'Family information session',status:'completed',occurredOn:'2026-12-01',endedOn:null,reportedBy:'clinician',detail:'A completed care activity, with its reporter and date retained.',sourceKind:'local_fixture',sourceRecordKey:'ux-example-activity'}];
+ state.sleepObservations=[{id:'ux-example-sleep',patientId:id,observedOn:'2026-12-01',informant:'parent',responseState:'not_sure',sleepLatencyBand:null,bedtime:null,wakeTime:null,context:'The parent is unsure about this sleep observation. No times or clinical conclusions are supplied.',baselineStatus:'not_baseline',sourceKind:'local_fixture',sourceRecordKey:'ux-example-sleep',createdAt:'2026-12-01T01:00:00Z'}];
+ state.clinicalReviews=[{id:'ux-example-review',patientId:id,reviewedOn:'2026-11-28',summary:'A care discussion took place. Clinical findings and treatment recommendations are not supplied.',sourceKind:'local_fixture',sourceRecordKey:'ux-example-review'}];
  state.reviewInstances=[]; state.reviewReports=[];
  seedEvidenceExamples(state, id);
  seedReviewExamples(state, id, clinician.id);
@@ -150,6 +153,17 @@ export function DemoProvider({children}:{children:ReactNode}) {
    if(!thread)throw new Error('This synthetic conversation is unavailable.');
    setState((s:any)=>({...s,careCommunicationThreads:s.careCommunicationThreads.map((t:any)=>t.id===threadId?{...t,status:'closed',closedBy:user.id,closedAt:new Date().toISOString()}:t)}));
   },
+  confirmMeasurementBaseline:async(patientId:string,source:any,baselineType:string,note:string)=>{
+   if(user?.role!=='clinician'||!state.patients.some((p:any)=>p.id===patientId))throw new Error('Clinician access to this record is required.');
+   const record=source.resultId?state.measurementResults.find((r:any)=>r.id===source.resultId&&r.patientId===patientId):state.measurementImports.find((r:any)=>r.importId===source.measurementImportId&&r.patientId===patientId);
+   if(!record)throw new Error('The source measurement is unavailable.');
+   await append('measurementBaselines',{patientId,resultId:source.resultId??null,measurementImportId:source.measurementImportId??null,baselineType,note,confirmedBy:user.id,confirmedAt:new Date().toISOString()});
+  },
+  reviewEvidenceImportItem:async(itemId:string,relevanceStatus:string,relevanceNote='')=>{
+   if(user?.role!=='clinician'||!state.evidenceImportItems.some((item:any)=>item.id===itemId))throw new Error('Clinician access to this source item is required.');
+   if(relevanceStatus!=='relevant'&&!relevanceNote.trim())throw new Error('Record the reason for this review decision.');
+   setState((s:any)=>({...s,evidenceImportItems:s.evidenceImportItems.map((item:any)=>item.id===itemId?{...item,relevanceStatus,relevanceNote,reviewedAt:new Date().toISOString()}:item)}));
+  },
   recordMedicationEvent:async(input:any)=>append('medicationEvents',input),
   recordClinicalInformation:async(input:any)=>append('clinicalInformationRecords',input,{clinicianId:clinician.id}),
   recordInterventionEvent:async(input:any)=>append('interventionEvents',input,{endedOn:null}),
@@ -196,7 +210,7 @@ export function DemoProvider({children}:{children:ReactNode}) {
   addPatient:async(input:any)=>{const pid=crypto.randomUUID();setState((s:any)=>({...s,patients:[...s.patients,{...input,id:pid,createdAt:new Date().toISOString()}]}));return pid;},
  }),[state,user]);
  const demo=new Proxy(methods,{get:(target,key)=>key in target?Reflect.get(target,key):async()=>{throw new Error('This local UX sandbox has no connected backend.');}});
- return <context.Provider value={demo}><div style={{padding:'8px 20px',background:'#e6f4ed',color:'#0b4636',font:'13px Inter, sans-serif',display:'flex',gap:16,flexWrap:'wrap'}}><strong>Local UX sandbox</strong><span>Synthetic fixtures. No live database.</span><a href={`/?view=clinician#/clients/${id}/care`}>Clinician</a><a href="/?view=family#/home">Family</a></div>{children}</context.Provider>;
+ return <context.Provider value={demo}><PreviewToolbar><ButtonLink variant="ghost" href={`/?view=clinician#/clients/${id}/care`}>Clinician</ButtonLink><ButtonLink variant="ghost" href="/?view=family#/home">Family</ButtonLink><ButtonLink variant="ghost" href="http://127.0.0.1:6009/" target="_blank" rel="noreferrer">Component catalogue</ButtonLink></PreviewToolbar>{children}</context.Provider>;
 }
 export function useDemo(){return useContext(context);}
 if (!window.location.hash) window.history.replaceState(null,'',`#/clients/${id}/care`);

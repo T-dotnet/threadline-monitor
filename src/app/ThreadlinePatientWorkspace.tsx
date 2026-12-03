@@ -1,3 +1,4 @@
+import { LabelValue, LabelValueList } from "../ui/label-value";
 import { Disclosure } from "../ui/disclosure";
 import { DividerList, EmptyState, PageContainer, PageHeader, SectionHeading } from "../ui/section";
 import { SectionNavigation } from "../ui/section-navigation";
@@ -85,7 +86,7 @@ export function ThreadlinePatientWorkspace({ patientId, initialPanel = "story", 
   ];
   const clientActions = <>
         <ActionMenu key={`${view.panel}-${view.careSection}`} label="Add care record" actions={recordActions} variant="brand" alignToContainer />
-        <RequestMeasureAction key={patientId} patientId={patientId} />
+        <RequestMeasureAction key={patientId} patientId={patientId} handleNavigatorReturn />
         {primary && primary.kind !== "review" ? <Button variant="secondary" onClick={() => selectPanel(primary.kind === "shared" ? "evidence" : "overview")}>{primary.label}</Button> : null}
         <Button ref={careSetupTrigger} variant="secondary" aria-haspopup="dialog" onClick={() => navigate({ panel: "care", careSection: "setup", reviewOpen: false })}><SlidersHorizontal className="size-4" aria-hidden="true" />Care setup</Button>
   </>;
@@ -152,7 +153,7 @@ function Overview({ patientId, onOpen, onOpenGoals, onOpenQuestionnaires, onOpen
             </article>)}
           </DividerList> : <EmptyState compact className="border-t-0" icon={MessageSquareText} title="No observations or strengths yet" description="Record something noticed in everyday life. Each observation keeps the date and the person reporting." action={<Button onClick={onAddObservation}>Record an observation</Button>} />}
         </section>
-        {multiPeriod ? <section aria-label="Contribution overview" className="border-t border-divider pt-6"><ThreadLine contributions={contributions} size="strip" /><p className="mt-2 text-sm font-medium text-heading">{threadSummary(contributions)}</p><p className="mt-1 text-xs text-text-secondary">Each mark shows that something was recorded. It is not a measure of progress.</p></section> : null}
+        {multiPeriod ? <section aria-label="Contribution overview" className="border-t border-divider pt-6"><ThreadLine contributions={contributions} size="strip" /><p className="mt-2 text-sm font-semibold text-heading">{threadSummary(contributions)}</p><p className="mt-1 text-xs text-text-secondary">Each mark shows that something was recorded. It is not a measure of progress.</p></section> : null}
         <OverviewLatest patientId={patientId} onOpenEvidence={() => onOpen("evidence")} />
       </div>
       <aside aria-label="Care overview" className="min-w-0 border-t border-divider pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
@@ -165,22 +166,13 @@ function Overview({ patientId, onOpen, onOpenGoals, onOpenQuestionnaires, onOpen
             <OverviewCareSetup patientId={patientId} pendingItems={pendingSetup} onSetUpMonitoring={onSetUpMonitoring} onReviewParticipation={onReviewParticipation} />
           </header>
           <section aria-label="Care activity" className="mt-6 border-t border-divider pt-6">
-            <SectionHeading level={3} className="mb-4 font-sans text-2xl font-normal leading-tight tracking-tight">Coming up</SectionHeading>
+            <SectionHeading level={3} variant="section" className="mb-4">Coming up</SectionHeading>
             {physical ? <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm"><p className="font-semibold text-warning">Physical check due: {physical.label} · <time dateTime={physical.dueOn}>{displayDate(physical.dueOn)}</time></p><Button variant="ghost" className="px-0" onClick={onOpenPhysical}>View physical health<ChevronRight className="size-4" aria-hidden="true" /></Button></div> : null}
-            <dl className="min-w-0 space-y-5">
-              <div className="min-w-0">
-                <dt className="text-xs leading-[1.5] text-text-secondary">Questionnaires</dt>
-                <dd className="mt-2"><p className="text-base font-semibold leading-6 text-heading">{requests.length ? `${requests.length} questionnaire${requests.length === 1 ? "" : "s"} open` : "No open questionnaires"}</p><Button variant="ghost" className="mt-1 px-0" onClick={onOpenQuestionnaires}>View questionnaires<ChevronRight className="size-4" aria-hidden="true" /></Button></dd>
-              </div>
-              <div className="min-w-0 border-t border-divider pt-4">
-                <dt className="text-xs leading-[1.5] text-text-secondary">Next questionnaire</dt>
-                <dd className="mt-2"><p className="text-base font-semibold leading-6 text-heading">{next?.displayName ?? "No questionnaire scheduled"}</p>{next ? <p className="mt-1 text-sm leading-6 text-text-secondary">{next.dueDate ? <>Due <time dateTime={next.dueDate}>{displayDate(next.dueDate)}</time></> : next.dueLabel}</p> : null}</dd>
-              </div>
-              <div className="min-w-0 border-t border-divider pt-4">
-                <dt className="text-xs leading-[1.5] text-text-secondary">Next review</dt>
-                <dd className="mt-2"><p className="text-base font-semibold leading-6 text-heading">{nextReview ? <time dateTime={nextReview}>{displayDate(nextReview)}</time> : "No review date recorded"}</p><Button variant="ghost" className="mt-1 px-0" onClick={onOpenReviews}>View reviews<ChevronRight className="size-4" aria-hidden="true" /></Button></dd>
-              </div>
-            </dl>
+            <LabelValueList columns={1} className="min-w-0">
+              <LabelValue className="min-w-0" label="Questionnaires" actions={<><Button variant="ghost" className="mt-1 px-0" onClick={onOpenQuestionnaires}>View questionnaires<ChevronRight className="size-4" aria-hidden="true" /></Button></>}>{requests.length ? `${requests.length} questionnaire${requests.length === 1 ? "" : "s"} open` : "No open questionnaires"}</LabelValue>
+              <LabelValue className="min-w-0 border-t border-divider pt-4" label="Next questionnaire">{next?.displayName ?? "No questionnaire scheduled"}{next ? <p className="mt-1 text-sm leading-6 text-text-secondary">{next.dueDate ? <>Due <time dateTime={next.dueDate}>{displayDate(next.dueDate)}</time></> : next.dueLabel}</p> : null}</LabelValue>
+              <LabelValue className="min-w-0 border-t border-divider pt-4" label="Next review" actions={<><Button variant="ghost" className="mt-1 px-0" onClick={onOpenReviews}>View reviews<ChevronRight className="size-4" aria-hidden="true" /></Button></>}>{nextReview ? <time dateTime={nextReview}>{displayDate(nextReview)}</time> : "No review date recorded"}</LabelValue>
+            </LabelValueList>
           </section>
         </section>
       </aside>
@@ -191,7 +183,7 @@ function Overview({ patientId, onOpen, onOpenGoals, onOpenQuestionnaires, onOpen
 function Story({ patientId, emptyAction }: { patientId: string; emptyAction: ReactNode }) {
   const { state } = useDemo();
   const contributions = threadContributions(state, patientId);
-  return <div className="space-y-6"><CurrentStoryChapter patientId={patientId} emptyAction={emptyAction} /><EarlierChapters state={state} patientId={patientId} audience="clinician" /><Disclosure className="py-5"><summary className="cursor-pointer font-semibold text-heading">Contribution overview</summary><div className="mt-4"><ThreadLine contributions={contributions} size="strip" /><p className="mt-2 text-sm text-heading">{threadSummary(contributions)}</p><p className="mt-1 text-xs text-text-secondary">The markers illustrate the most recent {Math.min(12, contributions.length)} contributions. Shape and spacing do not show elapsed time or clinical progress. The dated chapters contain the record.</p></div></Disclosure></div>;
+  return <div className="space-y-6"><CurrentStoryChapter patientId={patientId} emptyAction={emptyAction} /><EarlierChapters state={state} patientId={patientId} audience="clinician" /><Disclosure className="py-5"><summary>Contribution overview</summary><div className="mt-4"><ThreadLine contributions={contributions} size="strip" /><p className="mt-2 text-sm text-heading">{threadSummary(contributions)}</p><p className="mt-1 text-xs text-text-secondary">The markers illustrate the most recent {Math.min(12, contributions.length)} contributions. Shape and spacing do not show elapsed time or clinical progress. The dated chapters contain the record.</p></div></Disclosure></div>;
 }
 
 const sharingItems: { key: SharingSection; label: string }[] = [

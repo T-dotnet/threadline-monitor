@@ -34,9 +34,9 @@ export function ConsentControls({ patientId, appearance = "divider" }: { patient
     await load(); setNotice(decision === "granted" ? "Purpose-specific authority recorded." : purpose === "care_team_access" ? "Care team access withdrawn. This account can no longer access the patient through the invited relationship. Retained clinical and audit records are unchanged." : "Purpose-specific authority withdrawn. Existing audit and provenance records are retained.");
   }
   return <Section className={divider ? "border-0" : undefined}>
-    <SectionHeader variant={appearance === "page" ? "page" : "section"} className={divider ? "border-b border-divider pt-0 pb-5" : undefined} heading="Permissions" icon={<ShieldCheck />}
+    <SectionHeader variant={appearance === "page" ? "page" : divider ? "divided" : "section"} heading="Permissions" icon={<ShieldCheck />}
       description="Consent, guardian authority, care relationships, policy acceptance and access permissions remain separate. Withdrawal stops the controlled future operation but does not erase historical clinical or audit records." />
-    <SectionContent className={divider ? user?.role === "family" ? "py-0" : "pt-5 pb-0" : undefined}>
+    <SectionContent variant={divider ? user?.role === "family" ? "flush" : "divided" : "section"}>
       {user?.role !== "family" ? <FeedbackNotice tone="info" className="mt-0">Family authority must be recorded by the family account. Clinicians can review the history but cannot record a guardian's decision.</FeedbackNotice> : null}
       <DividerList className={user?.role === "family" ? "border-b border-divider" : "mt-5 border-y border-divider"}>{purposes.map((purpose) => {
         const current = latest.get(purpose.key);

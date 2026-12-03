@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { LabelValue } from "../ui/label-value";
+import { LabelValue, LabelValueList } from "../ui/label-value";
 
 const meta = {
   title: "Components/Label and value",
@@ -19,5 +19,8 @@ export const Zero: Story = { args: { label: "Latest update", children: 0 } };
 export const GoalUpdate: Story = { render: () => <dl className="flex flex-wrap gap-x-6 gap-y-4">
   <LabelValue label="Latest update">3 mornings</LabelValue>
   <LabelValue label="Recorded"><time dateTime="2026-12-01">1 Dec 2026</time></LabelValue>
-  <LabelValue label="Note" className="basis-full">Synthetic example showing a numeric goal update with its accompanying note.</LabelValue>
+  <LabelValue label="Note" className="basis-full">Progress recorded as a count of mornings.</LabelValue>
 </dl> };
+
+export const Metric: Story = { render: () => <LabelValueList><LabelValue label="Latest score" variant="metric" detail="Collected 1 Dec 2026">0</LabelValue><LabelValue label="Source" detail="Synthetic component example">Recorded in Threadline</LabelValue></LabelValueList> };
+export const DataGrid: Story = { render: () => <LabelValueList columns={3}>{[["Instrument", "SWAN"], ["Version", "phenx-px121502"], ["Source", "Recorded in Threadline"]].map(([label, value]) => <LabelValue key={label} label={label}>{value}</LabelValue>)}</LabelValueList> };

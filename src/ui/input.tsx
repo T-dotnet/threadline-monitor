@@ -5,7 +5,7 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
   ({ className, ...props }, ref) => (
     <input
       ref={ref}
-      className={cn("min-h-11 w-full min-w-0 max-w-full rounded-xl border border-field bg-surface px-3 py-2 text-text-primary placeholder:text-text-secondary", className)}
+      className={cn("min-h-11 w-full min-w-0 max-w-full rounded-control border border-field bg-surface px-3 py-2.5 text-sm font-normal text-text-primary placeholder:text-text-secondary disabled:cursor-not-allowed disabled:opacity-60", className)}
       {...props}
     />
   ),
@@ -13,12 +13,12 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
 Input.displayName = "Input";
 
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(
-  ({ className, ...props }, ref) => <select ref={ref} className={cn("min-h-11 w-full min-w-0 max-w-full rounded-xl border border-field bg-surface px-3 py-2 text-sm font-normal text-text-primary disabled:opacity-60", className)} {...props} />,
+  ({ className, ...props }, ref) => <select ref={ref} className={cn("min-h-11 w-full min-w-0 max-w-full rounded-control border border-field bg-surface px-3 py-2.5 text-sm font-normal text-text-primary disabled:opacity-60", className)} {...props} />,
 );
 Select.displayName = "Select";
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(
-  ({ className, ...props }, ref) => <textarea ref={ref} className={cn("min-h-28 w-full min-w-0 max-w-full resize-y rounded-xl border border-field bg-surface px-3 py-2 text-sm font-normal text-text-primary placeholder:text-text-secondary disabled:opacity-60", className)} {...props} />,
+  ({ className, ...props }, ref) => <textarea ref={ref} className={cn("min-h-28 w-full min-w-0 max-w-full resize-y rounded-control border border-field bg-surface px-3 py-2.5 text-sm font-normal text-text-primary placeholder:text-text-secondary disabled:opacity-60", className)} {...props} />,
 );
 Textarea.displayName = "Textarea";
 

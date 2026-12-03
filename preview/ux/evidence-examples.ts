@@ -12,10 +12,10 @@ export function seedEvidenceExamples(state: DemoState, patientId: string): void 
     contentHash, familyKey: "swan", technicalStatus: "validated", availability: "synthetic_only", isActive: true, releaseDate: null,
     sourceReferences: [{ label: "Existing private synthetic demonstrator definition", url: "https://www.phenxtoolkit.org/protocols/view/121502" }], definition: structuredClone(definition) });
   const samples = [
-    { id: "parent-a-earlier", date: "2026-11-05", informant: "parent" as const, rater: "parent-a", label: "Caregiver A (synthetic example)", values: [1, 0] },
-    { id: "parent-a-latest", date: "2026-12-01", informant: "parent" as const, rater: "parent-a", label: "Caregiver A (synthetic example)", values: [0, 1] },
-    { id: "parent-b", date: "2026-11-30", informant: "parent" as const, rater: "parent-b", label: "Caregiver B (synthetic example)", values: [1, 1] },
-    { id: "teacher", date: "2026-11-29", informant: "teacher" as const, rater: "teacher", label: "Teacher (synthetic example)", values: [0, -1] },
+    { id: "parent-a-earlier", date: "2026-11-05", informant: "parent" as const, rater: "parent-a", label: "Caregiver A", values: [1, 0] },
+    { id: "parent-a-latest", date: "2026-12-01", informant: "parent" as const, rater: "parent-a", label: "Caregiver A", values: [0, 1] },
+    { id: "parent-b", date: "2026-11-30", informant: "parent" as const, rater: "parent-b", label: "Caregiver B", values: [1, 1] },
+    { id: "teacher", date: "2026-11-29", informant: "teacher" as const, rater: "teacher", label: "Teacher", values: [0, -1] },
   ];
   for (const sample of samples) {
     const sessionId = `ux-evidence-${sample.id}`;
@@ -37,6 +37,6 @@ export function seedEvidenceExamples(state: DemoState, patientId: string): void 
     { id: "one-off-parent", requestKind: "ad_hoc", respondent: "parent", status: "issued", date: "2026-12-06" },
     { id: "review-teacher", requestKind: "review", respondent: "teacher", status: "completed", date: "2026-11-29" },
   ] as const).map((item) => ({ id: `ux-evidence-request-${item.id}`, patientId, instrumentKey: definition.key, instrumentVersion: definition.version,
-    instrumentDefinitionId: definitionId, displayName: `${definition.displayName} (synthetic example)`, requestKind: item.requestKind, respondent: item.respondent,
+    instrumentDefinitionId: definitionId, displayName: definition.displayName, requestKind: item.requestKind, respondent: item.respondent,
     status: item.status, planVersionId: item.requestKind === "plan" ? version?.id ?? null : null, dueDate: item.date, dueLabel: `Due ${item.date}`, issuedAt: "2026-12-02T00:00:00Z", completedAt: item.status === "completed" ? `${item.date}T09:00:00Z` : null })));
 }

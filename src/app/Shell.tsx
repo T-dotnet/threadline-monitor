@@ -1,7 +1,6 @@
 import { ChevronDown, Home, LogOut, Settings, UserRound, Users } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useDemo } from "./use-demo";
-import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { cn } from "../ui/utils";
 import { ThreadlineLogo } from "../ui/brand";
@@ -58,7 +57,6 @@ export function Shell({
             ))}
           </nav>
           <div className="app-topbar-account flex items-center justify-end gap-3">
-            <Badge tone="warning" className="shrink-0 whitespace-nowrap">Synthetic data only</Badge>
             <details
               ref={account}
               className="relative"

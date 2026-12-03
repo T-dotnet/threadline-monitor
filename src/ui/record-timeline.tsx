@@ -1,4 +1,5 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
+import { Button } from "./button";
 import { displayDate } from "../domain/longitudinal";
 import { sentenceLabel } from "../domain/story";
 import { Badge, type BadgeTone } from "./badge";
@@ -9,20 +10,20 @@ export function RecordTimeline({ label, children, hidden = false, variant = "tim
   return <ol data-ui="record-timeline" data-variant={variant} aria-label={label} hidden={hidden} className={hidden ? "hidden" : cn("mt-3 divide-y divide-divider", className)}>{children}</ol>;
 }
 
-export function RecordHeading({ level = 3, className, ...props }: HTMLAttributes<HTMLHeadingElement> & { level?: 3 | 4 | 5 }) {
+export function RecordHeading({ level = 3, variant = "record", className, ...props }: HTMLAttributes<HTMLHeadingElement> & { level?: 3 | 4 | 5; variant?: "record" | "domain" }) {
   const Heading = `h${level}` as "h3" | "h4" | "h5";
-  return <Heading data-ui="record-heading" className={cn("min-w-0 break-words text-base font-semibold leading-[1.5] text-heading first-letter:uppercase", className)} {...props} />;
+  return <Heading data-ui="record-heading" data-variant={variant} className={cn("min-w-0 break-words first-letter:uppercase", className)} {...props} />;
 }
 
 export function RecordMetadata({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div data-ui="record-metadata" className={cn("flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 text-xs font-normal leading-[1.5] text-text-secondary", className)} {...props} />;
 }
 
-export function RecordText({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
-  return <p data-ui="record-text" className={cn("min-w-0 whitespace-pre-wrap break-words text-sm font-normal leading-6 text-heading", className)} {...props} />;
+export function RecordText({ as: Element = "p", variant = "body", className, ...props }: HTMLAttributes<HTMLElement> & { as?: "p" | "div" | "span"; variant?: "body" | "metric" }) {
+  return <Element data-ui="record-text" data-variant={variant} className={cn("min-w-0 whitespace-pre-wrap break-words", className)} {...props} />;
 }
 
-export function RecordTimelineEntry({ title, date, dateLabel, dateFallback = "No date recorded", kind, kindTone = "info", metadata, source, sourceRecordKey, sourceLabel = "Source details", sourceDetails, sourceDisclosure, inlineDisclosure = false, informant, badge, badgePlacement = "heading", headingLevel = 3, hidden = false, variant = "timeline", actions, children }: {
+export function RecordTimelineEntry({ title, date, dateLabel, dateFallback = "No date recorded", kind, kindTone = "info", metadata, source, showSource = true, sourceRecordKey, sourceLabel = "Source", sourceDetails, sourceDisclosure, informant, badge, badgePlacement = "heading", headingLevel = 3, hidden = false, variant = "timeline", actions, children }: {
   title: string;
   hidden?: boolean;
   date: string | null;
@@ -32,11 +33,11 @@ export function RecordTimelineEntry({ title, date, dateLabel, dateFallback = "No
   kindTone?: BadgeTone;
   metadata?: ReactNode;
   source: string;
+  showSource?: boolean;
   sourceRecordKey?: string;
   sourceLabel?: string;
   sourceDetails?: ReactNode;
   sourceDisclosure?: ReactNode;
-  inlineDisclosure?: boolean;
   informant?: string;
   badge?: ReactNode;
   badgePlacement?: "heading" | "metadata";
@@ -49,12 +50,9 @@ export function RecordTimelineEntry({ title, date, dateLabel, dateFallback = "No
   const metadataBadge = badgePlacement === "metadata" ? badge : null;
   const recordedDate = date ? <time dateTime={date}>{dateLabel ? `${dateLabel} ` : ""}{displayDate(date)}</time> : <span>{dateFallback}</span>;
   const attribution = sourceDisclosure ?? <div data-ui="record-source" className="mt-4 min-w-0 space-y-1 text-xs font-normal leading-[1.5] text-text-secondary">
-    <p>Source: {sentenceLabel(source || "Recorded in Threadline")}</p>
+    {showSource ? <p>Source: {sentenceLabel(source || "Recorded in Threadline")}</p> : null}
     {sourceRecordKey ? <p className="[overflow-wrap:anywhere]">Record reference: {sourceRecordKey}</p> : null}
-    {sourceDetails ? inlineDisclosure ? <InlineDisclosure label={sourceLabel} accessibleLabel={`${sourceLabel} for ${title}${informant ? `, ${informant}` : ""}${date ? `, ${displayDate(date)}` : ""}`}>{sourceDetails}</InlineDisclosure> : <details className="mt-2">
-      <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold text-link">{sourceLabel}</summary>
-      <div className="mt-2 text-sm leading-[1.7]">{sourceDetails}</div>
-    </details> : null}
+    {sourceDetails ? <InlineDisclosure label={sourceLabel} accessibleLabel={`${sourceLabel} for ${title}${informant ? `, ${informant}` : ""}${date ? `, ${displayDate(date)}` : ""}`}>{sourceDetails}</InlineDisclosure> : null}
   </div>;
   return <li data-ui="record-timeline-entry" hidden={hidden} className={hidden ? "hidden" : request ? "py-5" : "grid gap-2 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-3"}>
     {!request ? <div className="text-xs leading-[1.5] text-text-secondary sm:pt-1">{recordedDate}</div> : null}
@@ -78,4 +76,29 @@ export function RecordTimelineEntry({ title, date, dateLabel, dateFallback = "No
       {attribution}
     </article>
   </li>;
+}
+
+/** Collapse only text that actually exceeds the preview at the current width. */
+export function RecordNarrative({ text, label }: { text: string; label: string }) {
+  const id = useId();
+  const container = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [overflows, setOverflows] = useState(false);
+  useEffect(() => {
+    const content = container.current?.querySelector<HTMLElement>('[data-ui="record-text"]');
+    if (!content) return;
+    let active = true;
+    const measure = () => {
+      if (active) setOverflows(content.scrollHeight > (Number.parseFloat(getComputedStyle(content).lineHeight) || 24) * 3 + 1);
+    };
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(content);
+    void document.fonts?.ready.then(measure);
+    return () => { active = false; observer?.disconnect(); };
+  }, [text]);
+  return <div ref={container} data-ui="record-narrative" className="min-w-0">
+    <RecordText id={id} className={cn("[overflow-wrap:anywhere]", !expanded && "line-clamp-3")}>{text}</RecordText>
+    {overflows || expanded ? <Button variant="link" className="min-h-11" aria-expanded={expanded} aria-controls={id} aria-label={`${expanded ? "Show less" : "Read more"} of ${label}`} onClick={() => setExpanded((current) => !current)}>{expanded ? "Show less" : "Read more"}</Button> : null}
+  </div>;
 }

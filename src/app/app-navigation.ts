@@ -7,7 +7,7 @@ export const careSections = ["summary", "records", "setup", "plan", "goals", "be
 export type CareSection = typeof careSections[number];
 export const sharingSections = ["messages", "resources", "connections", "permissions"] as const;
 export type SharingSection = typeof sharingSections[number];
-export type WorkspaceLocation = { panel: RecordSection; careSection: CareSection; sharingSection?: SharingSection; evidenceSection?: "results" | "requests" | "history"; requestId?: string; reviewOpen: boolean };
+export type WorkspaceLocation = { panel: RecordSection; careSection: CareSection; sharingSection?: SharingSection; evidenceSection?: "results" | "requests" | "history" | "trends"; requestId?: string; reviewOpen: boolean };
 export const settingsSections = ["account", "notifications", "practice", "connections", "security", "support", "evidence", "legal"] as const;
 export type SettingsSection = typeof settingsSections[number];
 export const settingsSectionLabels: Record<SettingsSection, string> = {
@@ -46,7 +46,7 @@ export function readLocation(hash: string): AppLocation {
       const panel = recordSections.includes(requested as RecordSection) ? requested as RecordSection : family ? "story" : "overview";
       const careSection = careSections.includes(parts[3] as CareSection) ? (parts[3] === "summary" ? "records" : parts[3]) as CareSection : "records";
       const sharingSection = sharingSections.includes(parts[3] as SharingSection) ? parts[3] as SharingSection : "messages";
-      const evidenceSection = parts[3] === "requests" || parts[3] === "history" ? parts[3] : "results";
+      const evidenceSection = parts[3] === "requests" || parts[3] === "history" || parts[3] === "trends" ? parts[3] : "results";
       const requestId = family && panel === "evidence" ? new URLSearchParams(hash.split("?")[1] ?? "").get("request") : null;
       return { page: family ? "home" : "patients", patientId: parts[1], family, panel, careSection, ...(panel === "sharing" ? { sharingSection } : {}), ...(panel === "evidence" ? { evidenceSection } : {}), ...(requestId ? { requestId } : {}), reviewOpen: parts[2] === "review" };
     }

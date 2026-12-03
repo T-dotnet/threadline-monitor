@@ -1,3 +1,4 @@
+import { InlineDisclosure } from "../ui/inline-disclosure";
 import { Disclosure } from "../ui/disclosure";
 import { FormActions, FormField, FormIntro } from "../ui/form";
 import { FeedbackNotice, useFeedback } from "../ui/save-feedback";
@@ -34,10 +35,10 @@ export function CareCommunication({ patientId, appearance = "divider", showReadS
   }
 
   return <Section className={divider ? "border-0" : undefined}>
-    <SectionHeader variant={appearance === "page" ? "page" : "section"} className={divider ? "border-b border-divider pt-0 pb-5" : undefined} heading="Messages"
+    <SectionHeader variant={appearance === "page" ? "page" : divider ? "divided" : "section"} heading="Messages"
       description={showReadState ? "Questions and clarifications shared with your care team." : "Structured questions and clarifications within this client record."} icon={<MessageSquareText />}
       actions={<Button ref={composeTrigger} variant="secondary" aria-haspopup="dialog" onClick={(event) => { composeTrigger.current = event.currentTarget; setComposing(true); }}>New message</Button>} />
-    <SectionContent className={divider ? "pt-5 pb-0" : undefined}>
+    <SectionContent variant={divider ? "divided" : "section"}>
       <FeedbackNotice tone="warning" className="mt-0"><strong>Not for urgent help.</strong> This area is not continuously monitored, does not triage messages, and does not send anything outside Threadline.</FeedbackNotice>
       <FeedbackNotice tone={noticeKind}>{notice}</FeedbackNotice>
       {threads.length ? <DividerList className="mt-5 border-y border-divider">{threads.map((thread) => {
@@ -47,7 +48,7 @@ export function CareCommunication({ patientId, appearance = "divider", showReadS
         const receipt = demo.state.messageReadReceipts?.find((item) => item.threadId === thread.id && item.userId === demo.user?.id);
         const unread = showReadState && received && (!receipt || receipt.readThroughAt < received.createdAt);
         return <Disclosure key={thread.id} className="border-t-0 py-5">
-          <summary className="cursor-pointer"><div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
+          <summary><div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 flex-1 basis-48"><RecordHeading>{thread.subject}</RecordHeading><RecordMetadata className="mt-1.5">
               <Badge tone="info" className="capitalize">{thread.communicationType.replaceAll("_", " ")}</Badge>
               <span>· {entries.length} {entries.length === 1 ? "entry" : "entries"}</span>
@@ -128,8 +129,8 @@ export function ResourceLibrary({ patientId, appearance = "divider" }: { patient
   const shares = demo.state.resourceShares.filter((item) => item.patientId === patientId && item.status === "shared");
   const resources = family ? demo.state.clinicalResources.filter((resource) => shares.some((share) => share.resourceId === resource.id)) : demo.state.clinicalResources;
   return <Section className={divider ? "border-0" : undefined}>
-    <SectionHeader variant={appearance === "page" ? "page" : "section"} className={divider ? "border-b border-divider pt-0 pb-5" : undefined} heading="Resources" description="Governed links to authoritative general information." icon={<BookOpen />} />
-    <SectionContent className={divider ? "pt-5 pb-0" : undefined}>
+    <SectionHeader variant={appearance === "page" ? "page" : divider ? "divided" : "section"} heading="Resources" description="Governed links to authoritative general information." icon={<BookOpen />} />
+    <SectionContent variant={divider ? "divided" : "section"}>
       <FeedbackNotice tone="info" className="mt-0">Resources are general information, not advice or a patient-specific recommendation. Content is provisional while clinical review remains open.</FeedbackNotice>
       <FeedbackNotice tone={noticeKind}>{notice}</FeedbackNotice>
       {resources.length ? <DividerList className="mt-5 border-y border-divider">{resources.map((resource) => {
@@ -141,7 +142,7 @@ export function ResourceLibrary({ patientId, appearance = "divider" }: { patient
           </div>
           <RecordText className="mt-3 max-w-prose">{resource.description}</RecordText>
           <RecordMetadata className="mt-3"><span>Source: {resource.authoritativeSource}</span><span aria-hidden="true">·</span><span>Version {resource.version}</span><span aria-hidden="true">·</span><span className="first-letter:uppercase">{resource.sharingPermission.replaceAll("_", " ")}</span></RecordMetadata>
-          <Disclosure className="mt-3 border-t-0 py-0"><summary className="cursor-pointer text-sm font-semibold text-link">Applicability and controls</summary><RecordText className="mt-2 max-w-prose">{resource.applicability}</RecordText>{share?.note ? <RecordText className="mt-2 max-w-prose">Clinician note: {share.note}</RecordText> : null}</Disclosure>
+          <InlineDisclosure label="Details" accessibleLabel={`Applicability and controls for ${resource.title}`} className="mt-3"><RecordText className="mt-2 max-w-prose">{resource.applicability}</RecordText>{share?.note ? <RecordText className="mt-2 max-w-prose">Clinician note: {share.note}</RecordText> : null}</InlineDisclosure>
           {share?.completedAt ? <p className="mt-3 text-sm text-success">Family recorded this resource as reviewed on {displayDate(share.completedAt)}.</p> : null}
           <div className="mt-3 flex flex-wrap gap-2">
             <ButtonLink href={resource.authoritativeUrl} target="_blank" rel="noreferrer">Open authoritative source <ExternalLink className="size-4" aria-hidden="true" /></ButtonLink>

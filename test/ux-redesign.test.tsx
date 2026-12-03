@@ -88,7 +88,9 @@ describe("UX redesign task paths", () => {
     expect(screen.getByRole("heading", { name: "Current chapter" })).toBeInTheDocument();
     expect(screen.getByText("Current synthetic observation")).toBeVisible();
     const current = screen.getAllByRole("list", { name: "Story contributions" })[0];
-    expect(within(current).getByText("Source: Parent report")).toBeInTheDocument();
+    expect(within(current).queryByText("Source: Parent report")).not.toBeInTheDocument();
+    fireEvent.click(within(current).getByRole("button", { name: "Record details for Everyday observation, 2 Dec 2026" }));
+    expect(within(current).getByText("Parent report")).toBeVisible();
     expect(screen.getByText("Current synthetic observation").closest("li")?.querySelector("time")).toHaveAttribute("datetime", "2026-12-02");
     expect(screen.getByRole("heading", { name: "Earlier chapters" })).toBeInTheDocument();
     expect(screen.getByText("Earlier synthetic observation")).not.toBeVisible();
@@ -116,7 +118,7 @@ describe("UX redesign task paths", () => {
     render(<ThreadlinePatientWorkspace patientId={patientId} onBack={vi.fn()} />);
     fireEvent.click(screen.getByRole("link", { name: "Evidence" }));
     expect(screen.getByRole("heading", { name: "Evidence" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Latest results" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "No submitted results yet" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Confirm plan" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Evidence" })).toHaveAttribute("aria-current", "page");
     expect(screen.queryByRole("button", { name: "View monitoring plan" })).not.toBeInTheDocument();
@@ -134,7 +136,7 @@ describe("UX redesign task paths", () => {
     hook.state.measurementPlanVersions = [{ id: "overview-version", planId: "overview-plan", version: 3, profileKey: "overview-ui-fixture", stageKey: "saved", effectiveFrom: "2026-11-30" }];
     const { container } = render(<ThreadlinePatientWorkspace patientId={patientId} onBack={vi.fn()} />);
     expect(screen.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)).toEqual(["Goals", "What people notice", "Latest results", "Current care chapter"]);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)).toEqual(["Goals", "What people notice", "Current care chapter"]);
     const care = within(screen.getByRole("complementary", { name: "Care overview" }));
     expect(care.getByRole("heading", { name: "Current care chapter" })).toBeInTheDocument();
     expect(care.getByRole("region", { name: "Monitoring plan" })).toBeInTheDocument();
@@ -155,8 +157,8 @@ describe("UX redesign task paths", () => {
     fireEvent.click(screen.getByRole("button", { name: "Close dialog" }));
     expect(screen.queryByRole("button", { name: "Schedule and request activity" })).not.toBeInTheDocument();
     expect(container.querySelectorAll("form")).toHaveLength(0);
-    fireEvent.click(screen.getByRole("button", { name: "All results" }));
-    expect(screen.getByRole("heading", { name: "Latest results" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("link", { name: "Evidence" }));
+    expect(screen.getByRole("heading", { name: "No submitted results yet" })).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Monitoring plan" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Plan actions" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Collect evidence" })).toBeInTheDocument();

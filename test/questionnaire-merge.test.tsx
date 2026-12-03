@@ -87,7 +87,7 @@ describe("Questionnaire request management merge", () => {
   it("keeps request management reachable from Overview through Evidence", () => {
     hook.state.measurementRequests = [request("open")];
     render(<ThreadlinePatientWorkspace patientId={patientId} onBack={vi.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: "All results" }));
+    fireEvent.click(screen.getByRole("link", { name: "Evidence" }));
     fireEvent.click(screen.getByRole("button", { name: /evidence collections?/i }));
     expect(screen.getByRole("dialog", { name: "Questionnaires" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Reminder" })).toBeInTheDocument();

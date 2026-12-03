@@ -19,5 +19,5 @@ export function FormIntro({ children = "Fields marked Required must be completed
 
 /** Primary action first; alternatives follow in the same place at every size. */
 export function FormActions({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("form-actions flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center", className)} {...props} />;
+  return <div className={cn("form-actions flex flex-col items-stretch gap-action pt-field sm:flex-row sm:flex-wrap sm:items-center", className)} {...props} />;
 }

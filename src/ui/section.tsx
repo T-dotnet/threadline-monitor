@@ -7,9 +7,9 @@ export function PageContainer({ className, ...props }: HTMLAttributes<HTMLElemen
   return <main data-ui="page-container" className={cn("page-container min-w-0 py-6 md:py-8", className)} {...props} />;
 }
 
-export function SectionHeading({ level = 2, className, ...props }: HTMLAttributes<HTMLHeadingElement> & { level?: 2 | 3 | 4 }) {
+export function SectionHeading({ level = 2, variant = level === 2 ? "section" : "subsection", className, ...props }: HTMLAttributes<HTMLHeadingElement> & { level?: 2 | 3 | 4; variant?: "section" | "subsection" }) {
   const Heading = `h${level}` as "h2" | "h3" | "h4";
-  return <Heading data-ui="section-heading" className={cn(level === 2 ? "font-serif text-2xl font-normal leading-tight text-heading" : "text-base font-semibold leading-6 text-heading", className)} {...props} />;
+  return <Heading data-ui="section-heading" data-variant={variant} className={cn("min-w-0 break-words", className)} {...props} />;
 }
 
 export function EmptyState({ title, description, action, icon: Icon = Inbox, compact = false, level = 3, className }: {
@@ -32,10 +32,10 @@ export const Section = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>
 Section.displayName = "Section";
 
 export function SectionHeader({ heading, description, icon, actions, children, className, variant = "section", ...props }: HTMLAttributes<HTMLDivElement> & {
-  heading?: ReactNode; description?: ReactNode; icon?: ReactNode; actions?: ReactNode; variant?: "section" | "page";
+  heading?: ReactNode; description?: ReactNode; icon?: ReactNode; actions?: ReactNode; variant?: "section" | "page" | "embedded" | "divided" | "compact";
 }) {
   if (variant === "page") return <><PageHeader title={heading} description={description} actions={actions} level={2} className={className} />{children}</>;
-  return <div data-ui="section-header" className={cn("min-w-0 pt-6", className)} {...props}>
+  return <div data-ui="section-header" data-variant={variant} className={cn("min-w-0", className)} {...props}>
     {heading ? <><div className="flex min-h-11 min-w-0 flex-wrap items-center justify-between gap-3">
       <div className="flex min-w-0 items-start gap-3">
         {icon ? <span aria-hidden="true" className="mt-1.5 shrink-0 text-primary [&>svg]:size-5">{icon}</span> : null}
@@ -47,8 +47,8 @@ export function SectionHeader({ heading, description, icon, actions, children, c
   </div>;
 }
 
-export function SectionContent({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div data-ui="section-content" className={cn("min-w-0 py-6", className)} {...props} />;
+export function SectionContent({ variant = "section", className, ...props }: HTMLAttributes<HTMLDivElement> & { variant?: "section" | "flush" | "embedded" | "divided" | "auth" }) {
+  return <div data-ui="section-content" data-variant={variant} className={cn("min-w-0", className)} {...props} />;
 }
 
 /** Use for repeated rows, with separators between siblings rather than individual boxes. */

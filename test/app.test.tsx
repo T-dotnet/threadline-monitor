@@ -18,6 +18,8 @@ const hook: any = {
   setInstrumentAvailability: vi.fn(), recordLicenseReview: vi.fn(),
 };
 
+// This Phase 1 fixture exercises the retained legacy flow, independently of local preview flags.
+vi.mock("../src/lib/feature-flags", () => ({ featureFlags: { threadChapters: false } }));
 vi.mock("../src/app/use-demo", () => ({ useDemo: () => hook }));
 import App from "../src/App";
 
@@ -55,7 +57,7 @@ describe("Phase 1 application", () => {
     expect(logo).toHaveAttribute("src", "/logo/threadline-logo.svg");
     expect(logo.closest("header")).toBe(screen.getByRole("banner"));
     expect(screen.getByRole("navigation", { name: "Main navigation" }).closest("header")).toBe(screen.getByRole("banner"));
-    expect(screen.getByText("Synthetic data only").closest("header")).toBe(screen.getByRole("banner"));
+    expect(screen.getByRole("banner")).not.toHaveTextContent("Synthetic data only");
     expect(screen.queryByText("MONITOR")).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Children needing attention" })).toBeInTheDocument();
     expect(screen.getAllByText("Prepare Priya's next review").length).toBeGreaterThan(0);

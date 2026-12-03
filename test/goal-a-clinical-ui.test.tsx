@@ -27,9 +27,9 @@ describe("Goal A clinical interface",()=>{
     expect(screen.getByRole("heading", { name: "Clinical information" })).toBeInTheDocument();
     fireEvent.click(screen.getByText("Recorded information types"));
     const diagnosis = screen.getByText("Diagnosis history", { selector: "dt" }).parentElement!;
-    expect(within(diagnosis).getByText("Recorded", { selector: "dd" })).toBeInTheDocument();
+    expect(within(diagnosis).getByRole("definition")).toHaveTextContent(/^Recorded$/);
     const cooccurring = screen.getByText("Co-occurring condition", { selector: "dt" }).parentElement!;
-    expect(within(cooccurring).getByText("Not recorded", { selector: "dd" })).toBeInTheDocument();
+    expect(within(cooccurring).getByRole("definition")).toHaveTextContent(/^Not recorded$/);
     expect(screen.getByRole("button", { name: "Add clinical information" })).toBeInTheDocument();
     expect(screen.getByText(/Threadline structured tolerability observation version 1.0.0/)).toBeInTheDocument();
     expect(screen.getAllByText("not collected").length).toBeGreaterThan(0);
@@ -55,7 +55,8 @@ describe("Goal A clinical interface",()=>{
     expect(screen.getByText("Appetite reduced")).toBeInTheDocument();
     expect(screen.getByText("23 Sept 2026 · Other · Parent")).toBeInTheDocument();
     expect(screen.getByText(/Impact not known/)).toBeInTheDocument();
-    expect(screen.getByText("BMI 16.82 was calculated from the recorded height and weight.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^Calculation provenance for physical health record/ }));
+    expect(screen.getByText("BMI 16.82 was calculated from the recorded height and weight.")).toBeVisible();
     expect(screen.queryByText(/goal-e-v1.1/)).not.toBeInTheDocument();
   });
 

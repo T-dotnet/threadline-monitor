@@ -1,3 +1,4 @@
+import { LabelValue, LabelValueList } from "../ui/label-value";
 import { Section } from "../ui/section";
 import { Disclosure } from "../ui/disclosure";
 import { RefreshCw, Search, Send, ShieldCheck } from "lucide-react";
@@ -77,7 +78,7 @@ export function SecureReportSharing({ report }: { report: ReviewReport }) {
 
   if (report.status !== "approved" || report.audience !== "clinician") return null;
   return <Disclosure className="mt-4 py-4">
-    <summary className="cursor-pointer font-semibold text-heading">Share through Secure Messaging</summary>
+    <summary>Share through Secure Messaging</summary>
     <div className="mt-4 rounded-xl bg-info-light p-4 text-sm text-info"><strong>Synthetic transport only.</strong> This workflow prepares and validates an internal REF^I12 message. It does not connect to HealthLink or any external clinical system.</div>
     {!existing ? <div className="mt-4 space-y-4">
       <label className="block text-sm font-semibold">Find a synthetic clinician or practice<div className="relative mt-2"><Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-text-secondary" /><Input className="pl-9" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search the synthetic directory" /></div></label>
@@ -85,8 +86,8 @@ export function SecureReportSharing({ report }: { report: ReviewReport }) {
       <Button disabled={!recipientId || busy} onClick={() => void prepare()}><ShieldCheck className="h-4 w-4" />{busy ? "Preparing..." : "Confirm recipient and prepare"}</Button>
     </div> : <div className="mt-4 space-y-4">
       <div className="flex flex-wrap items-center gap-2"><Badge tone={existing.status === "import_confirmed" ? "success" : existing.status === "failed" || existing.status === "retry_required" ? "warning" : "info"}>{existing.status.replaceAll("_", " ")}</Badge><span className="text-sm text-text-secondary">Report v{existing.reportVersion} · {existing.messageIdentifier}</span></div>
-      <dl className="grid gap-3 rounded-xl bg-workspace-bg p-4 text-sm sm:grid-cols-3"><div><dt className="text-text-secondary">PDF</dt><dd className="font-semibold">{size(existing.pdfBytes)}</dd></div><div><dt className="text-text-secondary">Encoded payload</dt><dd className="font-semibold">{size(existing.encodedPayloadBytes)}</dd></div><div><dt className="text-text-secondary">Whole message</dt><dd className="font-semibold">{size(existing.messageBytes)}</dd></div></dl>
-      {existing.status === "ready" || existing.status === "retry_required" ? <div className="flex flex-wrap items-end gap-3"><label className="text-sm font-semibold">Simulated outcome<Select className="mt-2 block min-h-11 rounded-xl border px-3 font-normal" value={scenario} onChange={(event) => setScenario(event.target.value)}>{scenarios.map(([value,label]) => <option key={value} value={value}>{label}</option>)}</Select></label>{existing.status === "retry_required" ? <Button disabled={busy} onClick={() => void retry()}><RefreshCw className="h-4 w-4" />Controlled retry</Button> : <Button disabled={busy} onClick={() => void submit()}><Send className="h-4 w-4" />Submit synthetically</Button>}</div> : null}
+      <LabelValueList columns={3} className="rounded-xl bg-workspace-bg p-4"><LabelValue label="PDF">{size(existing.pdfBytes)}</LabelValue><LabelValue label="Encoded payload">{size(existing.encodedPayloadBytes)}</LabelValue><LabelValue label="Whole message">{size(existing.messageBytes)}</LabelValue></LabelValueList>
+      {existing.status === "ready" || existing.status === "retry_required" ? <div className="flex flex-wrap items-end gap-3"><label className="text-sm font-semibold">Simulated outcome<Select className="mt-2 block" value={scenario} onChange={(event) => setScenario(event.target.value)}>{scenarios.map(([value,label]) => <option key={value} value={value}>{label}</option>)}</Select></label>{existing.status === "retry_required" ? <Button disabled={busy} onClick={() => void retry()}><RefreshCw className="h-4 w-4" />Controlled retry</Button> : <Button disabled={busy} onClick={() => void submit()}><Send className="h-4 w-4" />Submit synthetically</Button>}</div> : null}
       {acknowledgement ? <Section className="py-4 text-sm"><p className="font-semibold">Synthetic acknowledgement {acknowledgement.code}</p><p className="mt-2 text-text-secondary">{acknowledgementMeaning(acknowledgement.code)}</p></Section> : existing.status === "awaiting_acknowledgement" ? <p className="rounded-xl bg-warning-light p-4 text-sm text-warning">No acknowledgement has been received. Delivery and import must not be assumed.</p> : null}
       {existing.failureDetail ? <p className="rounded-xl bg-warning-light p-4 text-sm text-warning">{existing.failureDetail}. Attempts: {existing.attemptCount} of 3.</p> : null}
     </div>}

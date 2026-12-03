@@ -1,3 +1,4 @@
+import { LabelValue, LabelValueList } from "../ui/label-value";
 import { EmptyState } from "../ui/section";
 import type { MeasurementRequest } from "../domain/model";
 import { useRef, useState, type ReactNode } from "react";
@@ -34,7 +35,7 @@ export function CarePlanView({ patientId, onManage, onManageRequests, compact = 
 
   if (summary && summaryLayout === "fields") return <section aria-label="Monitoring plan" className={cn("flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2", className)}>
     <div className="flex min-w-0 items-end gap-3">
-      <dl className="min-w-0"><dt className="text-xs leading-[1.5] text-text-secondary">Monitoring plan</dt><dd className="mt-1 break-words text-sm font-semibold leading-6 text-heading">{plan ? currentStage ?? "Stage not recorded" : "Not recorded"}</dd></dl>
+      <LabelValueList columns={1}><LabelValue className="min-w-0" label="Monitoring plan">{plan ? currentStage ?? "Stage not recorded" : "Not recorded"}</LabelValue></LabelValueList>
       {plan ? <Badge tone={["active", "completed"].includes(plan.status) ? "success" : plan.status === "suspended" ? "warning" : "info"} className="shrink-0">{label(plan.status)}</Badge> : null}
     </div>
     {summaryActions}
@@ -55,12 +56,12 @@ export function CarePlanView({ patientId, onManage, onManageRequests, compact = 
       <div className="flex min-w-0 max-w-full flex-wrap items-start justify-end gap-2 justify-self-end">{showInlineControls ? <MeasurementPlanPanel key={plan?.id} patientId={patientId} embedded controlsOnly showRequestControls={false} /> : onManage ? <Button variant={plan ? "secondary" : "brand"} onClick={onManage}>{plan ? "Monitoring settings" : "Set up plan"}</Button> : null}{headerActions}</div>
     </header>
 
-    {plan ? compact ? hasStageHeading ? null : <dl className="mt-4"><div className="flex flex-wrap items-baseline gap-x-3 gap-y-1"><dt className="text-sm text-text-secondary">Current stage</dt><dd className="break-words font-semibold text-heading">{currentStage ?? "Not recorded"}</dd></div></dl> :
-      <dl className="grid gap-5 border-y border-divider py-5 sm:grid-cols-3">
-        <div><dt className="text-sm text-text-secondary">Plan</dt><dd className="mt-2 font-semibold text-heading">{plan.name}</dd></div>
-        <div><dt className="text-sm text-text-secondary">Current stage</dt><dd className="mt-2 font-semibold text-heading">{stage?.label ?? version?.stageKey ?? "Not recorded"}</dd></div>
-        <div><dt className="text-sm text-text-secondary">Status</dt><dd className="mt-2"><Badge tone={["active", "completed"].includes(plan.status) ? "success" : plan.status === "suspended" ? "warning" : "info"}>{label(plan.status)}</Badge></dd></div>
-      </dl>
+    {plan ? compact ? hasStageHeading ? null : <LabelValueList columns={1} className="mt-4"><LabelValue className="flex-wrap" label="Current stage">{currentStage ?? "Not recorded"}</LabelValue></LabelValueList> :
+      <LabelValueList columns={3} className="border-y border-divider py-5">
+        <LabelValue label="Plan">{plan.name}</LabelValue>
+        <LabelValue label="Current stage">{stage?.label ?? version?.stageKey ?? "Not recorded"}</LabelValue>
+        <LabelValue label="Status"><Badge tone={["active", "completed"].includes(plan.status) ? "success" : plan.status === "suspended" ? "warning" : "info"}>{label(plan.status)}</Badge></LabelValue>
+      </LabelValueList>
     : <div className={compact ? "mt-4" : "border-y border-divider py-6"}><h3 className="font-semibold text-heading">No monitoring plan</h3><p className="mt-2 text-sm text-text-secondary">Set up a plan to record what will be monitored.</p></div>}
 
     {showProvisionalNotice && plan && profile?.provisional ? <p className={`${compact ? "mt-3 " : ""}text-xs leading-5 text-text-secondary`}>Provisional profile v{profile.version}. This configuration is not clinical advice.</p> : null}

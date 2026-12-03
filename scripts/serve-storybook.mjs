@@ -4,7 +4,7 @@ import { dirname, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../storybook-static");
-const port = Number(process.env.STORYBOOK_PORT ?? 6008);
+const port = Number(process.env.STORYBOOK_PORT ?? 6010);
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error("STORYBOOK_PORT must be a port between 1024 and 65535.");
 try { await access(resolve(root, "index.html")); }
 catch { console.error("Build the catalogue first with npm run build-storybook."); process.exit(1); }

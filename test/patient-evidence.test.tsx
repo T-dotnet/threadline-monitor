@@ -32,29 +32,21 @@ beforeEach(() => {
 });
 
 describe("Patient Evidence", () => {
-  it("opens with questionnaire and import actions that keep their dialogs separate", () => {
+  it("offers questionnaire access in an empty record and keeps collection actions in the workspace", () => {
     render(<PatientEvidencePanel {...props} />);
-    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    expect(screen.queryByRole("tablist", { name: "Evidence views" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /evidence collections?/i })).toHaveAttribute("aria-haspopup", "dialog");
     expect(screen.getByRole("heading", { name: "No submitted results yet" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Estimated completion time" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Questionnaires" })).not.toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Questionnaire summary" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Measurements over time" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Preview Evidence Package", hidden: true })).not.toBeInTheDocument();
-    const importTrigger = screen.getByRole("button", { name: "Import evidence" });
-    expect(importTrigger).toHaveAttribute("aria-haspopup", "dialog");
+    expect(screen.queryByRole("button", { name: "Preview package", hidden: true })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Import evidence" })).not.toBeInTheDocument();
     expect(screen.queryByText("Submission history and imports")).not.toBeInTheDocument();
     expect(screen.getByText(/View questionnaires or import existing evidence/)).toBeVisible();
-    fireEvent.click(importTrigger);
-    const importDialog = screen.getByRole("dialog", { name: "Import evidence" });
-    expect(within(importDialog).getByRole("button", { name: "Import from SNAP-5 ecosystem" })).toBeVisible();
-    expect(within(importDialog).getByRole("button", { name: "Preview Evidence Package" })).toBeVisible();
-    expect(within(importDialog).queryByRole("combobox", { name: "Request type" })).not.toBeInTheDocument();
     expect(hook.importMeasurement).not.toHaveBeenCalled();
     expect(hook.importEvidencePackage).not.toHaveBeenCalled();
-    fireEvent.click(within(importDialog).getByRole("button", { name: "Close dialog" }));
-    expect(importTrigger).toHaveFocus();
     fireEvent.click(screen.getByRole("button", { name: "View questionnaires" }));
     expect(screen.getByRole("region", { name: "Questionnaire requests" })).toHaveTextContent("No questionnaires requested");
     expect(screen.queryByRole("button", { name: "Set up plan" })).not.toBeInTheDocument();
@@ -192,7 +184,7 @@ describe("Patient Evidence", () => {
     render(<PatientEvidencePanel {...props} />);
     expect(screen.queryByRole("region", { name: "Monitoring plan" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Plan actions" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    expect(screen.queryByRole("tablist", { name: "Evidence views" })).not.toBeInTheDocument();
     const questionnaires = screen.getByRole("button", { name: /evidence collections?/i });
     expect(questionnaires.closest("header")).toContainElement(screen.getByRole("heading", { name: "Evidence" }));
     expect(screen.queryByRole("button", { name: "Collect evidence" })).not.toBeInTheDocument();
@@ -210,16 +202,17 @@ describe("Patient Evidence", () => {
     ];
     render(<PatientEvidencePanel {...props} />);
     const list = screen.getByRole("list", { name: "Latest measurement results" });
-    const rows = within(list).getAllByRole("listitem");
+    const rows = within(list).getAllByRole("article");
     expect(rows).toHaveLength(5);
-    expect(rows[0]).toHaveTextContent("interface field");
+    expect(rows[0]).toHaveAccessibleName("interface field, Caregiver A");
     expect(rows[0]).toHaveTextContent("Caregiver A");
     expect(rows[0].querySelector("time")).toHaveAttribute("datetime", "2026-12-02");
     expect(rows[0]).toHaveTextContent("Latest value: 0");
     expect(within(list).queryByText("99")).not.toBeInTheDocument();
-    expect(within(list).getAllByRole("img")).toHaveLength(5);
-    expect(within(rows[0]).getByRole("img", { name: /interface field over time, Caregiver A.*2 observations.*Latest value 0/ })).toBeVisible();
-    expect(screen.queryByText("Show trajectories with treatment context")).not.toBeInTheDocument();
+    expect(within(list).getAllByRole("listitem")).toHaveLength(4);
+    expect(within(list).getAllByRole("img", { name: /trajectories/ })).toHaveLength(4);
+    expect(within(rows[0].closest("li")!).getByRole("img", { name: /trajectories/ })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "Measurements over time" })).not.toBeInTheDocument();
     fireEvent.click(within(rows[0]).getByRole("button", { name: /^History for/ }));
     const table = within(rows[0]).getByRole("table", { name: "Measurements over time for interface field, Caregiver A" });
     expect(table).toHaveTextContent("1 Nov 2026");
@@ -227,6 +220,53 @@ describe("Patient Evidence", () => {
     expect(table).toHaveTextContent("2 Dec 2026");
     expect(within(table).getByRole("cell", { name: "0" })).toBeInTheDocument();
     expect(within(table).queryByRole("cell", { name: "7" })).not.toBeInTheDocument();
+  });
+
+  it("integrates combined charts into Results and shares the result filters without truncating observations", () => {
+    hook.state.measurementResults = [
+      result("a-old", "parent-a", "2026-11-01", 1), result("a-new", "parent-a", "2026-12-02", 0),
+      result("b-old", "parent-b", "2026-11-03", 3), result("b-new", "parent-b", "2026-12-01", 4),
+      { ...result("other-measure-old", "parent-a", "2026-11-02", 5), instrumentKey: "another_fixture" },
+      { ...result("other-measure-new", "parent-a", "2026-11-30", 6), instrumentKey: "another_fixture" },
+      { ...result("other-patient", "parent-a", "2026-12-02", 99), patientId: "other-patient" },
+    ];
+    render(<PatientEvidencePanel {...props} />);
+    expect(screen.queryByRole("tablist", { name: "Evidence views" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: "Trends and treatment" })).not.toBeInTheDocument();
+    const list = screen.getByRole("list", { name: "Latest measurement results" });
+    const groups = within(list).getAllByRole("listitem");
+    expect(groups).toHaveLength(2);
+    expect(within(groups[0]).getAllByRole("article")).toHaveLength(2);
+    expect(within(groups[0]).getAllByRole("img", { name: /trajectories/ })).toHaveLength(1);
+    expect(within(list).getAllByRole("img", { name: /trajectories/ })).toHaveLength(2);
+    expect(list).toHaveTextContent("Caregiver A");
+    expect(list).toHaveTextContent("Caregiver B");
+    expect(list).not.toHaveTextContent("99");
+    expect(screen.queryByRole("region", { name: "Measurements over time" })).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByRole("combobox", { name: "Measure" }), { target: { value: "interface_fixture" } });
+    const person = screen.getByRole("combobox", { name: "Person reporting" });
+    fireEvent.change(person, { target: { value: (within(person).getByRole("option", { name: "Caregiver A" }) as HTMLOptionElement).value } });
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search results" }), { target: { value: "2026-12-02" } });
+    expect(within(list).getAllByRole("img", { name: /trajectories/ })).toHaveLength(1);
+    expect(list).not.toHaveTextContent("Caregiver B");
+    expect(within(list).getByRole("img", { name: /trajectories/ })).toHaveAccessibleName(/1 Nov 2026.*2 Dec 2026/);
+    expect(within(list).getAllByRole("listitem")).toHaveLength(1);
+    expect(list).toHaveTextContent("Latest value: 0");
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search results" }), { target: { value: "no matching measure" } });
+    expect(screen.queryByRole("region", { name: "Measurements over time" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "No matching results" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(within(screen.getByRole("list", { name: "Latest measurement results" })).getAllByRole("img", { name: /trajectories/ })).toHaveLength(2);
+  });
+
+  it("opens previous trends destinations on Results with the combined measurements available", () => {
+    hook.state.measurementResults = [result("old", "parent-a", "2026-11-01", 1), result("new", "parent-a", "2026-12-02", 0)];
+    render(<PatientEvidencePanel {...props} section="trends" />);
+    expect(screen.queryByRole("tablist", { name: "Evidence views" })).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /trajectories/ })).toBeVisible();
+    expect(screen.getByRole("list", { name: "Latest measurement results" })).toBeVisible();
   });
 
   it("combines result search, measure and individual reporter filters without truncating history or losing zero values", () => {
@@ -251,10 +291,10 @@ describe("Patient Evidence", () => {
     fireEvent.change(person, { target: { value: option("Caregiver A") } });
     fireEvent.change(search, { target: { value: "2026-12-02" } });
     const list = screen.getByRole("list", { name: "Latest measurement results" });
-    const rows = within(list).getAllByRole("listitem");
+    const rows = within(list).getAllByRole("article");
     expect(rows).toHaveLength(1);
     expect(rows[0]).toHaveTextContent("Latest value: 0");
-    expect(within(rows[0]).getByRole("img", { name: /2 observations/ })).toBeVisible();
+    expect(within(rows[0].closest("li")!).getByRole("img", { name: /trajectories/ }).querySelectorAll("[data-measurement-date]")).toHaveLength(2);
     fireEvent.click(within(rows[0]).getByRole("button", { name: /^History for/ }));
     expect(within(rows[0]).getByRole("table")).toHaveTextContent("1 Nov 2026");
     expect(within(list).queryByText("99")).not.toBeInTheDocument();
@@ -269,7 +309,7 @@ describe("Patient Evidence", () => {
   });
 
   it("filters every result before applying the six-result limit and resets expansion when criteria change", () => {
-    hook.state.measurementResults = Array.from({ length: 8 }, (_, index) => result(`result-${index}`, index === 0 ? "parent-a" : `reporter-${index}`, `2026-12-${String(index + 1).padStart(2, "0")}`, index));
+    hook.state.measurementResults = Array.from({ length: 8 }, (_, index) => result(`result-${index}`, index === 0 ? "parent-a" : `reporter-${index}`, `2026-12-${String(index + 1).padStart(2, "0")}`, index, String(index + 1)));
     render(<PatientEvidencePanel {...props} />);
     expect(screen.getByRole("status")).toHaveTextContent("Showing 6 of 8 results");
     const person = screen.getByRole("combobox", { name: "Person reporting" });
@@ -390,21 +430,17 @@ describe("Patient Evidence", () => {
     expect(screen.getByRole("heading", { name: "Interface request second" })).toBeInTheDocument();
   });
 
-  it("maps the previous history destination into Results without the removed history and import section", () => {
-    hook.state.measurementRequests = [request("open", "ad_hoc")];
-    render(<PatientEvidencePanel {...props} section="history" />);
-    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+  it("maps the former history destination to Results without a duplicate timeline", () => {
+    hook.state.measurementResults = [result("history-result", "parent-a", "2026-12-02", 1)];
+    const onSectionChange = vi.fn();
+    render(<PatientEvidencePanel {...props} section="history" onSectionChange={onSectionChange} />);
+    expect(onSectionChange).toHaveBeenCalledWith("results");
     expect(screen.queryByRole("tab", { name: "History and imports" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("dialog", { name: "Questionnaires" })).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Latest results" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Latest results" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Measurement history" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Historical evidence" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("region", { name: "Questionnaire requests" })).not.toBeInTheDocument();
-    expect(screen.queryByText("Interface request open")).not.toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Estimated completion time" })).not.toBeInTheDocument();
-    expect(screen.queryByText("Submission history and imports")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Preview Evidence Package", hidden: true })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Authorise import" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^History for/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Import evidence" })).not.toBeInTheDocument();
     expect(hook.importEvidencePackage).not.toHaveBeenCalled();
   });
 
@@ -425,7 +461,7 @@ describe("Patient Evidence", () => {
     const history = screen.getByRole("list", { name: "Measurement history" });
     const [imported, collected] = within(history).getAllByRole("listitem");
     expect(within(imported).getByText("teacher", { exact: true })).toBeVisible();
-    expect(imported.querySelector("time")).toHaveAttribute("datetime", "2026-11-01");
+    expect(imported.querySelector("time")).toHaveAttribute("datetime", "2026-10-31");
     expect(within(imported).getByText("Source: Historical import")).toBeVisible();
     expect(within(imported).getByText("Record reference: timeline-import")).toBeVisible();
     expect(imported).toHaveTextContent("Measured at source on 31 Oct 2026");
@@ -471,36 +507,71 @@ describe("Patient Evidence", () => {
     hook.state.measurementResults = [result("old", "parent-a", "2026-11-01", 1), result("latest", "parent-a", "2026-12-02", 0), result("other-rater", "parent-b", "2026-12-01", 7)];
     const onSectionChange = vi.fn();
     render(<PatientEvidencePanel {...props} onSectionChange={onSectionChange} />);
-    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    expect(screen.queryByRole("tablist", { name: "Evidence views" })).not.toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Measurement history", hidden: true })).not.toBeInTheDocument();
     expect(screen.queryByText("Submission history and imports")).not.toBeInTheDocument();
-    const latest = within(screen.getByRole("list", { name: "Latest measurement results" })).getAllByRole("listitem")[0];
+    const latest = within(screen.getByRole("list", { name: "Latest measurement results" })).getAllByRole("article")[0];
     fireEvent.click(within(latest).getByRole("button", { name: /^History for/ }));
     const responses = within(latest).getByRole("button", { name: /View responses.*1 Nov 2026/ });
     responses.focus(); fireEvent.click(responses);
     expect(screen.queryByRole("dialog", { name: "Questionnaires" })).not.toBeInTheDocument();
-    const dialog = screen.getByRole("dialog", { name: "Original submission" });
-    const entries = within(within(dialog).getByRole("list", { name: "Measurement history" })).getAllByRole("listitem");
-    expect(entries).toHaveLength(1);
-    expect(entries[0]).toHaveTextContent("1 Nov 2026");
-    expect(entries[0]).toHaveTextContent("Caregiver A");
-    expect(entries[0]).toHaveTextContent("1.00");
-    expect(entries[0]).not.toHaveTextContent("7.00");
+    const dialog = screen.getByRole("dialog", { name: "Original responses" });
+    const submission = within(dialog).getByRole("article");
+    expect(submission).toHaveTextContent("1 Nov 2026");
+    expect(submission).toHaveTextContent("Caregiver A");
+    expect(submission).toHaveTextContent("1.00");
+    expect(submission).not.toHaveTextContent("7.00");
+    expect(within(dialog).queryByRole("list", { name: "Measurement history" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Historical evidence" })).not.toBeInTheDocument();
-    expect(within(dialog).getByRole("heading", { name: "Original submission" })).toHaveFocus();
+    expect(within(dialog).getByRole("heading", { name: "Original responses", level: 2 })).toHaveFocus();
     expect(onSectionChange).not.toHaveBeenCalled();
     expect(within(dialog).queryByRole("button", { name: "Show all submissions and imports" })).not.toBeInTheDocument();
-    expect(within(dialog).queryByRole("button", { name: "Preview Evidence Package" })).not.toBeInTheDocument();
+    expect(within(dialog).queryByRole("button", { name: "Preview package" })).not.toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "Close dialog" }));
-    expect(screen.queryByRole("dialog", { name: "Original submission" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Original responses" })).not.toBeInTheDocument();
     expect(responses).toHaveFocus();
     expect(within(latest).getByRole("table")).toBeVisible();
+  });
+
+  it("opens only the selected domain from History and restores the whole source only on request", () => {
+    hook.state.instrumentDefinitions = [{ key: "interface_fixture", version: "1", displayName: "Interface questionnaire", definition: {
+      key: "interface_fixture", version: "1", displayName: "Interface questionnaire",
+      domains: [{ key: "interface_field", label: "Activity" }, { key: "other_interface_field", label: "Attention" }],
+      items: [{ key: "activity-item", domainKey: "interface_field", prompt: "Recorded activity response" }, { key: "attention-item", domainKey: "other_interface_field", prompt: "Recorded attention response" }],
+      scoring: { key: "interface_fixture", version: "1", method: "domain_mean", decimals: 2 },
+    } }];
+    hook.state.measurementResults = [{ ...result("two-domains", "parent-a", "2026-12-02", 2), values: { interface_field: 2, other_interface_field: 0 } }];
+    hook.state.measurementSessions = [{ id: "session-two-domains", patientId, responses: [{ itemKey: "activity-item", state: "answered", rawValue: 2 }, { itemKey: "attention-item", state: "answered", rawValue: 0 }] }];
+    render(<PatientEvidencePanel {...props} />);
+    fireEvent.click(screen.getByRole("button", { name: "History for Activity, Caregiver A" }));
+    const activity = screen.getByRole("button", { name: /View responses.*Activity.*Caregiver A/ });
+    activity.focus(); fireEvent.click(activity);
+    const dialog = screen.getByRole("dialog", { name: "Original responses" });
+    const scores = within(dialog).getByRole("region", { name: "Recorded scores" });
+    expect(scores).toHaveTextContent("2.00");
+    expect(scores).not.toHaveTextContent("0.00");
+    expect(within(dialog).getByText("Recorded activity response")).toBeVisible();
+    expect(within(dialog).queryByText("Recorded attention response")).not.toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole("button", { name: "View full submission" }));
+    expect(scores).toHaveTextContent("0.00");
+    expect(within(dialog).getByRole("group", { name: "Attention responses" })).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close dialog" }));
+    expect(activity).toHaveFocus();
+
+    fireEvent.click(screen.getByRole("button", { name: "History for Attention, Caregiver A" }));
+    fireEvent.click(screen.getByRole("button", { name: /View responses.*Attention.*Caregiver A/ }));
+    const next = screen.getByRole("dialog", { name: "Original responses" });
+    expect(within(next).getByRole("region", { name: "Recorded scores" })).toHaveTextContent("0.00");
+    expect(within(next).getByRole("region", { name: "Recorded scores" })).not.toHaveTextContent("2.00");
+    expect(within(next).getByText("Recorded attention response")).toBeVisible();
+    expect(within(next).queryByText("Recorded activity response")).not.toBeInTheDocument();
   });
 
   it("opens History and Source independently while keeping the trajectory visible", () => {
     hook.state.measurementResults = [result("older", "parent-a", "2026-11-01", 1), result("current", "parent-a", "2026-12-02", 0)];
     render(<PatientEvidencePanel {...props} />);
-    const row = within(screen.getByRole("list", { name: "Latest measurement results" })).getAllByRole("listitem")[0];
+    const group = within(screen.getByRole("list", { name: "Latest measurement results" })).getAllByRole("listitem")[0];
+    const row = within(group).getByRole("article");
     const history = within(row).getByRole("button", { name: /^History for/ });
     const source = within(row).getByRole("button", { name: /^Source for/ });
     expect(history).toHaveAttribute("aria-expanded", "false");
@@ -515,22 +586,22 @@ describe("Patient Evidence", () => {
     fireEvent.click(history);
     expect(within(row).queryByRole("table")).not.toBeInTheDocument();
     expect(within(row).getByRole("region", { name: /^Source for/ })).toBeVisible();
-    expect(within(row).getByRole("img")).toBeVisible();
+    expect(within(group).getByRole("img", { name: /trajectories/ })).toBeVisible();
   });
 
   it("uses real date spacing and never invents a line for a single observation", () => {
     hook.state.measurementResults = [result("day1", "parent-a", "2026-12-01", 0), result("day2", "parent-a", "2026-12-02", 1), result("day11", "parent-a", "2026-12-11", 2), result("single", "parent-b", "2026-12-01", 7)];
     render(<PatientEvidencePanel {...props} />);
-    const rows = within(screen.getByRole("list", { name: "Latest measurement results" })).getAllByRole("listitem");
-    const chart = within(rows[0]).getByRole("img");
-    const points = chart.querySelectorAll("circle");
+    const row = within(screen.getByRole("list", { name: "Latest measurement results" })).getAllByRole("listitem")[0];
+    const chart = within(row).getByRole("img", { name: /trajectories/ });
+    const firstRater = chart.querySelector('[data-rater-series$="parent-a"]')!;
+    const points = firstRater.querySelectorAll("circle");
     expect(points).toHaveLength(3);
     const x = Array.from(points).map((point) => Number.parseFloat(point.getAttribute("cx")!));
     expect((x[1] - x[0]) / (x[2] - x[0])).toBeCloseTo(0.1);
-    const single = within(rows[1]).getByRole("img", { name: /1 observation/ });
-    expect(within(rows[1]).getByText("One observation")).toBeVisible();
-    expect(single.querySelectorAll("circle")).toHaveLength(1);
-    expect(single.querySelectorAll('line[stroke="var(--color-primary)"]')).toHaveLength(0);
+    const single = chart.querySelector('[data-rater-series$="parent-b"]')!;
+    expect(single.querySelectorAll("[data-measurement-date]")).toHaveLength(1);
+    expect(single.querySelector("[data-rater-line]")).toBeNull();
   });
 
   it("keeps a missing or another patient's submission from falling back to unrelated history", () => {
@@ -539,7 +610,7 @@ describe("Patient Evidence", () => {
     expect(screen.getByText("This submission is no longer available.")).toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Measurement history" })).not.toBeInTheDocument();
     expect(screen.queryByText("99")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Preview Evidence Package" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Preview package" })).not.toBeInTheDocument();
   });
 
   it("preserves the combined MeasurementPanel default for other callers", () => {

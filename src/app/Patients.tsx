@@ -29,9 +29,9 @@ export function Patients({ onOpenPatient, view, onViewChange }: { onOpenPatient(
       {showForm ? <AddPatientModal onClose={() => setShowForm(false)} returnFocusRef={addPatientTrigger} /> : null}
 
       <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
-        <label className="text-sm font-semibold text-heading">Search clients<Input className="mt-2 font-normal" type="search" placeholder="Search by name" value={listView.query} onChange={(event) => updateView({ query: event.target.value })} /></label>
-        <label className="text-sm font-semibold text-heading">Show<Select className="mt-2 block min-h-11 w-full rounded-xl border border-field bg-surface px-3 font-normal" value={listView.filter} onChange={(event) => updateView({ filter: event.target.value as ClientListView["filter"] })}><option value="all">All clients</option><option value="open">Open requests</option></Select></label>
-        <label className="text-sm font-semibold text-heading">Sort by<Select className="mt-2 block min-h-11 w-full rounded-xl border border-field bg-surface px-3 font-normal" value={listView.sort} onChange={(event) => updateView({ sort: event.target.value as ClientListView["sort"] })}><option value="name">Name</option><option value="review">Next review</option></Select></label>
+        <label className="text-sm font-semibold text-heading">Search clients<Input className="mt-2" type="search" placeholder="Search by name" value={listView.query} onChange={(event) => updateView({ query: event.target.value })} /></label>
+        <label className="text-sm font-semibold text-heading">Show<Select className="mt-2 block" value={listView.filter} onChange={(event) => updateView({ filter: event.target.value as ClientListView["filter"] })}><option value="all">All clients</option><option value="open">Open requests</option></Select></label>
+        <label className="text-sm font-semibold text-heading">Sort by<Select className="mt-2 block" value={listView.sort} onChange={(event) => updateView({ sort: event.target.value as ClientListView["sort"] })}><option value="name">Name</option><option value="review">Next review</option></Select></label>
       </div>
       <p role="status" className="mt-5 text-sm text-text-secondary">{filtered.length} of {patients.length} clients</p>
       <DividerList className="mt-3  border-y border-divider">

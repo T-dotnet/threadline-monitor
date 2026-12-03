@@ -19,7 +19,7 @@ const variants: Record<Variant, string> = {
 
 function controlClassName(variant: Variant, fullWidth: boolean, className?: string) {
   return cn(
-    "inline-flex min-h-11 min-w-0 max-w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold whitespace-normal transition-colors disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:shrink-0",
+    "inline-flex min-h-11 min-w-0 max-w-full items-center justify-center gap-field rounded-control px-4 py-2 text-sm font-semibold whitespace-normal transition-colors disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:shrink-0",
     variants[variant], fullWidth && "w-full", className,
   );
 }

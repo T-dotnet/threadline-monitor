@@ -25,7 +25,7 @@ export function makeStoryState(empty = false, familyActivity = false, sharingAct
   };
   state.contextualExplanations.push({
     key: "storybook-layout", title: "Source transparency preview", featureKey: "storybook-layout",
-    rationale: "This synthetic example demonstrates how source details appear on request.",
+    rationale: "This preview demonstrates how source details appear on request.",
     plainLanguageRationale: "This is a layout example using synthetic content.",
     referenceIds: [], audiences: ["clinician", "family"], version: 1, reviewStatus: "draft",
     provenance: { source: "Storybook layout fixture" }, useCaseId: null,

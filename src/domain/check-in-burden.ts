@@ -1,5 +1,5 @@
 import { isOpenRequest } from "./collection";
-import type { DemoState } from "./model";
+import type { DemoState, MeasurementRequest } from "./model";
 
 export type CheckInRespondent = "parent" | "child";
 
@@ -69,8 +69,8 @@ export function formatExpectedTime(seconds: number): string {
 }
 
 /** The same recorded workload powers the questionnaire summary and its breakdown. */
-export function outstandingCheckInWorkload(state: Pick<DemoState, "measurementRequests" | "sleepLayerActivations">, patientId: string) {
-  const openRequests = state.measurementRequests.filter((item) => item.patientId === patientId && item.status !== "draft" && isOpenRequest(item));
+export function outstandingCheckInWorkload(state: Pick<DemoState, "measurementRequests" | "sleepLayerActivations">, patientId: string, respondent?: MeasurementRequest["respondent"]) {
+  const openRequests = state.measurementRequests.filter((item) => item.patientId === patientId && (!respondent || item.respondent === respondent) && item.status !== "draft" && isOpenRequest(item));
   const activeDiary = state.sleepLayerActivations.some((item) => item.patientId === patientId && item.layerKey === "seven_night_diary" && item.status === "active");
   return { openRequests, activeDiary, expectedSeconds: openRequests.length * 180 + (activeDiary ? 60 : 0) };
 }

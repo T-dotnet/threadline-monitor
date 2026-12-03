@@ -1,24 +1,41 @@
-import { Upload } from "lucide-react";
-import { useRef, useState } from "react";
+import { ArrowRight, ClipboardList, FileText } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
 import { syntheticNavigatorEvidencePackage, syntheticSnap5Exchange } from "../data/import-fixtures";
 import { Button } from "../ui/button";
 import { FormActions, FormIntro } from "../ui/form";
-import { Section } from "../ui/section";
+import { LabelValue, LabelValueList } from "../ui/label-value";
+import { FeedbackNotice } from "../ui/save-feedback";
+import { DividerList, Section, SectionHeading } from "../ui/section";
 import { useDemo } from "./use-demo";
+
+type ImportKind = "evidence" | "measurement";
+const sources = [
+  { kind: "measurement", title: "SNAP-5 ecosystem", description: "A synthetic measurement with original responses, source dates and instrument version.", action: "Preview measurement", icon: ClipboardList },
+  { kind: "evidence", title: "Evidence Package", description: "A synthetic Navigator package with background, separate perspectives and historical evidence.", action: "Preview package", icon: FileText },
+] as const;
 
 export function EvidenceImportActions({ patientId, onBusyChange, onSaved }: {
   patientId: string; onBusyChange?(busy: boolean): void; onSaved?(message: string): void;
 }) {
   const demo = useDemo();
-  const [preview, setPreview] = useState<"evidence" | "measurement" | null>(null);
+  const [preview, setPreview] = useState<ImportKind | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const saving = useRef(false);
+  const id = useId();
+  const selectedSource = useRef<ImportKind | null>(null);
+  const sourceTriggers = useRef<Partial<Record<ImportKind, HTMLButtonElement | null>>>({});
+
+  useEffect(() => {
+    if (preview) document.getElementById(`${id}-preview`)?.focus();
+    else if (selectedSource.current) sourceTriggers.current[selectedSource.current]?.focus();
+  }, [id, preview]);
 
   if (demo.user?.role !== "clinician") return null;
 
-  function choose(kind: "evidence" | "measurement") {
+  function choose(kind: ImportKind) {
+    selectedSource.current = kind;
     setPreview(kind); setError(""); setNotice("");
   }
 
@@ -39,24 +56,31 @@ export function EvidenceImportActions({ patientId, onBusyChange, onSaved }: {
     if (message) onSaved?.(message);
   }
 
+  const source = preview === "evidence" ? syntheticNavigatorEvidencePackage : syntheticSnap5Exchange;
   return <div className="space-y-5">
     <FormIntro>Import existing measurements or an evidence package. Review the source before adding it to this record.</FormIntro>
-    {notice ? <p role="status" className="rounded-xl bg-info-light p-4 text-sm text-info">{notice}</p> : null}
-    {preview ? <Section className="space-y-4 pt-4">
-      <div><p className="text-sm font-semibold text-text-secondary">Import preview</p><h3 className="mt-2 text-lg font-semibold text-heading">{preview === "evidence" ? "Synthetic Navigator Evidence Package" : "Synthetic snap5.org ecosystem measurement"}</h3></div>
-      <p className="text-sm leading-6 text-text-secondary">{preview === "evidence" ? "The original package, source dates and separate perspectives will be retained. Candidate goals remain unconfirmed evidence for clinician review." : "The original instrument version, responses, person reporting and source dates will be retained. This synthetic example uses the interim SWAN definition."}</p>
+    <FeedbackNotice tone="success">{notice}</FeedbackNotice>
+    {preview ? <Section className="space-y-5 pt-5">
+      <SectionHeading id={`${id}-preview`} level={3} tabIndex={-1}>{preview === "evidence" ? "Synthetic Navigator Evidence Package" : "Synthetic snap5.org ecosystem measurement"}</SectionHeading>
+      <LabelValueList collapse={false}>
+        <LabelValue label="Client">{demo.state.patients.find((patient) => patient.id === patientId)?.givenName ?? patientId}</LabelValue>
+        <LabelValue label="Source">{preview === "evidence" ? "Threadline Navigator (synthetic)" : "SNAP-5 ecosystem (synthetic)"}</LabelValue>
+        <LabelValue label="Source version">{source.sourceVersion}</LabelValue>
+        <LabelValue label="Exported">{new Date(source.exportedAt).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}</LabelValue>
+      </LabelValueList>
+      <p className="text-sm leading-6 text-text-secondary">{preview === "evidence" ? "The original package, source dates and separate perspectives will be retained. Candidate goals remain unconfirmed evidence for clinician review." : "The original instrument version, responses, person reporting and source dates will be retained. This preview uses the interim SWAN definition."}</p>
       <p className="text-sm leading-6 text-text-secondary">The import checks the patient match, transfer authorisation and checksum before saving. Importing the same source version again keeps the existing record.</p>
-      {error ? <p role="alert" className="rounded-xl bg-error-light p-3 text-sm text-error">{error}</p> : null}
+      <FeedbackNotice tone="error">{error}</FeedbackNotice>
       <FormActions>
         <Button disabled={busy} onClick={() => void runImport()}>{busy ? "Importing..." : "Authorise import"}</Button>
         <Button variant="ghost" disabled={busy} onClick={() => { setPreview(null); setError(""); }}>Cancel</Button>
       </FormActions>
-    </Section> : <div className="space-y-4">
-      <p className="text-sm leading-6 text-text-secondary">Choose a synthetic source to preview.</p>
-      <FormActions>
-        <Button onClick={() => choose("measurement")}><Upload className="size-4" aria-hidden="true" />Import from SNAP-5 ecosystem</Button>
-        <Button variant="secondary" onClick={() => choose("evidence")}>Preview Evidence Package</Button>
-      </FormActions>
-    </div>}
+    </Section> : <DividerList role="list" aria-label="Import sources" className="border-t border-divider">
+      {sources.map(({ kind, title, description, action, icon: Icon }) => <div key={kind} role="listitem" className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-4 py-5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4">
+        <Icon className="mt-0.5 size-5 text-primary" aria-hidden="true" />
+        <div className="min-w-0"><SectionHeading id={`${id}-${kind}`} level={3}>{title}</SectionHeading><p className="mt-1 max-w-prose text-sm leading-6 text-text-secondary">{description}</p></div>
+        <Button ref={(element) => { sourceTriggers.current[kind] = element; }} variant="secondary" aria-describedby={`${id}-${kind}`} className="col-start-2 justify-self-start sm:col-start-3 sm:self-center" onClick={() => choose(kind)}>{action}<ArrowRight className="size-4" aria-hidden="true" /></Button>
+      </div>)}
+    </DividerList>}
   </div>;
 }

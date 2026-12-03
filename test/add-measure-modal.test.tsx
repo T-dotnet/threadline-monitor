@@ -46,9 +46,12 @@ describe("Client header collect-evidence modal", () => {
     expect(importTab).toHaveAttribute("aria-selected", "true");
     expect(importTab).toHaveFocus();
     expect(within(dialog).getByRole("tabpanel", { name: "Import evidence" })).toBeVisible();
-    fireEvent.click(within(dialog).getByRole("button", { name: "Preview Evidence Package" }));
-    expect(within(dialog).getByRole("heading", { name: "Synthetic Navigator Evidence Package" })).toBeVisible();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Preview package" }));
+    expect(within(dialog).getByRole("heading", { name: "Synthetic Navigator Evidence Package" })).toHaveFocus();
+    expect(within(dialog).getByText("Threadline Navigator (synthetic)")).toBeVisible();
+    expect(within(dialog).getByText("26 Nov 2026")).toBeVisible();
     fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    expect(within(dialog).getByRole("button", { name: "Preview package" })).toHaveFocus();
     fireEvent.click(requestTab);
     expect(within(dialog).getByRole("combobox", { name: "Request type" })).toHaveValue("ad_hoc");
     expect(within(dialog).getByRole("combobox", { name: "Person reporting" })).toHaveValue("teacher");
@@ -58,8 +61,8 @@ describe("Client header collect-evidence modal", () => {
   });
 
   it.each([
-    ["Preview Evidence Package", "importEvidencePackage", "Evidence Package imported"],
-    ["Import from SNAP-5 ecosystem", "importMeasurement", "Historical measurement imported"],
+    ["Preview package", "importEvidencePackage", "Evidence Package imported"],
+    ["Preview measurement", "importMeasurement", "Historical measurement imported"],
   ])("previews %s and imports into the selected client only after authorisation", async (source, method, success) => {
     const { trigger, dialog } = open();
     fireEvent.click(within(dialog).getByRole("tab", { name: "Import evidence" }));
@@ -80,7 +83,7 @@ describe("Client header collect-evidence modal", () => {
     hook.importMeasurement.mockImplementationOnce(() => new Promise((_resolve, rejectImport) => { reject = rejectImport; }));
     const { dialog } = open();
     fireEvent.click(within(dialog).getByRole("tab", { name: "Import evidence" }));
-    fireEvent.click(within(dialog).getByRole("button", { name: "Import from SNAP-5 ecosystem" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Preview measurement" }));
     fireEvent.click(within(dialog).getByRole("button", { name: "Authorise import" }));
     expect(dialog).toHaveAttribute("aria-busy", "true");
     expect(within(dialog).getByRole("tab", { name: "Request measure" })).toBeDisabled();
@@ -103,8 +106,8 @@ describe("Client header collect-evidence modal", () => {
     hook.state.instrumentDefinitions = [];
     const { dialog } = open();
     fireEvent.click(within(dialog).getByRole("tab", { name: "Import evidence" }));
-    expect(within(dialog).getByRole("button", { name: "Preview Evidence Package" })).toBeEnabled();
-    expect(within(dialog).getByRole("button", { name: "Import from SNAP-5 ecosystem" })).toBeEnabled();
+    expect(within(dialog).getByRole("button", { name: "Preview package" })).toBeEnabled();
+    expect(within(dialog).getByRole("button", { name: "Preview measurement" })).toBeEnabled();
   });
   it("keeps the three header actions available across every client section", () => {
     const { container } = render(<ThreadlinePatientWorkspace patientId={patientId} initialPanel="evidence" onBack={vi.fn()} />);
