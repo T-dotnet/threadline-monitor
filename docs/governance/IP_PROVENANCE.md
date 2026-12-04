@@ -503,3 +503,11 @@ Existing Navigator and SNAP-5 communication credentials, webhooks, code and infr
 | Local UX examples and captures | New explicitly synthetic in-memory QA fixtures using existing Monitor contracts and the unchanged authorised synthetic instrument definition and score function | Ignored local harness and review evidence only. No curated hosted record, real patient information, credentials, environment values or restricted content enters Git. The examples are not clinically approved and do not establish backend persistence. |
 | Phase 0 and draft coverage records | Canonical Review v5 source `1a01761b1473b67af1eb08d7fce609b4a707a883`, bounded live observations and local source/component checks | New review documentation preserving evidence limits. Historical benchmark classifications, expert-freeze records and release authority are unchanged. |
 
+
+## Family workspace design, 4 December 2026
+
+The product owner explicitly requested using `https://github.com/T-dotnet/threadline_nav_5.4a` and `https://threadline-nav-5-4a.vercel.app/understanding` to create Monitor's family section. Reference source commit: `1c04a266cac7420efe004f7c26e033d56ef6f73f`.
+
+Independent Monitor implementation adapts the sidebar, child-switcher layout, typography scale, quote composition, watercolor card treatment and green palette. Three decorative watercolor assets are copied from `src/assets/images/optimized/abstract-classroom-support-900.jpg`, `src/assets/images/IMG_2947.jpeg` and `src/assets/images/IMG_2912.jpeg` at that commit. Inter 300/500 and its SIL Open Font License are copied from `docs/fonts/`. Existing licensed Fraunces remains in use. No Navigator instrument wording, scoring, patient records, inferred clinical conclusions or evidence-strength claims are copied.
+
+The family picture uses only the selected child's parent contributions and current, approved, deliberately shared family summaries. Existing clinical methods and access controls remain authoritative. The new family subroutes present existing goals and shared reviews; no new clinical inputs or external integrations are introduced.

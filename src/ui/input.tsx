@@ -13,7 +13,7 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
 Input.displayName = "Input";
 
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(
-  ({ className, ...props }, ref) => <select ref={ref} className={cn("min-h-11 w-full min-w-0 max-w-full rounded-control border border-field bg-surface px-3 py-2.5 text-sm font-normal text-text-primary disabled:opacity-60", className)} {...props} />,
+  ({ className, ...props }, ref) => <select ref={ref} className={cn("min-h-11 w-full min-w-0 max-w-full rounded-control border border-field bg-surface px-3 py-2.5 text-sm font-normal text-text-primary disabled:cursor-not-allowed disabled:opacity-60", !props.multiple && (props.size ?? 1) <= 1 && "select-dropdown", className)} {...props} />,
 );
 Select.displayName = "Select";
 

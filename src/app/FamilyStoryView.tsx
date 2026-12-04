@@ -1,5 +1,6 @@
 import { BookOpen, Download, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { familySharedReports } from "../domain/family-understanding";
 import type { ReviewReport } from "../domain/model";
 import { displayDate } from "../domain/longitudinal";
 import { downloadReviewPdf } from "../domain/review";
@@ -59,9 +60,7 @@ export function FamilyStoryView({ patientId, summaryId, onAddNote }: { patientId
 export function FamilySharedSummaries({ patientId, openId }: { patientId: string; openId: string | null }) {
   const { state } = useDemo();
   const selected = useRef<HTMLDetailsElement>(null);
-  const reports = state.reviewReports.filter((item) => item.patientId === patientId && item.audience === "family" && item.status === "approved" && item.sharingStatus === "shared" && !item.revokedAt)
-    .filter((item, _, all) => !all.some((newer) => newer.supersedesId === item.id))
-    .sort((a, b) => String(b.sharedAt).localeCompare(String(a.sharedAt)));
+  const reports = familySharedReports(state, patientId);
   useEffect(() => {
     if (openId && reports.some((item) => item.id === openId) && selected.current) {
       selected.current.open = true;

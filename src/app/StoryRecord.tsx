@@ -74,7 +74,7 @@ export function ClinicianNowChapter({ patientId, onOpenEvidence, onStartReview }
   </div>;
 }
 
-export function CurrentStoryChapter({ patientId, emptyAction }: { patientId: string; emptyAction?: ReactNode }) {
+export function CurrentStoryChapter({ patientId, emptyAction, activityLabel }: { patientId: string; emptyAction?: ReactNode; activityLabel?: ReactNode }) {
   const { state } = useDemo();
   const [kind, setKind] = useState("all");
   const [query, setQuery] = useState("");
@@ -90,7 +90,7 @@ export function CurrentStoryChapter({ patientId, emptyAction }: { patientId: str
   function clearFilters() { setKind("all"); setQuery(""); search.current?.focus(); }
 
   return <section aria-labelledby="current-story-heading" className="min-w-0">
-    <header><div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-2"><h2 id="current-story-heading" className="font-serif text-2xl text-heading">Current chapter</h2>{developments.length ? <Button ref={contributorsTrigger} variant="ghost" className="px-0 py-0 hover:bg-transparent" aria-haspopup="dialog" onClick={() => setContributorsOpen(true)}><Badge tone="info">{contributors.count ? <>{contributors.count}{contributors.hasUnattributed ? " identified" : ""} contributor{contributors.count === 1 ? "" : "s"}</> : "Contributors"}</Badge></Button> : null}</div><p className="mt-2 text-sm text-text-secondary">Since {displayDate(since)}. Contributions keep their dates and sources.</p></header>
+    <header><div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-2"><h2 id="current-story-heading" className="font-serif text-2xl text-heading">Current chapter</h2>{activityLabel}{developments.length ? <Button ref={contributorsTrigger} variant="ghost" className="px-0 py-0 hover:bg-transparent" aria-haspopup="dialog" onClick={() => setContributorsOpen(true)}><Badge tone="success">{contributors.count ? <>{contributors.count}{contributors.hasUnattributed ? " identified" : ""} contributor{contributors.count === 1 ? "" : "s"}</> : "Contributors"}</Badge></Button> : null}</div><p className="mt-2 text-sm text-text-secondary">Since {displayDate(since)}. Contributions keep their dates and sources.</p></header>
     {developments.length ? <>
       <RecordListControls>
         <RecordFilterField label="Browse story contributions" value={kind} onChange={setKind} options={[{ value: "all", label: "All contributions" }, ...Object.entries(developmentKinds).map(([value, label]) => ({ value, label }))]} />

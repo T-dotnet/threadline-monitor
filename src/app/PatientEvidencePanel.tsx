@@ -1,7 +1,7 @@
 import { LabelValue, LabelValueList } from "../ui/label-value";
 import { EmptyState, SectionHeading } from "../ui/section";
 import { ChevronRight, ClipboardList, Search } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { outstandingCheckInWorkload } from "../domain/check-in-burden";
 import { displayDate, measurementDomainLabel, measurementSeries, type MeasurementSeries } from "../domain/longitudinal";
 import { instrumentName, roleName, scoreMethodName, formatMeasurementValue } from "../domain/presentation";
@@ -24,8 +24,9 @@ type MeasurementGroupEntry = { kind: "group"; key: string; date: string; series:
 type ResultEntry = MeasurementGroupEntry | EvidenceHistoryEntryModel;
 type ViewResponses = (resultId: string, trigger: HTMLButtonElement, domainKey?: string) => void;
 
-export function PatientEvidencePanel({ patientId, section, onSectionChange }: {
+export function PatientEvidencePanel({ patientId, section, onSectionChange, activityLabel }: {
   patientId: string;
+  activityLabel?: ReactNode;
   section?: EvidenceSection; onSectionChange?(section: EvidenceSection): void;
 }) {
   const { state, user } = useDemo();
@@ -98,6 +99,7 @@ export function PatientEvidencePanel({ patientId, section, onSectionChange }: {
     <header className="mb-5 min-w-0">
       <div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-2 text-sm font-normal leading-6">
         <SectionHeading>Evidence</SectionHeading>
+        {activityLabel}
         <Button ref={questionnairesTrigger} variant="ghost" className="px-0 py-0 hover:bg-transparent" aria-haspopup="dialog" onClick={openQuestionnaires}><Badge tone={outstanding ? "warning" : "neutral"}>{outstanding ? `${outstanding} outstanding evidence collection${outstanding === 1 ? "" : "s"}` : "Evidence collections"}</Badge></Button>
       </div>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-text-secondary">Results and questionnaires, with each person's perspective kept separate.</p>

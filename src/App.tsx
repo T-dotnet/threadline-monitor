@@ -34,13 +34,13 @@ export default function App() {
   const visiblePatientId = identityChanged ? null : location.patientId;
   const settingsSection = (location.settingsSection === "practice" && user?.role !== "clinician") || (location.settingsSection === "connections" && user?.role === "clinician") ? "account" : location.settingsSection;
   const permittedLocation: AppLocation = user?.role === "family"
-    ? { ...location, settingsSection, page: location.page === "patients" ? "home" : location.page, family: true, reviewOpen: false, panel: ["story", "evidence", "sharing"].includes(location.panel) ? location.panel : "story" }
+    ? { ...location, settingsSection, page: location.page === "patients" ? "home" : location.page, family: true, reviewOpen: false, panel: ["story", "evidence", "sharing"].includes(location.panel) || (location.family && (location.panel === "overview" || Boolean(location.familyView))) ? location.panel : "story" }
     : { ...location, settingsSection, family: false, page: location.patientId ? "patients" : location.page };
   useEffect(() => {
     if (!loading && user && !identityChanged && locationHref(permittedLocation) !== locationHref(location)) go(permittedLocation, true);
   }, [loading, user, identityChanged, location, go]);
   useEffect(() => {
-    const section = permittedLocation.reviewOpen ? "Review" : permittedLocation.panel === "reports" ? "Reviews" : permittedLocation.panel[0].toUpperCase() + permittedLocation.panel.slice(1);
+    const section = user?.role === "family" && permittedLocation.familyView ? permittedLocation.familyView[0].toUpperCase() + permittedLocation.familyView.slice(1) : permittedLocation.reviewOpen ? "Review" : permittedLocation.panel === "reports" ? "Reviews" : permittedLocation.panel[0].toUpperCase() + permittedLocation.panel.slice(1);
     if (loading) document.title = "Threadline";
     else if (!user) document.title = "Threadline · Sign in";
     else if (user.role === "admin") document.title = "Threadline · Administration";
@@ -73,7 +73,7 @@ export default function App() {
   const accessible = !visiblePatientId || store.accessiblePatients(state, user).some((patient) => patient.id === visiblePatientId);
   const familyArea = featureFlags.threadChapters && user.role === "family";
   return <PolicyAcceptanceGate role={user.role}>
-    <EvidenceNavigationProvider onOpen={openEvidence}><Shell page={permittedLocation.page} onNavigate={navigate}><Suspense fallback={<LoadingView />}>
+    <EvidenceNavigationProvider onOpen={openEvidence}><Shell page={permittedLocation.page} onNavigate={navigate} location={permittedLocation} onLocationChange={go}><Suspense fallback={<LoadingView />}>
       {visiblePatientId && accessible && !familyArea ? <PatientWorkspace key={visiblePatientId} patientId={visiblePatientId} initialPanel={permittedLocation.panel === "evidence" ? "evidence" : "story"} location={permittedLocation} onLocationChange={(next) => go({ ...permittedLocation, ...next })} onBack={() => navigate(user.role === "clinician" ? "patients" : "home")} /> : null}
       {!accessible ? <PageContainer><h1 className="font-serif text-3xl text-heading">This record is unavailable</h1><p className="mt-3 text-text-secondary">Return to your available records to continue.</p><Button className="mt-5" onClick={() => navigate(user.role === "clinician" ? "patients" : "home")}>Back to {user.role === "clinician" ? "Clients" : "Home"}</Button></PageContainer> : null}
       {!visiblePatientId && permittedLocation.page === "home" && user.role === "clinician" ? <ClinicianHome onOpenPatient={openPatient} onOpenThread={() => navigate("settings")} /> : null}

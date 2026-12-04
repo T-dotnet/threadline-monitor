@@ -18,3 +18,7 @@ export const CareTeamAndAccess: Story = { render: () => <PagePreview route="#/fa
 export const Settings: Story = { render: () => <PagePreview route="#/settings" /> };
 export const NotificationSettings: Story = { render: () => <PagePreview route="#/settings/notifications" /> };
 export const ConnectedProductSettings: Story = { render: () => <PagePreview route="#/settings/connections" /> };
+
+export const Understanding: Story = { parameters: { familyActivity: true }, render: () => <PagePreview route="#/family/patient-priya/understanding" /> };
+export const Priorities: Story = { render: () => <PagePreview route="#/family/patient-priya/priorities" /> };
+export const Reviews: Story = { parameters: { familyActivity: true }, render: () => <PagePreview route="#/family/patient-priya/reviews" /> };

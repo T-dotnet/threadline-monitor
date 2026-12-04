@@ -27,11 +27,12 @@ export type CareEntry = { type: "record"; kind: CareRecordEntry } | { type: "par
 const recordTopics = careRecordTopics;
 const participationTitles: Record<CareParticipationEntry, string> = { sleep: "Add sleep observation", sleep_diary: "Add diary night", sleep_activation: "Set up a sleep diary", child_settings: "Child participation settings", child_contribution: "Add child's contribution" };
 
-export function CareWorkspace({ patientId, section = "records", onNavigate, externalEntry, onEntryConsumed, onViewQuestionnaires, onSetupComplete, setupReturnFocusRef, emptyRecordAction }: {
+export function CareWorkspace({ patientId, section = "records", onNavigate, externalEntry, onEntryConsumed, onViewQuestionnaires, onSetupComplete, setupReturnFocusRef, emptyRecordAction, activityLabel }: {
   patientId: string; section?: CareSection; onNavigate(section: CareSection): void;
   externalEntry?: CareEntry | null; onEntryConsumed?(): void; onViewQuestionnaires?(): void; onSetupComplete?(): void;
   setupReturnFocusRef?: RefObject<HTMLButtonElement | null>;
   emptyRecordAction?: ReactNode;
+  activityLabel?: ReactNode;
 }) {
   const { state } = useDemo();
   const [entry, setEntry] = useState<CareEntry | null>(null);
@@ -77,7 +78,7 @@ export function CareWorkspace({ patientId, section = "records", onNavigate, exte
   const diaryContext = state.sleepLayerActivations.some((item) => item.patientId === patientId) || state.sleepDiaryEntries.some((item) => item.patientId === patientId);
 
   return <section aria-label="Care" className="flex min-w-0 flex-col gap-4">
-      <CareEventHistory patientId={patientId} topic={topic} recordFilter={recordFilter} headingRef={careHeading} headerAction={topicAction} emptyAction={emptyAction} onUpdateGoal={(goalId) => open({ type: "goal", kind: "update", goalId })} onGoalStatus={(goalId) => open({ type: "goal", kind: "status", goalId })} onOpenSetup={openSetup} />
+      <CareEventHistory patientId={patientId} topic={topic} activityLabel={activityLabel} recordFilter={recordFilter} headingRef={careHeading} headerAction={topicAction} emptyAction={emptyAction} onUpdateGoal={(goalId) => open({ type: "goal", kind: "update", goalId })} onGoalStatus={(goalId) => open({ type: "goal", kind: "status", goalId })} onOpenSetup={openSetup} />
       {topic === "physical" && physicalContext ? <Disclosure><summary>Monitoring and calculation details</summary><div className="mt-4"><LongitudinalCare patientId={patientId} section="physical" readOnly embedded /></div></Disclosure> : null}
       {topic === "sleep" && diaryContext ? <Disclosure><summary>Sleep diary details</summary><div className="mt-4"><SleepMonitoringPanel patientId={patientId} readOnly embedded /></div></Disclosure> : null}
       {topic === "child" ? <Disclosure><summary>Participation details</summary><div className="mt-4"><ChildParticipationPanel patientId={patientId} readOnly embedded /></div></Disclosure> : null}

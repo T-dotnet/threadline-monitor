@@ -31,6 +31,7 @@ import { ActionMenu } from "../ui/action-menu";
 import { homeLocation, locationHref, type CareSection, type RecordSection, type SharingSection, type WorkspaceLocation } from "./app-navigation";
 import { threadContributions, threadSummary } from "../domain/thread-experience";
 import { useDemo } from "./use-demo";
+import { RecordActivityBadges, useClinicianRecordActivity } from "./record-activity";
 
 type Panel = RecordSection;
 const tabs: { key: Panel; label: string }[] = [
@@ -52,6 +53,7 @@ export function ThreadlinePatientWorkspace({ patientId, initialPanel = "story", 
   const [clientActionsOpen, setClientActionsOpen] = useState(false);
   const clientActionsId = useId();
   const view = location ?? local;
+  const activity = useClinicianRecordActivity(state, patientId, user?.role === "clinician" ? user.id : null, view.panel);
   const navigate = (next: Partial<WorkspaceLocation>) => onLocationChange ? onLocationChange(next) : setLocal((current) => ({ ...current, ...next }));
   if (!user) return null;
   const patient = store.patientForUser(state, patientId);
@@ -101,15 +103,18 @@ export function ThreadlinePatientWorkspace({ patientId, initialPanel = "story", 
         <Button variant="secondary" className="md:hidden" aria-expanded={clientActionsOpen} aria-controls={clientActionsId} onClick={() => setClientActionsOpen((open) => !open)}>Client actions<ChevronDown className="size-4" aria-hidden="true" /></Button>
         <div id={clientActionsId} className={`flex-wrap items-center gap-3 md:mt-0 md:flex ${clientActionsOpen ? "mt-3 flex" : "hidden"}`}>{clientActions}</div>
       </div> : clientActions}
-      navigation={<><SectionNavigation className="mt-5" label="Record section" items={tabs.map((tab) => ({ value: tab.key, label: tab.label, href: href(tab.key) }))} value={view.panel} onChange={selectPanel} compactAt="md" />{view.panel === "overview" && pendingSetup.length > 0 ? <CareSetupNotice pendingItems={pendingSetup} className="lg:hidden" onContinue={() => navigate({ panel: "care", careSection: "setup", reviewOpen: false })} /> : null}</>}
+      navigation={<><SectionNavigation className="mt-5" label="Record section" items={tabs.map((tab) => {
+        const items = tab.key in activity ? activity[tab.key as keyof typeof activity] : [];
+        return { value: tab.key, label: tab.label, href: href(tab.key), badge: <RecordActivityBadges items={items} compact />, description: items.length ? items.map((item) => item.description).join("; ") : undefined, compactLabel: items.length ? `${tab.label} · ${items.map((item) => item.key === "new_completed" ? `${item.count} new` : item.label).join(", ")}` : undefined };
+      })} value={view.panel} onChange={selectPanel} compactAt="md" />{view.panel === "overview" && pendingSetup.length > 0 ? <CareSetupNotice pendingItems={pendingSetup} className="lg:hidden" onContinue={() => navigate({ panel: "care", careSection: "setup", reviewOpen: false })} /> : null}</>}
     />
     <div>
       {view.panel === "overview" ? <Overview patientId={patientId} onOpen={selectPanel} onOpenGoals={() => navigate({ panel: "care", careSection: "goals", reviewOpen: false })} onOpenQuestionnaires={() => navigate({ panel: "evidence", evidenceSection: "requests", reviewOpen: false })} onOpenReviews={() => navigate({ panel: "reports", reviewOpen: false })} onOpenPhysical={() => navigate({ panel: "care", careSection: "physical", reviewOpen: false })} onSetUpMonitoring={() => { navigate({ panel: "care", careSection: "setup", reviewOpen: false }); setCareEntry({ type: "plan" }); }} onReviewParticipation={() => { navigate({ panel: "care", careSection: "setup", reviewOpen: false }); setCareEntry({ type: "participation", kind: "child_settings" }); }} pendingSetup={pendingSetup} setupCompleted={setupCompleted} onAddObservation={() => setRecordKind("observation")} /> : null}
-      {view.panel === "care" ? <CareWorkspace patientId={patientId} onViewQuestionnaires={() => navigate({ panel: "evidence", evidenceSection: "requests", reviewOpen: false })} onSetupComplete={() => { setSetupCompleted(true); navigate({ panel: "overview", careSection: "records", reviewOpen: false }); }} section={view.careSection} onNavigate={(careSection) => navigate({ careSection })} externalEntry={careEntry} onEntryConsumed={() => setCareEntry(null)} setupReturnFocusRef={careSetupTrigger} emptyRecordAction={<ActionMenu label="Add first care record" actions={recordActions} variant="brand" alignToContainer />} /> : null}
-      {view.panel === "evidence" ? <PatientEvidencePanel patientId={patientId} section={view.evidenceSection} onSectionChange={(evidenceSection) => navigate({ evidenceSection })} /> : null}
-      {view.panel === "story" ? <Story patientId={patientId} emptyAction={<ActionMenu label="Add first contribution" actions={recordActions} variant="brand" alignToContainer />} /> : null}
+      {view.panel === "care" ? <CareWorkspace patientId={patientId} activityLabel={<RecordActivityBadges items={activity.care} />} onViewQuestionnaires={() => navigate({ panel: "evidence", evidenceSection: "requests", reviewOpen: false })} onSetupComplete={() => { setSetupCompleted(true); navigate({ panel: "overview", careSection: "records", reviewOpen: false }); }} section={view.careSection} onNavigate={(careSection) => navigate({ careSection })} externalEntry={careEntry} onEntryConsumed={() => setCareEntry(null)} setupReturnFocusRef={careSetupTrigger} emptyRecordAction={<ActionMenu label="Add first care record" actions={recordActions} variant="brand" alignToContainer />} /> : null}
+      {view.panel === "evidence" ? <PatientEvidencePanel patientId={patientId} activityLabel={<RecordActivityBadges items={activity.evidence.filter((item) => item.key === "new_completed")} />} section={view.evidenceSection} onSectionChange={(evidenceSection) => navigate({ evidenceSection })} /> : null}
+      {view.panel === "story" ? <Story patientId={patientId} activityLabel={<RecordActivityBadges items={activity.story} />} emptyAction={<ActionMenu label="Add first contribution" actions={recordActions} variant="brand" alignToContainer />} /> : null}
       {view.panel === "sharing" ? <Sharing patientId={patientId} section={view.sharingSection ?? "messages"} onNavigate={(sharingSection) => navigate({ sharingSection })} /> : null}
-      {view.panel === "reports" ? <ReviewsPanel patientId={patientId} onOpenReview={() => navigate({ panel: "reports", reviewOpen: true })} /> : null}
+      {view.panel === "reports" ? <ReviewsPanel patientId={patientId} activityLabel={<RecordActivityBadges items={activity.reports} />} onOpenReview={() => navigate({ panel: "reports", reviewOpen: true })} /> : null}
     </div>
     {recordKind ? <RecordSheet patientId={patientId} kind={recordKind} onClose={() => setRecordKind(null)} /> : null}
   </PageContainer>;
@@ -134,6 +139,24 @@ function Overview({ patientId, onOpen, onOpenGoals, onOpenQuestionnaires, onOpen
 
   return <div className="space-y-7">
     {setupCompleted && pendingSetup.length === 0 ? <p ref={completionMessage} role="status" tabIndex={-1} className="text-sm font-semibold text-success">Care setup complete.</p> : null}
+    <section aria-label="Care activity" className="border-b border-divider py-5">
+      <LabelValueList columns={3} className="min-w-0">
+        <LabelValue className="min-w-0" label="Now" actions={<>
+          <Button variant="ghost" className="px-0" onClick={onOpenQuestionnaires}>View questionnaires<ChevronRight className="size-4" aria-hidden="true" /></Button>
+          {physical ? <Button variant="ghost" className="px-0" onClick={onOpenPhysical}>View physical health<ChevronRight className="size-4" aria-hidden="true" /></Button> : null}
+        </>}>
+          <p>{requests.length ? `${requests.length} questionnaire${requests.length === 1 ? "" : "s"} open` : "No open questionnaires"}</p>
+          {physical ? <p className="mt-2 text-sm text-warning">Physical check due: {physical.label} · <time dateTime={physical.dueOn}>{displayDate(physical.dueOn)}</time></p> : null}
+        </LabelValue>
+        <LabelValue className="min-w-0 border-t border-divider pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6" label="Next">
+          {next?.displayName ?? "No questionnaire scheduled"}
+          {next ? <p className="mt-1 text-sm leading-6 text-text-secondary">{next.dueDate ? <>Due <time dateTime={next.dueDate}>{displayDate(next.dueDate)}</time></> : next.dueLabel}</p> : null}
+        </LabelValue>
+        <LabelValue className="min-w-0 border-t border-divider pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6" label="Later" actions={<Button variant="ghost" className="px-0" onClick={onOpenReviews}>View reviews<ChevronRight className="size-4" aria-hidden="true" /></Button>}>
+          {nextReview ? <>Review <time dateTime={nextReview}>{displayDate(nextReview)}</time></> : "No review date recorded"}
+        </LabelValue>
+      </LabelValueList>
+    </section>
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       <div className="min-w-0 space-y-7 [&>section:first-child]:border-t-0 [&>section:first-child]:pt-0">
         <GoalExperience patientId={patientId} compact appearance="overview" readOnly allowCreate={false} onViewAll={onOpenGoals} />
@@ -165,25 +188,16 @@ function Overview({ patientId, onOpen, onOpenGoals, onOpenQuestionnaires, onOpen
             </div>
             <OverviewCareSetup patientId={patientId} pendingItems={pendingSetup} onSetUpMonitoring={onSetUpMonitoring} onReviewParticipation={onReviewParticipation} />
           </header>
-          <section aria-label="Care activity" className="mt-6 border-t border-divider pt-6">
-            <SectionHeading level={3} variant="section" className="mb-4">Coming up</SectionHeading>
-            {physical ? <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm"><p className="font-semibold text-warning">Physical check due: {physical.label} · <time dateTime={physical.dueOn}>{displayDate(physical.dueOn)}</time></p><Button variant="ghost" className="px-0" onClick={onOpenPhysical}>View physical health<ChevronRight className="size-4" aria-hidden="true" /></Button></div> : null}
-            <LabelValueList columns={1} className="min-w-0">
-              <LabelValue className="min-w-0" label="Questionnaires" actions={<><Button variant="ghost" className="mt-1 px-0" onClick={onOpenQuestionnaires}>View questionnaires<ChevronRight className="size-4" aria-hidden="true" /></Button></>}>{requests.length ? `${requests.length} questionnaire${requests.length === 1 ? "" : "s"} open` : "No open questionnaires"}</LabelValue>
-              <LabelValue className="min-w-0 border-t border-divider pt-4" label="Next questionnaire">{next?.displayName ?? "No questionnaire scheduled"}{next ? <p className="mt-1 text-sm leading-6 text-text-secondary">{next.dueDate ? <>Due <time dateTime={next.dueDate}>{displayDate(next.dueDate)}</time></> : next.dueLabel}</p> : null}</LabelValue>
-              <LabelValue className="min-w-0 border-t border-divider pt-4" label="Next review" actions={<><Button variant="ghost" className="mt-1 px-0" onClick={onOpenReviews}>View reviews<ChevronRight className="size-4" aria-hidden="true" /></Button></>}>{nextReview ? <time dateTime={nextReview}>{displayDate(nextReview)}</time> : "No review date recorded"}</LabelValue>
-            </LabelValueList>
-          </section>
         </section>
       </aside>
     </div>
   </div>;
 }
 
-function Story({ patientId, emptyAction }: { patientId: string; emptyAction: ReactNode }) {
+function Story({ patientId, emptyAction, activityLabel }: { patientId: string; emptyAction: ReactNode; activityLabel?: ReactNode }) {
   const { state } = useDemo();
   const contributions = threadContributions(state, patientId);
-  return <div className="space-y-6"><CurrentStoryChapter patientId={patientId} emptyAction={emptyAction} /><EarlierChapters state={state} patientId={patientId} audience="clinician" /><Disclosure className="py-5"><summary>Contribution overview</summary><div className="mt-4"><ThreadLine contributions={contributions} size="strip" /><p className="mt-2 text-sm text-heading">{threadSummary(contributions)}</p><p className="mt-1 text-xs text-text-secondary">The markers illustrate the most recent {Math.min(12, contributions.length)} contributions. Shape and spacing do not show elapsed time or clinical progress. The dated chapters contain the record.</p></div></Disclosure></div>;
+  return <div className="space-y-6"><CurrentStoryChapter patientId={patientId} emptyAction={emptyAction} activityLabel={activityLabel} /><EarlierChapters state={state} patientId={patientId} audience="clinician" /><Disclosure className="py-5"><summary>Contribution overview</summary><div className="mt-4"><ThreadLine contributions={contributions} size="strip" /><p className="mt-2 text-sm text-heading">{threadSummary(contributions)}</p><p className="mt-1 text-xs text-text-secondary">The markers illustrate the most recent {Math.min(12, contributions.length)} contributions. Shape and spacing do not show elapsed time or clinical progress. The dated chapters contain the record.</p></div></Disclosure></div>;
 }
 
 const sharingItems: { key: SharingSection; label: string }[] = [

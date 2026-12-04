@@ -1,4 +1,4 @@
-import { ChevronDown, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import type { ReactNode, Ref } from "react";
 import { Input, Select } from "./input";
 
@@ -12,12 +12,9 @@ export function RecordFilterField({ label, value, onChange, options }: {
   options: readonly { value: string; label: string }[];
 }) {
   return <label className="block min-w-0 text-sm font-normal text-heading">{label}
-    <span className="relative mt-2 block">
-      <Select className="appearance-none pr-10" value={value} onChange={(event) => onChange(event.target.value)}>
-        {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-      </Select>
-      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-text-secondary" aria-hidden="true" />
-    </span>
+    <Select className="mt-2 block" value={value} onChange={(event) => onChange(event.target.value)}>
+      {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+    </Select>
   </label>;
 }
 

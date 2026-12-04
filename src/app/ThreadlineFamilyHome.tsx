@@ -1,5 +1,6 @@
 import { CheckCircle2, ChevronRight, MessageSquarePlus } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { familySharedReports } from "../domain/family-understanding";
 import { authoritativeNextReviewDate } from "../domain/thread-chapters";
 import { displayDate } from "../domain/longitudinal";
 import { familyVisibleActions, familyVisibleRequests, storyDevelopments } from "../domain/story";
@@ -12,6 +13,10 @@ import { SectionNavigation } from "../ui/section-navigation";
 import { RecordHeading, RecordMetadata } from "../ui/record-timeline";
 import { GoalExperience } from "./GoalExperience";
 import { FamilyObservationForm } from "./StoryRecord";
+import { FamilyLayoutContext } from "./FamilyWorkspaceShell";
+import { FamilyPicture, FamilyUnderstandingMeta, FamilyUnderstandingView } from "./FamilyUnderstandingView";
+import { familyLocation, familySection, type FamilySection } from "./family-navigation";
+import { FamilySharedSummaries } from "./FamilyStoryView";
 import { FamilyStoryView, FamilyContributionList } from "./FamilyStoryView";
 import { FamilySharingWorkspace } from "./FamilySharingWorkspace";
 import { FamilyQuestionnairesView } from "./FamilyQuestionnairesView";
@@ -31,17 +36,20 @@ const familyNavigation = [
   { value: "questionnaires", label: "Questionnaires" },
   { value: "sharing", label: "Sharing" },
 ] as const;
-type FamilySection = typeof familyNavigation[number]["value"];
+
 
 export function ThreadlineFamilyHome({ onOpenPatient, onOpenQuestionnaire, location, onLocationChange }: FamilyHomeProps) {
   const demo = useDemo();
+  const inFamilyShell = useContext(FamilyLayoutContext);
   const [selectedPatientId, setSelectedPatientId] = useState<string | null>(null);
   const [localSection, setLocalSection] = useState<FamilySection>("home");
   const [localSharingSection, setLocalSharingSection] = useState<SharingSection>("messages");
   const [noteOpen, setNoteOpen] = useState(false);
   const [summaryId, setSummaryId] = useState<string | null>(null);
   const content = useRef<HTMLDivElement>(null);
-  const section: FamilySection = location ? !location.patientId ? "home" : location.panel === "evidence" ? "questionnaires" : location.panel === "sharing" ? "sharing" : "story" : localSection;
+  const section: FamilySection = location ? familySection(location) : localSection;
+  const routedPatientId = location?.patientId ?? selectedPatientId ?? (demo.user ? demo.store.accessiblePatients(demo.state, demo.user)[0]?.id : undefined);
+  useEffect(() => { setNoteOpen(false); setSummaryId(null); }, [routedPatientId]);
   const previousSection = useRef(section);
   useEffect(() => {
     if (onLocationChange && previousSection.current !== section && !(section === "story" && summaryId)) {
@@ -68,12 +76,13 @@ export function ThreadlineFamilyHome({ onOpenPatient, onOpenQuestionnaire, locat
     return { thread, entries, unread: Boolean(latestReceived && (!receipt || receipt.readThroughAt < latestReceived.createdAt)) };
   }).sort((a, b) => (b.entries.at(-1)?.createdAt ?? "").localeCompare(a.entries.at(-1)?.createdAt ?? ""));
   const unreadCount = messages.filter((item) => item.unread).length;
-  const sharedReport = demo.state.reviewReports.filter((item) => item.patientId === patient.id && item.audience === "family" && item.status === "approved" && item.sharingStatus === "shared" && !item.revokedAt).sort((a, b) => String(b.sharedAt).localeCompare(String(a.sharedAt)))[0];
+  const sharedReport = familySharedReports(demo.state, patient.id)[0];
   const nextReview = authoritativeNextReviewDate(patient);
   const taskCount = requests.length + actions.length;
   const latestContributions = storyDevelopments(demo.state, patient.id, "family").filter((item) => ["observation", "strength", "life"].includes(item.kind)).slice(0, 3);
   const sharingSection = location?.sharingSection ?? localSharingSection;
   function destination(next: FamilySection, sharing: SharingSection = "messages"): AppLocation {
+    if (inFamilyShell) return { ...familyLocation(patient.id, next), ...(next === "sharing" ? { sharingSection: sharing } : {}) };
     return next === "home" ? { ...homeLocation } : { ...homeLocation, patientId: patient.id, family: true, panel: next === "questionnaires" ? "evidence" : next === "sharing" ? "sharing" : "story", ...(next === "sharing" ? { sharingSection: sharing } : {}) };
   }
   function navigate(next: FamilySection, sharing: SharingSection = "messages") {
@@ -86,21 +95,26 @@ export function ThreadlineFamilyHome({ onOpenPatient, onOpenQuestionnaire, locat
 
   return <PageContainer className="family-home">
     <PageHeader
-      title={`${patient.givenName}'s Thread`}
-      description={<>Age {patient.age} · {relationship ? `Connected with ${relationship.displayName}` : "Independent family monitoring"}</>}
+      title={section === "understanding" ? `A clear picture of how ${patient.givenName} is doing.` : section === "priorities" ? "What matters most to your family." : section === "reviews" ? "A moment to look back, and ahead." : section === "story" && inFamilyShell ? `The story of ${patient.givenName}, so far.` : section === "questionnaires" && inFamilyShell ? "A little time. A clearer picture." : section === "sharing" && inFamilyShell ? "Keep everyone on the same page." : `${patient.givenName}'s Thread`}
+      context={inFamilyShell ? `${section === "home" ? "Your family workspace" : section === "understanding" ? "Understanding · What's happening" : section === "priorities" ? "Priorities · What matters" : section === "reviews" ? "Reviews · Together with your care team" : section === "story" ? "Story · The everyday moments" : section === "questionnaires" ? "Questionnaires · Your perspective" : "Sharing · Your connected care"}` : undefined}
+      description={section === "understanding" ? <FamilyUnderstandingMeta patientId={patient.id} /> : <>Age {patient.age} · {relationship ? `Connected with ${relationship.displayName}` : "Independent family monitoring"}</>}
       actions={<>
-        {patients.length > 1 ? <label className="min-w-40 text-sm text-heading">Child<Select className="mt-2" value={patient.id} onChange={(event) => { setSelectedPatientId(event.target.value); setLocalSection("home"); setNoteOpen(false); setSummaryId(null); if (onLocationChange) onLocationChange({ ...homeLocation }); }}>{patients.map((item) => <option key={item.id} value={item.id}>{item.givenName}</option>)}</Select></label> : null}
-        {!noteOpen ? <Button variant={taskCount ? "secondary" : "brand"} aria-expanded={false} aria-controls="family-note-composer" onClick={() => setNoteOpen(true)}><MessageSquarePlus className="h-4 w-4" aria-hidden="true" />Add a note</Button> : null}
+        {!inFamilyShell && patients.length > 1 ? <label className="min-w-40 text-sm text-heading">Child<Select className="mt-2" value={patient.id} onChange={(event) => { setSelectedPatientId(event.target.value); setLocalSection("home"); setNoteOpen(false); setSummaryId(null); if (onLocationChange) onLocationChange({ ...homeLocation }); }}>{patients.map((item) => <option key={item.id} value={item.id}>{item.givenName}</option>)}</Select></label> : null}
+        {!noteOpen && (!inFamilyShell || section !== "understanding") ? <Button variant={taskCount ? "secondary" : "brand"} aria-expanded={false} aria-controls="family-note-composer" onClick={() => setNoteOpen(true)}><MessageSquarePlus className="h-4 w-4" aria-hidden="true" />Add a note</Button> : null}
       </>}
     />
     <div id="family-note-composer" key={`note-${patient.id}`} className={noteOpen ? "mb-8 max-w-2xl border-t border-divider pt-6" : undefined}>
       {noteOpen ? <div className="mb-5"><h2 className="font-serif text-2xl text-heading">Add a note</h2><p className="mt-2 text-sm leading-6 text-text-secondary">Record something you noticed or something going well.</p></div> : null}
       <FamilyObservationForm patientId={patient.id} childName={patient.givenName} embedded open={noteOpen} onOpenChange={setNoteOpen} />
     </div>
-    <nav aria-label="Family navigation" className="family-bottom-navigation">
+    {!inFamilyShell ? <nav aria-label="Family navigation" className="family-bottom-navigation">
       <SectionNavigation<FamilySection> id="family-sections" label="Family views" items={navigation} value={section} onChange={navigate} mode={onLocationChange ? "links" : "tabs"} panelId="family-content" />
-    </nav>
-    <div ref={content} id="family-content" role={onLocationChange ? "region" : "tabpanel"} aria-label={onLocationChange ? familyNavigation.find((item) => item.value === section)?.label : undefined} aria-labelledby={onLocationChange ? undefined : `family-sections-${section}`} key={patient.id} className="mt-6 md:mt-8">
+    </nav> : null}
+    <div ref={content} id="family-content" role={onLocationChange ? "region" : "tabpanel"} aria-label={onLocationChange ? familyNavigation.find((item) => item.value === section)?.label ?? section : undefined} aria-labelledby={onLocationChange ? undefined : `family-sections-${section}`} key={patient.id} className={inFamilyShell ? "family-page-content" : "mt-6 md:mt-8"}>
+      {inFamilyShell && section === "home" ? <FamilyPicture patientId={patient.id} onOpenSummary={openSummary} onAddNote={() => setNoteOpen(true)} /> : null}
+      {section === "understanding" ? <FamilyUnderstandingView patientId={patient.id} onOpenSummary={openSummary} onAddNote={() => setNoteOpen(true)} onOpenStory={() => navigate("story")} onOpenPriorities={() => navigate("priorities")} /> : null}
+      {section === "priorities" ? <section className="family-editorial-section family-priorities" aria-label="Your family priorities"><p className="family-section-description">The goals you are working towards, with updates recorded in your family's own words.</p><GoalExperience key={patient.id} patientId={patient.id} appearance="overview" /></section> : null}
+      {section === "reviews" ? <section className="family-editorial-section family-reviews" aria-label="Your family reviews"><p className="family-section-description">Approved summaries shared by your care team, and the next review when one is scheduled.</p>{nextReview ? <p className="family-next-review">Next review on {displayDate(nextReview)}</p> : null}{sharedReport ? <FamilySharedSummaries patientId={patient.id} openId={null} /> : <EmptyState title="Your shared summaries will appear here" description="When your care team shares an approved summary, you can read it here and download a copy." />}</section> : null}
       {section === "home" ? <div className="family-overview-layout">
         <section aria-labelledby="family-today" className="family-overview-tasks min-w-0">
           <header className="flex flex-wrap items-start justify-between gap-3 pb-5"><div><h2 id="family-today" className="font-serif text-2xl text-heading">To do</h2><p className="mt-2 text-sm leading-6 text-text-secondary">{taskCount ? `${taskCount} ${taskCount === 1 ? "thing" : "things"} to do for ${patient.givenName}.` : "You can add an update whenever something changes."}</p></div><Button variant="ghost" className="-mr-3" onClick={() => navigate("questionnaires")}>All questionnaires<ChevronRight className="size-4" aria-hidden="true" /></Button></header>

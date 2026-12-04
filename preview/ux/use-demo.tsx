@@ -8,8 +8,6 @@ import { seedEvidenceExamples } from './evidence-examples';
 import { exampleReport, exampleReviewConfiguration, seedReviewExamples } from './review-examples';
 import { examplePdfArtifacts } from './review-preview';
 
-import { PreviewToolbar } from '../../src/ui/preview-toolbar';
-import { ButtonLink } from '../../src/ui/button';
 
 const id = 'ux-client-anika';
 const context = createContext<any>(null);
@@ -210,7 +208,7 @@ export function DemoProvider({children}:{children:ReactNode}) {
   addPatient:async(input:any)=>{const pid=crypto.randomUUID();setState((s:any)=>({...s,patients:[...s.patients,{...input,id:pid,createdAt:new Date().toISOString()}]}));return pid;},
  }),[state,user]);
  const demo=new Proxy(methods,{get:(target,key)=>key in target?Reflect.get(target,key):async()=>{throw new Error('This local UX sandbox has no connected backend.');}});
- return <context.Provider value={demo}><PreviewToolbar><ButtonLink variant="ghost" href={`/?view=clinician#/clients/${id}/care`}>Clinician</ButtonLink><ButtonLink variant="ghost" href="/?view=family#/home">Family</ButtonLink><ButtonLink variant="ghost" href="http://127.0.0.1:6009/" target="_blank" rel="noreferrer">Component catalogue</ButtonLink></PreviewToolbar>{children}</context.Provider>;
+ return <context.Provider value={demo}>{children}</context.Provider>;
 }
 export function useDemo(){return useContext(context);}
-if (!window.location.hash) window.history.replaceState(null,'',`#/clients/${id}/care`);
+if (!window.location.hash) window.history.replaceState(null,'',"#/home");

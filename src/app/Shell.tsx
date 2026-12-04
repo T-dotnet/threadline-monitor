@@ -4,7 +4,9 @@ import { useDemo } from "./use-demo";
 import { Button } from "../ui/button";
 import { cn } from "../ui/utils";
 import { ThreadlineLogo } from "../ui/brand";
-import { homeLocation, locationHref } from "./app-navigation";
+import { FamilyWorkspaceShell } from "./FamilyWorkspaceShell";
+import { featureFlags } from "../lib/feature-flags";
+import { homeLocation, locationHref, type AppLocation } from "./app-navigation";
 
 export type AppPage = "home" | "patients" | "settings";
 
@@ -12,10 +14,14 @@ export function Shell({
   page,
   onNavigate,
   children,
+  location,
+  onLocationChange,
 }: {
   page: AppPage;
   onNavigate(page: AppPage): void;
   children: ReactNode;
+  location?: AppLocation;
+  onLocationChange?(next: AppLocation): void;
 }) {
   const { user, signOut } = useDemo();
   const account = useRef<HTMLDetailsElement>(null);
@@ -27,6 +33,7 @@ export function Shell({
     return () => document.removeEventListener("pointerdown", closeOutside);
   }, []);
   if (!user) return null;
+  if (user.role === "family" && featureFlags.threadChapters && location && onLocationChange) return <FamilyWorkspaceShell location={location} onLocationChange={onLocationChange}>{children}</FamilyWorkspaceShell>;
   const items = [
     { id: "home" as const, label: "Home", icon: Home },
     ...(user.role === "clinician" ? [{ id: "patients" as const, label: "Clients", icon: Users }] : []),

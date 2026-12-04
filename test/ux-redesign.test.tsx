@@ -171,7 +171,10 @@ describe("UX redesign task paths", () => {
   it("separates Sharing into routed messages, resources, products and permissions", () => {
     render(<ThreadlinePatientWorkspace patientId={patientId} onBack={vi.fn()} />);
     const recordNavigation = screen.getByRole("navigation", { name: "Record section" });
-    expect(within(recordNavigation).getAllByRole("link").map((link) => link.textContent)).toEqual(["Overview", "Story", "Care", "Evidence", "Reviews", "Sharing"]);
+    const links = within(recordNavigation).getAllByRole("link");
+    const labels = ["Overview", "Story", "Care", "Evidence", "Reviews", "Sharing"];
+    expect(links).toHaveLength(labels.length);
+    labels.forEach((label, index) => expect(links[index]).toHaveAccessibleName(label));
     const sharing = within(recordNavigation).getByRole("link", { name: "Sharing" });
     fireEvent.click(sharing);
     expect(sharing).toHaveAttribute("aria-current", "page");

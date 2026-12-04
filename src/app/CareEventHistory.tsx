@@ -28,8 +28,8 @@ type CareEvent = {
   informant?: string;
 };
 
-export function CareEventHistory({ patientId, topic = "records", recordFilter, headerAction, emptyAction, headingRef, onUpdateGoal, onGoalStatus, onOpenSetup }: {
-  patientId: string; topic?: CareRecordTopic; recordFilter?: ReactNode; headerAction?: ReactNode; emptyAction?: ReactNode; headingRef?: Ref<HTMLHeadingElement>;
+export function CareEventHistory({ patientId, topic = "records", recordFilter, headerAction, emptyAction, headingRef, onUpdateGoal, onGoalStatus, onOpenSetup, activityLabel }: {
+  patientId: string; topic?: CareRecordTopic; recordFilter?: ReactNode; headerAction?: ReactNode; emptyAction?: ReactNode; headingRef?: Ref<HTMLHeadingElement>; activityLabel?: ReactNode;
   onUpdateGoal?(goalId: string): void; onGoalStatus?(goalId: string): void; onOpenSetup?(): void;
 }) {
   const { state } = useDemo();
@@ -50,7 +50,7 @@ export function CareEventHistory({ patientId, topic = "records", recordFilter, h
   return <section aria-labelledby="care-history-heading" className="min-w-0">
     <header>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 ref={headingRef} tabIndex={-1} id="care-history-heading" className="font-serif text-2xl text-heading">{category.title}</h2>
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-2"><h2 ref={headingRef} tabIndex={-1} id="care-history-heading" className="font-serif text-2xl text-heading">{category.title}</h2>{activityLabel}</div>
         {categoryEvents.length ? headerAction : null}
       </div>
       <p className="mt-2 max-w-prose text-sm text-text-secondary">Dated care events and observations. Configuration is available in {onOpenSetup ? <Button variant="link" aria-label="Open care setup" aria-haspopup="dialog" onClick={onOpenSetup}>Care setup</Button> : "Care setup"}.</p>

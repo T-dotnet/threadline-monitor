@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./ui/theme.css";
+@import "./family.css";
 
 :root {
   --page-max-width: 80rem;
@@ -153,6 +154,27 @@ main .side-menu-content [data-ui="page-header"] h2.font-serif { font-family: var
   .app-topbar-brand { width: 6.5rem; }
   .app-topbar-account { gap: 0.5rem; }
   .app-topbar-navigation a { flex: 1; gap: 0.375rem; padding-inline: 0.5rem; }
+}
+
+/* Clinician work leads, with planned reviews alongside on wider screens. */
+.clinician-home-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.clinician-home-work, .clinician-home-upcoming { min-width: 0; }
+.clinician-home-work > section:first-child { margin-top: 0; }
+@media (min-width: 768px) {
+  .clinician-home-layout {
+    grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr);
+    gap: 2.5rem;
+  }
+  .clinician-home-upcoming {
+    border-left: 1px solid var(--color-divider);
+    padding-left: 2rem;
+  }
 }
 
 /* Family work and care context flow independently on wide screens. */
