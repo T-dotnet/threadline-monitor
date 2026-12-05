@@ -68,11 +68,10 @@ export function ClinicianWorkspaceShell({ page, onNavigate, location, onLocation
       <nav className="clinician-primary-navigation" aria-label="Main navigation">
         {navItem("Home", Home, homeLocation, page === "home")}
         {navItem("Clients", Users, { ...homeLocation, page: "patients" }, page === "patients")}
-        <div className="clinician-nav-divider" />
-        {navItem("Help and support", CircleHelp, settings("support"), activeSection === "support")}
       </nav>
       <nav className="clinician-utility-navigation" aria-label="Resources and account">
         {navItem("Evidence Library", BookOpen, settings("evidence"), activeSection === "evidence")}
+        {navItem("Help and support", CircleHelp, settings("support"), activeSection === "support")}
         <div className="clinician-nav-divider" />
         {navItem("Settings", Settings, settings(), page === "settings" && !["support", "evidence", "legal"].includes(activeSection ?? ""))}
       </nav>

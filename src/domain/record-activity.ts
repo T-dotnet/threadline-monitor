@@ -2,7 +2,7 @@ import type { DemoState } from "./model";
 import { localCalendarDate } from "./calendar-date";
 import { pendingCareSetupItems } from "./care-setup";
 import { outstandingCheckInWorkload } from "./check-in-burden";
-import { currentChapterStart, storyDevelopments } from "./story";
+import { currentChapterStart, clinicianStoryDevelopments } from "./story";
 import { authoritativeNextReviewDate, duePhysicalChecks } from "./thread-chapters";
 
 export interface RecordActivityStatus {
@@ -19,8 +19,8 @@ export type RecordActivitySections = Record<"story" | "evidence" | "reports" | "
 export function recordActivitySources(state: DemoState, patientId: string): RecordActivitySources {
   const since = currentChapterStart(state, patientId);
   return {
-    story: storyDevelopments(state, patientId, "clinician")
-      .filter((item) => item.date >= since && item.kind !== "review").map((item) => item.id),
+    story: clinicianStoryDevelopments(state, patientId)
+      .filter((item) => item.date >= since).map((item) => item.id),
     evidence: state.measurementRequests
       .filter((item) => item.patientId === patientId && item.status === "completed" && (!item.completedAt || item.completedAt.slice(0, 10) >= since))
       .map((item) => `${item.id}:${item.completedAt ?? "completed"}`),
@@ -29,7 +29,7 @@ export function recordActivitySources(state: DemoState, patientId: string): Reco
 
 export function clinicianRecordActivity(state: DemoState, patientId: string, unseen: { story: number; evidence: number }, today = localCalendarDate()): RecordActivitySections {
   const activity: RecordActivitySections = { story: [], evidence: [], reports: [], care: [] };
-  if (unseen.story) activity.story.push({ key: "new_stories", count: unseen.story, label: `${unseen.story} new`, description: `${unseen.story} new story contribution${unseen.story === 1 ? "" : "s"}`, tone: "warning" });
+  if (unseen.story) activity.story.push({ key: "new_stories", count: unseen.story, label: `${unseen.story} new`, description: `${unseen.story} new story contribution${unseen.story === 1 ? "" : "s"}`, tone: "success" });
   if (unseen.evidence) activity.evidence.push({ key: "new_completed", count: unseen.evidence, label: `${unseen.evidence} newly completed`, description: `${unseen.evidence} newly completed questionnaire${unseen.evidence === 1 ? "" : "s"}`, tone: "success" });
   const outstanding = outstandingCheckInWorkload(state, patientId).openRequests.length;
   if (outstanding) activity.evidence.push({ key: "outstanding", count: outstanding, label: `${outstanding} outstanding`, description: `${outstanding} outstanding questionnaire${outstanding === 1 ? "" : "s"}`, tone: "warning" });

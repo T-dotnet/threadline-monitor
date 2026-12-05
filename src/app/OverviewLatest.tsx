@@ -1,6 +1,6 @@
 import { LabelValue, LabelValueList } from "../ui/label-value";
 import { formatMeasurementValue } from "../domain/presentation";
-import { useEffect, useId, useState } from "react";
+import { useId } from "react";
 import { displayDate } from "../domain/longitudinal";
 import { storyMeasurementComparisons, type StoryMeasurementComparison } from "../domain/story";
 import { Button } from "../ui/button";
@@ -13,8 +13,6 @@ export type { OverviewRecordKind } from "./OverviewCareRecords";
 export function OverviewLatest({ patientId, onOpenEvidence }: { patientId: string; onOpenEvidence(): void }) {
   const { state } = useDemo();
   const headingId = useId();
-  const [showAll, setShowAll] = useState(false);
-  useEffect(() => { setShowAll(false); }, [patientId]);
   const latestByMeasure = new Map<string, StoryMeasurementComparison>();
   for (const item of storyMeasurementComparisons(state, patientId)) {
     const key = JSON.stringify([item.key.split("|")[0], item.key.split("|")[4]]);
@@ -30,8 +28,7 @@ export function OverviewLatest({ patientId, onOpenEvidence }: { patientId: strin
       <Button variant="ghost" onClick={onOpenEvidence}>All evidence</Button>
     </header>
 
-    <DividerList className="mt-1">{showAll ? rows : rows.slice(0, 5)}</DividerList>
-    {rows.length > 5 ? <Button variant="ghost" className="mt-3" aria-expanded={showAll} onClick={() => setShowAll((value) => !value)}>{showAll ? "Show fewer measures" : "Show all measures"}</Button> : null}
+    <DividerList className="mt-1">{rows.slice(0, 3)}</DividerList>
 
     {comparisons.length ? <p className="mt-3 max-w-prose text-xs leading-5 text-text-secondary">Descriptive only. Changes do not establish a treatment effect. Threadline does not interpret results.</p> : null}
   </section>;

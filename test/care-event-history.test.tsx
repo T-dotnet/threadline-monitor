@@ -13,39 +13,15 @@ beforeEach(() => {
 });
 
 describe("Care event history", () => {
-  it("reads back an everyday observation with its own date, informant and correction context", () => {
-    state.everydayObservations = [{ id: "observation", patientId, observationDate: "2026-12-02", category: "school", observation: "Synthetic observation saved through Record", informant: "parent", version: 2, supersedesId: "earlier-observation", correctionReason: "Updated synthetic wording", sourceKind: "family_entry", sourceRecordKey: "observation-reference" }, { id: "another-child", patientId: "another-child", observationDate: "2026-12-02", category: "everyday", observation: "Another child's observation", informant: "parent", sourceKind: "family_entry" }];
+  it("keeps observations, strengths and all goal records out of Care", () => {
+    state.everydayObservations = [{ id: "observation", patientId, observationDate: "2026-12-02", category: "everyday", observation: "Story-only observation", informant: "parent", sourceKind: "family_entry" }];
+    state.strengthReflections = [{ id: "strength", patientId, observedOn: "2026-12-02", category: "strength", reflection: "Story-only strength", informant: "parent" }];
+    state.personalisedGoals = [{ id: "goal", patientId, title: "Goals-only title", measurementType: "numeric", unit: "mornings" }];
+    state.goalProgress = [{ id: "progress", patientId, goalId: "goal", observedOn: "2026-12-01", value: { kind: "numeric", value: 3 }, note: "Goals-only update", sourceKind: "family_entry" }];
+    state.goalStatusEvents = [{ id: "status", patientId, goalId: "goal", createdAt: "2026-12-02", fromStatus: "active", toStatus: "paused", reason: "Goals-only status" }];
     render(<CareEventHistory patientId={patientId} />);
-    expect(screen.getByText("Synthetic observation saved through Record")).toBeInTheDocument();
-    expect(screen.getByText(/Reported by Parent/)).toBeInTheDocument();
-    expect(screen.getByText("Version 2")).toBeInTheDocument();
-    expect(screen.getByText(/Correction of an earlier observation.*Updated synthetic wording/)).toBeInTheDocument();
-    expect(screen.queryByText("Another child's observation")).not.toBeInTheDocument();
-    const record = within(screen.getByRole("list", { name: "Care records" })).getByRole("listitem");
-    expect(record.querySelector("time")).toHaveAttribute("dateTime", "2026-12-02");
-    expect(within(record).queryByText("Source: Family entry")).not.toBeInTheDocument();
-    expect(within(record).queryByText("observation-reference")).not.toBeInTheDocument();
-    expect(within(record).getByText(/Corrected observation/)).toBeVisible();
-    const disclosure = within(record).getByRole("button", { name: /Record details/ });
-    fireEvent.click(disclosure);
-    expect(disclosure).toHaveAttribute("aria-expanded", "true");
-    expect(within(record).getByText("Family entry")).toBeVisible();
-    expect(within(record).getByText("observation-reference")).toBeVisible();
-    fireEvent.click(disclosure);
-    expect(within(record).queryByText("observation-reference")).not.toBeInTheDocument();
-  });
-  it("preserves numeric goal values and notes alongside dated status changes", () => {
-    state.personalisedGoals = [{ id: "goal", patientId, title: "Morning routine", measurementType: "numeric", unit: "mornings" }];
-    state.goalProgress = [{ id: "progress", patientId, goalId: "goal", observedOn: "2026-12-01", value: { kind: "numeric", value: 3 }, note: "Synthetic context for this value", sourceKind: "family_entry", sourceRecordKey: "progress" }];
-    state.goalStatusEvents = [{ id: "status", patientId, goalId: "goal", createdAt: "2026-12-02T01:00:00Z", fromStatus: "active", toStatus: "paused", reason: "Paused for now", actorId: "clinician" }];
-    render(<CareEventHistory patientId={patientId} />);
-    expect(screen.getByText("3 mornings")).toBeInTheDocument();
-    expect(screen.getByText("Synthetic context for this value")).toBeInTheDocument();
-    expect(screen.getByText("Active to Paused")).toBeInTheDocument();
-    const entries = within(screen.getByRole("list", { name: "Care records" })).getAllByRole("listitem").filter((entry) => entry.querySelector("time"));
-    expect(entries).toHaveLength(2);
-    expect(entries[0]).toHaveTextContent("Paused for now");
-    expect(entries[0].querySelector("time")).toHaveAttribute("dateTime", "2026-12-02T01:00:00Z");
+    expect(screen.getByRole("heading", { name: "No care events recorded yet" })).toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Care records" })).not.toBeInTheDocument();
   });
 
   it("makes the latest-twelve limit explicit and searches the full record set", () => {
@@ -62,6 +38,24 @@ describe("Care event history", () => {
     fireEvent.click(screen.getByRole("button", { name: "Show all care records (15)" }));
     expect(screen.getByRole("status")).toHaveTextContent("Showing 15 of 15 care records");
     expect(within(screen.getByRole("list", { name: "Care records" })).getAllByRole("listitem")).toHaveLength(15);
+  });
+
+  it("groups the full record set and keeps search active when toggled", () => {
+    state.clinicalInformationRecords = Array.from({ length: 15 }, (_, index) => ({ id: `record-${index}`, patientId, observedOn: `2026-11-${String(index + 1).padStart(2, "0")}`, recordType: "daily_functioning", status: "reported", title: `Synthetic record ${index + 1}`, detail: index === 0 ? "Find this earlier context" : "Synthetic detail", setting: "", sourceKind: "clinician_record", sourceRecordKey: `record-${index}` }));
+    render(<CareEventHistory patientId={patientId} />);
+    const toggle = screen.getByRole("switch", { name: "Group by care record" });
+    expect(toggle).toHaveAttribute("aria-checked", "false");
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("status")).toHaveTextContent("Showing 15 of 15 care records");
+    expect(screen.getByRole("heading", { name: "Clinical information" }).closest("details")).not.toHaveAttribute("open");
+    screen.getByRole("heading", { name: "Clinical information" }).closest("details")!.open = true;
+    expect(within(screen.getByRole("list", { name: "Clinical information records" })).getAllByRole("listitem")).toHaveLength(15);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "earlier context" } });
+    expect(screen.getByRole("status")).toHaveTextContent("Showing 1 of 15 care records");
+    expect(screen.getByRole("heading", { name: "Synthetic record 1" })).toBeInTheDocument();
+    fireEvent.click(toggle);
+    expect(screen.getByRole("list", { name: "Care records" })).toBeInTheDocument();
   });
 
   it("keeps zero values, marked corrections and missingness explicit without adding configuration events", () => {
@@ -104,11 +98,10 @@ describe("Care event history", () => {
     const scroll = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(240);
     try {
       const note = "Synthetic care narrative. ".repeat(50) + "Final searchable paragraph.";
-      state.everydayObservations = [{ id: "long", patientId, observationDate: "2026-12-02", category: "everyday", observation: note, informant: "parent", version: 1, sourceKind: "family_entry", sourceRecordKey: "long-reference" }];
+      state.clinicalInformationRecords = [{ id: "long", patientId, observedOn: "2026-12-02", recordType: "daily_functioning", status: "reported", title: "Care narrative", detail: note, sourceKind: "clinician_record" }];
       render(<CareEventHistory patientId={patientId} />);
-      expect(screen.getByRole("heading", { name: "Everyday observation" })).toBeVisible();
-      expect(screen.getByText("Observation", { exact: true })).toBeVisible();
-      const read = screen.getByRole("button", { name: /Read more of Everyday observation/ });
+      expect(screen.getByRole("heading", { name: "Care narrative" })).toBeVisible();
+      const read = screen.getByRole("button", { name: /Read more of Care narrative/ });
       const content = document.getElementById(read.getAttribute("aria-controls")!)!;
       expect(content).toHaveClass("line-clamp-3");
       fireEvent.click(read);
@@ -117,13 +110,6 @@ describe("Care event history", () => {
       fireEvent.change(screen.getByRole("searchbox", { name: "Search records" }), { target: { value: "Final searchable paragraph" } });
       expect(screen.getByRole("status")).toHaveTextContent("Showing 1 of 1 care records");
     } finally { scroll.mockRestore(); }
-  });
-
-  it.each(["qa_long_observation", "qa_long_Observation"])("does not add a second observation suffix to %s", (category) => {
-    state.everydayObservations = [{ id: "category", patientId, observationDate: "2026-12-02", category, observation: "Synthetic category note.", informant: "parent", version: 1, sourceKind: "family_entry", sourceRecordKey: "category-reference" }];
-    render(<CareEventHistory patientId={patientId} />);
-    expect(screen.getByRole("heading", { name: /^Qa long observation$/i })).toBeVisible();
-    expect(screen.queryByRole("heading", { name: /observation observation/i })).not.toBeInTheDocument();
   });
 
 });

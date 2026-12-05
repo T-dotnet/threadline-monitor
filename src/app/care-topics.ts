@@ -7,6 +7,8 @@ export const careRecordTopics = [
   { key: "tolerability", label: "Tolerability", title: "Tolerability" },
   { key: "sleep", label: "Sleep", title: "Sleep" },
   { key: "goals", label: "Goals and updates", title: "Goals" },
+  { key: "measurement", label: "Measurements", title: "Measurements" },
+  { key: "shared", label: "Shared information", title: "Shared information" },
   { key: "child", label: "Child's perspective", title: "Child's perspective" },
 ] as const;
 

@@ -18,11 +18,11 @@ const config: StorybookConfig = {
   async viteFinal(config) {
     const inheritedAliases = config.resolve?.alias ?? [];
     config.envDir = false;
-    config.cacheDir = "/private/tmp/threadline-5196-storybook-vite-cache";
+    config.cacheDir = "/private/tmp/threadline-5198-storybook-vite-cache";
     config.define = {
       ...config.define,
       "import.meta.env.MODE": JSON.stringify("test"),
-      "import.meta.env.VITE_COMPONENT_SOURCE": JSON.stringify(`5196 · ${branch}@${revision} · working checkout`),
+      "import.meta.env.VITE_COMPONENT_SOURCE": JSON.stringify(`5198 · ${branch}@${revision} · working checkout`),
       "import.meta.env.VITE_THREAD_CHAPTERS": JSON.stringify("true"),
       "import.meta.env.VITE_NAVIGATOR_IMPORT_ENABLED": JSON.stringify("false"),
       "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(""),

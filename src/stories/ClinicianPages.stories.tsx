@@ -17,7 +17,7 @@ export const ClinicalInformation: Story = { render: () => <PagePreview route={`$
 export const PhysicalHealth: Story = { render: () => <PagePreview route={`${record}care/physical`} /> };
 export const Tolerability: Story = { render: () => <PagePreview route={`${record}care/tolerability`} /> };
 export const Sleep: Story = { render: () => <PagePreview route={`${record}care/sleep`} /> };
-export const Goals: Story = { render: () => <PagePreview route={`${record}care/goals`} /> };
+export const Goals: Story = { render: () => <PagePreview route={`${record}goals`} /> };
 export const ChildPerspective: Story = { render: () => <PagePreview route={`${record}care/child`} /> };
 export const CareSetup: Story = { render: () => <PagePreview route={`${record}care/setup`} /> };
 export const MonitoringPlan: Story = { render: () => <PagePreview route={`${record}care/plan`} /> };

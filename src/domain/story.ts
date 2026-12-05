@@ -95,6 +95,11 @@ export function storyDevelopments(state: DemoState, patientId: string, audience:
   return items.filter((item) => Boolean(item.date)).sort((left, right) => right.date.localeCompare(left.date) || left.id.localeCompare(right.id));
 }
 
+/** The clinician Story tab contains everyday observations and strengths only. */
+export function clinicianStoryDevelopments(state: DemoState, patientId: string): StoryDevelopment[] {
+  return storyDevelopments(state, patientId, "clinician").filter((item) => item.kind === "strength" || (item.kind === "observation" && item.id.startsWith("observation-")));
+}
+
 export function currentChapterStart(state: DemoState, patientId: string): string {
   const latestReview = state.clinicalReviews.filter((item) => item.patientId === patientId).map((item) => item.reviewedOn).sort().at(-1);
   return latestReview ?? state.patients.find((item) => item.id === patientId)?.createdAt.slice(0, 10) ?? "1970-01-01";
@@ -103,7 +108,7 @@ export function currentChapterStart(state: DemoState, patientId: string): string
 export function earlierStoryChapters(state: DemoState, patientId: string, audience: StoryAudience): StoryChapter[] {
   const since = currentChapterStart(state, patientId);
   const grouped = new Map<string, StoryDevelopment[]>();
-  for (const item of storyDevelopments(state, patientId, audience).filter((entry) => entry.date < since)) {
+  for (const item of (audience === "clinician" ? clinicianStoryDevelopments(state, patientId) : storyDevelopments(state, patientId, audience)).filter((entry) => entry.date < since)) {
     const key = item.date.slice(0, 7);
     grouped.set(key, [...(grouped.get(key) ?? []), item]);
   }

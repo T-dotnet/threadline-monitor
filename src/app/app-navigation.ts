@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { AppPage } from "./Shell";
 
-export const recordSections = ["overview", "story", "care", "evidence", "reports", "sharing"] as const;
+export const recordSections = ["overview", "story", "care", "goals", "evidence", "reports", "sharing"] as const;
 export type RecordSection = typeof recordSections[number];
-export const careSections = ["summary", "records", "setup", "plan", "goals", "before", "treatment", "interventions", "clinical", "physical", "tolerability", "sleep", "child"] as const;
+export const careSections = ["summary", "records", "setup", "plan", "goals", "before", "treatment", "interventions", "clinical", "physical", "tolerability", "sleep", "child", "measurement", "shared"] as const;
 export type CareSection = typeof careSections[number];
 export const sharingSections = ["messages", "resources", "connections", "permissions"] as const;
 export type SharingSection = typeof sharingSections[number];

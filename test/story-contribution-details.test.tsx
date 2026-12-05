@@ -17,6 +17,23 @@ beforeEach(() => {
 });
 
 describe("Story contribution reading", () => {
+  it("groups contributions in collapsed accordions while preserving search and the flat view", () => {
+    render(<CurrentStoryChapter patientId={patientId} />);
+    const toggle = screen.getByRole("switch", { name: "Group by contribution type" });
+    expect(toggle).toHaveAttribute("aria-checked", "false");
+    fireEvent.click(toggle);
+    const group = screen.getByRole("heading", { name: "Everyday observation" }).closest("details")!;
+    expect(group).not.toHaveAttribute("open");
+    expect(screen.getByText("A short synthetic note.")).not.toBeVisible();
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "unmatched" } });
+    expect(screen.getByRole("heading", { name: "No matching contributions" })).toBeVisible();
+    fireEvent.click(screen.getAllByRole("button", { name: "Clear filters" })[0]);
+    expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("heading", { name: "Everyday observation" }).closest("details")).not.toHaveAttribute("open");
+    fireEvent.click(toggle);
+    expect(screen.getByText("A short synthetic note.")).toBeVisible();
+  });
+
   it("keeps short notes readable and exposes extra fields through an explicit disclosure", () => {
     render(<CurrentStoryChapter patientId={patientId} />);
     const row = screen.getByRole("heading", { name: "Everyday observation" }).closest("li")!;
@@ -68,6 +85,19 @@ describe("Story contribution reading", () => {
     render(<CurrentStoryChapter patientId={patientId} />);
     fireEvent.change(screen.getByRole("searchbox", { name: "Search contributions" }), { target: { value: "Unique final detail" } });
     expect(screen.getByRole("status")).toHaveTextContent("Showing 1 of 1 contributions");
+  });
+
+  it("limits the Story tab to observations and strengths without deleting other history", () => {
+    state.medicationEvents = [{ id: "med", patientId, occurredOn: "2026-12-02", medicationName: "Synthetic medication", eventType: "started", doseValue: null, doseUnit: "", formulation: "", schedule: "", adherence: null, reason: "", sourceKind: "fixture", sourceRecordKey: "med" }];
+    state.personalisedGoals = [{ id: "goal", patientId, title: "Separate goal", description: "", ownerType: "family_defined", measurementType: "qualitative", unit: "", targetDate: null, sourceKind: "fixture", sourceRecordKey: "goal", status: "active" }];
+    state.goalProgress = [{ id: "progress", patientId, goalId: "goal", observedOn: "2026-12-02", value: {}, note: "Separate goal update", sourceKind: "fixture", sourceRecordKey: "progress" }];
+    state.strengthReflections = [{ id: "strength", patientId, observedOn: "2026-12-02", category: "strength", reflection: "Story strength", informant: "parent", sourceKind: "fixture", sourceRecordKey: "strength" }];
+    render(<CurrentStoryChapter patientId={patientId} />);
+    expect(screen.getByText("Story strength")).toBeInTheDocument();
+    expect(screen.queryByText("Separate goal update")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Synthetic medication/)).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Showing 2 of 2 contributions");
+    expect(storyDevelopments(state, patientId, "clinician").some((item) => item.kind === "goal")).toBe(true);
   });
 
   it("preserves a goal's numeric zero alongside the note", () => {

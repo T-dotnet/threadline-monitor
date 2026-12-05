@@ -151,11 +151,12 @@ it("pairs tab colours with heading labels, keeps accessible names stable, and in
   const navigation = screen.getByRole("navigation", { name: "Record section" });
   const story = within(navigation).getByRole("link", { name: "Story" });
   expect(story).toHaveAccessibleDescription("1 new story contribution");
-  expect(story.querySelector('[data-tone="warning"]')).toHaveTextContent("1");
-  expect(screen.getByRole("option", { name: "Evidence · 1 new, 1 outstanding" })).toBeInTheDocument();
+  expect(story.querySelector('[data-tone="success"]')).toHaveTextContent("1");
+  expect(screen.getByRole("option", { name: "Evidence · 1 outstanding" })).toBeInTheDocument();
+  expect(within(navigation).getByRole("link", { name: "Evidence" }).querySelector('[data-tone="success"]')).toBeNull();
   fireEvent.click(story);
   expect(within(screen.getByRole("heading", { name: "Current chapter" }).closest("header")!).queryByText("1 new")).not.toBeInTheDocument();
-  expect(screen.getByText("New", { exact: true })).toHaveAttribute("data-tone", "warning");
+  expect(screen.getByText("New", { exact: true })).toHaveAttribute("data-tone", "success");
   fireEvent.click(within(navigation).getByRole("link", { name: "Evidence" }));
   expect(within(screen.getByRole("heading", { name: "Evidence" }).closest("header")!).queryByText("1 newly completed")).not.toBeInTheDocument();
   expect(within(navigation).getByRole("link", { name: "Story" })).not.toHaveAttribute("aria-describedby");

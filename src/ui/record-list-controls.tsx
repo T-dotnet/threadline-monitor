@@ -4,6 +4,7 @@ import { cn } from "./utils";
 import { Input, Select } from "./input";
 
 const controlLayouts = {
+  grouped: "@min-[38rem]:grid-cols-2 @min-[58rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]",
   grid: "sm:grid-cols-2",
   single: "grid-cols-1",
   clients: "sm:grid-cols-[minmax(0,1fr)_auto_auto]",

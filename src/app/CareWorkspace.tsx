@@ -24,7 +24,7 @@ import { useDemo } from "./use-demo";
 import { careRecordTopics, type CareRecordTopic } from "./care-topics";
 
 export type CareEntry = { type: "record"; kind: CareRecordEntry } | { type: "participation"; kind: CareParticipationEntry } | { type: "plan" } | { type: "diary" } | { type: "goal"; kind: "create" | "update" | "status"; goalId?: string };
-const recordTopics = careRecordTopics;
+const recordTopics = careRecordTopics.filter((item) => item.key !== "goals");
 const participationTitles: Record<CareParticipationEntry, string> = { sleep: "Add sleep observation", sleep_diary: "Add diary night", sleep_activation: "Set up a sleep diary", child_settings: "Child participation settings", child_contribution: "Add child's contribution" };
 
 export function CareWorkspace({ patientId, section = "records", onNavigate, externalEntry, onEntryConsumed, onViewQuestionnaires, onSetupComplete, setupReturnFocusRef, emptyRecordAction, activityLabel }: {
@@ -111,7 +111,7 @@ function CareSetup({ patientId, onOpen, onOpenChecklist }: { patientId: string; 
   const diary = state.sleepLayerActivations.find((item) => item.patientId === patientId && item.layerKey === "seven_night_diary" && item.status === "active");
   const requirements = state.physicalMonitoringRequirements.filter((item) => item.patientId === patientId);
   const gaps = applicableInformationGaps(state, patientId);
-  return <section><p className="max-w-prose text-sm text-text-secondary">Configure monitoring and participation. These settings describe how care is organised; observations and care events are kept in Care history.</p><DividerList className="mt-6 border-y border-divider">
+  return <section><p className="max-w-prose text-sm text-text-secondary">Configure monitoring and participation. These settings describe how care is organised; care events are kept in Care history. Observations and strengths are kept in Story.</p><DividerList className="mt-6 border-y border-divider">
     <SetupRow title="Recording checklist" description="Review recording status and open any items still to record." fact={gaps.length ? `${gaps.length} item${gaps.length === 1 ? "" : "s"} still to record.` : "All configured items are recorded."} factTone={gaps.length ? "warning" : "success"} onOpen={onOpenChecklist} action="View checklist" />
     <SetupRow title="Monitoring plan" description="Stage, recurring schedule and plan controls." fact={plan ? <span className="flex flex-wrap items-center gap-2"><Badge tone="info">{plan.name}</Badge><Badge tone={plan.status === "active" ? "success" : plan.status === "suspended" ? "warning" : "info"}>{sentenceLabel(plan.status)}</Badge></span> : "No plan is configured."} factTone="warning" onOpen={() => onOpen({ type: "plan" })} action={plan ? "Manage monitoring" : "Set up monitoring"} />
     <SetupRow title="Physical monitoring" description="Optional custom requirements, due dates and recorded rationale." fact={requirements.length ? `${requirements.length} recorded requirement${requirements.length === 1 ? "" : "s"}` : "No custom requirements are recorded."} factTone={requirements.length ? "info" : "neutral"} onOpen={() => onOpen({ type: "record", kind: "physical_schedule" })} action="Configure requirements" />

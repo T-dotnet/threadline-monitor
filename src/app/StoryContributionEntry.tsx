@@ -14,8 +14,8 @@ const kinds: Record<StoryDevelopment["kind"], string> = {
 export function StoryContributionEntry({ item, isNew = false }: { item: StoryDevelopment; isNew?: boolean }) {
   const { state } = useDemo();
   const details = storyContributionDetails(state, item);
-  return <RecordTimelineEntry title={item.title} date={item.date} kind={item.title.trim().toLocaleLowerCase("en-AU") === kinds[item.kind].toLocaleLowerCase("en-AU") ? undefined : kinds[item.kind]} source={item.source} showSource={false} metadata={details.status}
-    badgePlacement="metadata" badge={isNew || item.clinicianOnly ? <span className="inline-flex flex-wrap gap-2">{isNew ? <Badge tone="warning">New</Badge> : null}{item.clinicianOnly ? <Badge tone="warning">Clinician only</Badge> : null}</span> : undefined}
+  return <RecordTimelineEntry title={item.title} date={item.date} kind={item.kind !== "strength" && item.title.trim().toLocaleLowerCase("en-AU") === kinds[item.kind].toLocaleLowerCase("en-AU") ? undefined : kinds[item.kind]} source={item.source} showSource={false} metadata={details.status}
+    badgePlacement="metadata" badge={isNew || item.clinicianOnly ? <span className="inline-flex flex-wrap gap-2">{isNew ? <Badge tone="success">New</Badge> : null}{item.clinicianOnly ? <Badge tone="warning">Clinician only</Badge> : null}</span> : undefined}
     sourceLabel="Record details" sourceDetails={details.fields.length ? <LabelValueList>{details.fields.map((field) => <LabelValue key={field.label} label={field.label}><span className="[overflow-wrap:anywhere]">{field.value}</span></LabelValue>)}</LabelValueList> : undefined}>
     {item.detail ? <RecordNarrative text={item.detail} label={`${item.title}, ${displayDate(item.date)}`} /> : null}
   </RecordTimelineEntry>;

@@ -3,7 +3,7 @@ import { Disclosure } from "../ui/disclosure";
 import { DividerList, EmptyState, PageContainer, PageHeader, SectionHeading } from "../ui/section";
 import { SectionNavigation } from "../ui/section-navigation";
 import { SideMenuLayout } from "../ui/side-menu-layout";
-import { ArrowLeft, ChevronDown, ChevronRight, MessageSquareText, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, CalendarDays, ChevronDown, ChevronRight, MessageSquareText, SlidersHorizontal } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { sentenceLabel } from "../domain/story";
 import { authoritativeNextReviewDate, clinicianPrimaryAction, duePhysicalChecks } from "../domain/thread-chapters";
@@ -18,6 +18,7 @@ import { ReviewsPanel } from "./ReviewsPanel";
 import { ConnectedProductsPanel } from "./ConnectedProductsPanel";
 import { ConsentControls } from "./ConsentControls";
 import { CareCommunication, ResourceLibrary } from "./FamilyClinicianPanels";
+import { GoalsWorkspace } from "./GoalsWorkspace";
 import { GoalExperience } from "./GoalExperience";
 import { OverviewLatest } from "./OverviewLatest";
 import { CareSetupNotice } from "./CareSetupNotice";
@@ -35,7 +36,7 @@ import { RecordActivityBadges, useClinicianRecordActivity } from "./record-activ
 
 type Panel = RecordSection;
 const tabs: { key: Panel; label: string }[] = [
-  { key: "overview", label: "Overview" }, { key: "story", label: "Story" },
+  { key: "overview", label: "Overview" }, { key: "goals", label: "Goals" }, { key: "story", label: "Story" },
   { key: "care", label: "Care" }, { key: "evidence", label: "Evidence" }, { key: "reports", label: "Reviews" },
   { key: "sharing", label: "Sharing" },
 ];
@@ -92,7 +93,7 @@ export function ThreadlinePatientWorkspace({ patientId, initialPanel = "story", 
         {primary && primary.kind !== "review" ? <Button variant="secondary" onClick={() => selectPanel(primary.kind === "shared" ? "evidence" : "overview")}>{primary.label}</Button> : null}
         <Button ref={careSetupTrigger} variant="secondary" aria-haspopup="dialog" onClick={() => navigate({ panel: "care", careSection: "setup", reviewOpen: false })}><SlidersHorizontal className="size-4" aria-hidden="true" />Care setup</Button>
   </>;
-  return <PageContainer className={view.panel === "sharing" ? "py-4 md:py-8" : undefined}>
+  return <PageContainer className={view.panel === "overview" ? "clinician-overview-page" : view.panel === "sharing" ? "py-4 md:py-8" : undefined}>
     <Button variant="ghost" className="-ml-3" onClick={onBack}><ArrowLeft className="h-4 w-4" aria-hidden="true" />Back to Clients</Button>
     <PageHeader className={view.panel === "sharing" ? "mt-3 pb-4 md:pb-6" : "mt-3"} title={patient.givenName}
       description={<div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -104,13 +105,14 @@ export function ThreadlinePatientWorkspace({ patientId, initialPanel = "story", 
         <div id={clientActionsId} className={`flex-wrap items-center gap-3 md:mt-0 md:flex ${clientActionsOpen ? "mt-3 flex" : "hidden"}`}>{clientActions}</div>
       </div> : clientActions}
       navigation={<><SectionNavigation className="mt-5" label="Record section" items={tabs.map((tab) => {
-        const items = tab.key in activity ? activity[tab.key as keyof typeof activity] : [];
+        const items = (tab.key in activity ? activity[tab.key as keyof typeof activity] : []).filter((item) => tab.key !== "evidence" || item.key === "outstanding");
         return { value: tab.key, label: tab.label, href: href(tab.key), badge: <RecordActivityBadges items={items} compact />, description: items.length ? items.map((item) => item.description).join("; ") : undefined, compactLabel: items.length ? `${tab.label} · ${items.map((item) => item.key === "new_completed" ? `${item.count} new` : item.label).join(", ")}` : undefined };
       })} value={view.panel} onChange={selectPanel} compactAt="md" />{view.panel === "overview" && pendingSetup.length > 0 ? <CareSetupNotice pendingItems={pendingSetup} className="lg:hidden" onContinue={() => navigate({ panel: "care", careSection: "setup", reviewOpen: false })} /> : null}</>}
     />
     <div>
-      {view.panel === "overview" ? <Overview patientId={patientId} onOpen={selectPanel} onOpenGoals={() => navigate({ panel: "care", careSection: "goals", reviewOpen: false })} onOpenQuestionnaires={() => navigate({ panel: "evidence", evidenceSection: "requests", reviewOpen: false })} onOpenReviews={() => navigate({ panel: "reports", reviewOpen: false })} onOpenPhysical={() => navigate({ panel: "care", careSection: "physical", reviewOpen: false })} onSetUpMonitoring={() => { navigate({ panel: "care", careSection: "setup", reviewOpen: false }); setCareEntry({ type: "plan" }); }} onReviewParticipation={() => { navigate({ panel: "care", careSection: "setup", reviewOpen: false }); setCareEntry({ type: "participation", kind: "child_settings" }); }} pendingSetup={pendingSetup} setupCompleted={setupCompleted} onAddObservation={() => setRecordKind("observation")} /> : null}
+      {view.panel === "overview" ? <Overview patientId={patientId} onOpen={selectPanel} onOpenGoals={() => navigate({ panel: "goals", reviewOpen: false })} onOpenQuestionnaires={() => navigate({ panel: "evidence", evidenceSection: "requests", reviewOpen: false })} onOpenReviews={() => navigate({ panel: "reports", reviewOpen: false })} onOpenPhysical={() => navigate({ panel: "care", careSection: "physical", reviewOpen: false })} onSetUpMonitoring={() => { navigate({ panel: "care", careSection: "setup", reviewOpen: false }); setCareEntry({ type: "plan" }); }} onReviewParticipation={() => { navigate({ panel: "care", careSection: "setup", reviewOpen: false }); setCareEntry({ type: "participation", kind: "child_settings" }); }} pendingSetup={pendingSetup} setupCompleted={setupCompleted} onAddObservation={() => setRecordKind("observation")} /> : null}
       {view.panel === "care" ? <CareWorkspace patientId={patientId} activityLabel={<RecordActivityBadges items={activity.care.filter((item) => item.key !== "setup_needed")} />} onViewQuestionnaires={() => navigate({ panel: "evidence", evidenceSection: "requests", reviewOpen: false })} onSetupComplete={() => { setSetupCompleted(true); navigate({ panel: "overview", careSection: "records", reviewOpen: false }); }} section={view.careSection} onNavigate={(careSection) => navigate({ careSection })} externalEntry={careEntry} onEntryConsumed={() => setCareEntry(null)} setupReturnFocusRef={careSetupTrigger} emptyRecordAction={<ActionMenu label="Add first care record" actions={recordActions} variant="brand" alignToContainer />} /> : null}
+      {view.panel === "goals" ? <GoalsWorkspace key={patientId} patientId={patientId} /> : null}
       {view.panel === "evidence" ? <PatientEvidencePanel patientId={patientId} section={view.evidenceSection} onSectionChange={(evidenceSection) => navigate({ evidenceSection })} /> : null}
       {view.panel === "story" ? <Story patientId={patientId} newContributionIds={newStoryIds} emptyAction={<ActionMenu label="Add first contribution" actions={recordActions} variant="brand" alignToContainer />} /> : null}
       {view.panel === "sharing" ? <Sharing patientId={patientId} section={view.sharingSection ?? "messages"} onNavigate={(sharingSection) => navigate({ sharingSection })} /> : null}
@@ -133,53 +135,50 @@ function Overview({ patientId, onOpen, onOpenGoals, onOpenQuestionnaires, onOpen
   const observations = [
     ...state.everydayObservations.filter((item) => item.patientId === patientId).map((item) => ({ id: `observation-${item.id}`, kind: "Observation", date: item.observationDate, text: item.observation, by: item.informant })),
     ...state.strengthReflections.filter((item) => item.patientId === patientId).map((item) => ({ id: `strength-${item.id}`, kind: sentenceLabel(item.category), date: item.observedOn, text: item.reflection, by: item.informant })),
-  ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+  ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   const contributions = threadContributions(state, patientId);
   const multiPeriod = state.relationships.filter((item) => item.patientId === patientId && ["lead_clinician", "clinician"].includes(item.role)).length > 1 || reviews.length > 1;
 
-  return <div className="space-y-7">
+  return <div className="clinician-overview space-y-7">
     {setupCompleted && pendingSetup.length === 0 ? <p ref={completionMessage} role="status" tabIndex={-1} className="text-sm font-semibold text-success">Care setup complete.</p> : null}
-    <section aria-label="Care activity" className="border-b border-divider py-5">
-      <LabelValueList columns={3} className="min-w-0">
-        <LabelValue className="min-w-0" label="Now" actions={<>
-          <Button variant="ghost" className="px-0" onClick={onOpenQuestionnaires}>View questionnaires<ChevronRight className="size-4" aria-hidden="true" /></Button>
-          {physical ? <Button variant="ghost" className="px-0" onClick={onOpenPhysical}>View physical health<ChevronRight className="size-4" aria-hidden="true" /></Button> : null}
-        </>}>
-          <p>{requests.length ? `${requests.length} questionnaire${requests.length === 1 ? "" : "s"} open` : "No open questionnaires"}</p>
-          {physical ? <p className="mt-2 text-sm text-warning">Physical check due: {physical.label} · <time dateTime={physical.dueOn}>{displayDate(physical.dueOn)}</time></p> : null}
-        </LabelValue>
-        <LabelValue className="min-w-0 border-t border-divider pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6" label="Next">
-          {next?.displayName ?? "No questionnaire scheduled"}
-          {next ? <p className="mt-1 text-sm leading-6 text-text-secondary">{next.dueDate ? <>Due <time dateTime={next.dueDate}>{displayDate(next.dueDate)}</time></> : next.dueLabel}</p> : null}
-        </LabelValue>
-        <LabelValue className="min-w-0 border-t border-divider pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6" label="Later" actions={<Button variant="ghost" className="px-0" onClick={onOpenReviews}>View reviews<ChevronRight className="size-4" aria-hidden="true" /></Button>}>
-          {nextReview ? <>Review <time dateTime={nextReview}>{displayDate(nextReview)}</time></> : "No review date recorded"}
-        </LabelValue>
-      </LabelValueList>
-    </section>
-    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-      <div className="min-w-0 space-y-7 [&>section:first-child]:border-t-0 [&>section:first-child]:pt-0">
+    <div className="clinician-overview-context" aria-label="Care activity">
+      <svg className="clinician-overview-rings" aria-hidden="true" viewBox="0 0 340 340"><circle cx="170" cy="170" r="64" /><circle cx="170" cy="170" r="112" /><circle cx="170" cy="170" r="160" /></svg>
+      <section aria-labelledby="overview-questionnaires-heading" className="clinician-overview-questionnaires">
+        <h2 id="overview-questionnaires-heading" className="clinician-overview-summary">{requests.length ? `${requests.length} questionnaire${requests.length === 1 ? "" : "s"} open` : "No open questionnaires"}</h2>
+        <p className="clinician-overview-questionnaire-detail">{next ? <>{next.displayName}{next.dueDate ? <> is due <time dateTime={next.dueDate}>{displayDate(next.dueDate)}</time>.</> : next.dueLabel ? <> · {next.dueLabel}</> : null}</> : "No questionnaire scheduled."}</p>
+        {physical ? <p className="mt-3 text-sm text-warning">Physical check due: {physical.label} · <time dateTime={physical.dueOn}>{displayDate(physical.dueOn)}</time></p> : null}
+        <div className="clinician-overview-context-actions"><Button variant="secondary" onClick={onOpenQuestionnaires}>View questionnaires<ChevronRight className="size-4" aria-hidden="true" /></Button>{physical ? <Button variant="ghost" onClick={onOpenPhysical}>View physical health<ChevronRight className="size-4" aria-hidden="true" /></Button> : null}</div>
+      </section>
+      <Button variant="ghost" aria-label="View reviews" className="clinician-overview-review" onClick={onOpenReviews}>
+        <CalendarDays className="clinician-overview-review-icon" aria-hidden="true" />
+        <span className="clinician-overview-review-label">Next review</span>
+        <span className="clinician-overview-review-date">{nextReview ? <time dateTime={nextReview}>{displayDate(nextReview)}</time> : "No review date recorded"}</span>
+        <span className="clinician-overview-review-link">View reviews<ChevronRight className="size-4" aria-hidden="true" /></span>
+      </Button>
+    </div>
+    <div className="clinician-overview-grid">
+      <div className="clinician-overview-main">
         <GoalExperience patientId={patientId} compact appearance="overview" readOnly allowCreate={false} onViewAll={onOpenGoals} />
         <section aria-labelledby="overview-observations-heading" className="min-w-0 border-t border-divider pt-6">
           <header className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="overview-observations-heading" className="font-serif text-2xl text-heading">What people notice</h2>
             <Button variant="ghost" onClick={() => onOpen("story")}>View story</Button>
           </header>
-          {observations.length ? <DividerList className="mt-1">
-            {observations.map((item) => <article key={item.id} className="py-5 last:pb-0">
-              <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <Badge tone="info">{item.kind}</Badge>
-                <span className="text-xs text-text-secondary">{sentenceLabel(item.by)}</span>
-                <time dateTime={item.date} className="ml-auto text-xs text-text-secondary">{displayDate(item.date)}</time>
-              </header>
-              <RecordText className="mt-3 max-w-prose">{item.text}</RecordText>
+          {observations.length ? <DividerList className="clinician-overview-observations">
+            {observations.map((item) => <article key={item.id}>
+              <time dateTime={item.date} className="clinician-overview-record-date">{displayDate(item.date)}</time>
+              <RecordText className="max-w-prose">{item.text}</RecordText>
+              <div className="clinician-overview-record-source"><span>{item.kind}</span><span>{sentenceLabel(item.by)}</span></div>
             </article>)}
           </DividerList> : <EmptyState compact className="border-t-0" icon={MessageSquareText} title="No observations or strengths yet" description="Record something noticed in everyday life. Each observation keeps the date and the person reporting." action={<Button onClick={onAddObservation}>Record an observation</Button>} />}
         </section>
+    <div className="clinician-overview-detail-grid">
         {multiPeriod ? <section aria-label="Contribution overview" className="border-t border-divider pt-6"><ThreadLine contributions={contributions} size="strip" /><p className="mt-2 text-sm font-semibold text-heading">{threadSummary(contributions)}</p><p className="mt-1 text-xs text-text-secondary">Each mark shows that something was recorded. It is not a measure of progress.</p></section> : null}
         <OverviewLatest patientId={patientId} onOpenEvidence={() => onOpen("evidence")} />
+
+    </div>
       </div>
-      <aside aria-label="Care overview" className="min-w-0 border-t border-divider pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+      <aside aria-label="Care overview" className="clinician-overview-care">
         <section aria-labelledby="overview-care-heading">
           <header className="flex flex-col gap-6">
             <div className="min-w-0 space-y-1">
@@ -191,12 +190,13 @@ function Overview({ patientId, onOpen, onOpenGoals, onOpenQuestionnaires, onOpen
         </section>
       </aside>
     </div>
+
   </div>;
 }
 
 function Story({ patientId, emptyAction, newContributionIds }: { patientId: string; emptyAction: ReactNode; newContributionIds?: ReadonlySet<string> }) {
   const { state } = useDemo();
-  const contributions = threadContributions(state, patientId);
+  const contributions = threadContributions(state, patientId).filter((item) => /^(observation|strength)-/.test(item.id));
   return <div className="space-y-6"><CurrentStoryChapter patientId={patientId} emptyAction={emptyAction} newContributionIds={newContributionIds} /><EarlierChapters state={state} patientId={patientId} audience="clinician" /><Disclosure className="py-5"><summary>Contribution overview</summary><div className="mt-4"><ThreadLine contributions={contributions} size="strip" /><p className="mt-2 text-sm text-heading">{threadSummary(contributions)}</p><p className="mt-1 text-xs text-text-secondary">The markers illustrate the most recent {Math.min(12, contributions.length)} contributions. Shape and spacing do not show elapsed time or clinical progress. The dated chapters contain the record.</p></div></Disclosure></div>;
 }
 
