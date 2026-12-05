@@ -1,0 +1,45 @@
+{
+  "components": {
+    "components-section-navigation": {
+      "id": "components-section-navigation",
+      "name": "Sectionnavigation",
+      "path": "./src/stories/Navigation.stories.tsx",
+      "import": "import { PageHeader, Section, SectionContent, SectionHeader } from '../ui/section';\nimport { SectionNavigation } from '../ui/section-navigation';\nimport { SideMenuLayout } from '../ui/side-menu-layout';",
+      "stories": {
+        "components-section-navigation--links": {
+          "id": "components-section-navigation--links",
+          "name": "Links",
+          "snippet": "const Links = () => <NavigationExample mode=\"links\" />;",
+          "template": [
+            "const Links = () => <NavigationExample mode=\"links\" />;"
+          ]
+        },
+        "components-section-navigation--tabs": {
+          "id": "components-section-navigation--tabs",
+          "name": "Tabs",
+          "snippet": "const Tabs = () => <NavigationExample mode=\"tabs\" />;",
+          "template": [
+            "const Tabs = () => <NavigationExample mode=\"tabs\" />;"
+          ]
+        },
+        "components-section-navigation--steps": {
+          "id": "components-section-navigation--steps",
+          "name": "Steps",
+          "snippet": "const Steps = () => <NavigationExample mode=\"steps\" />;",
+          "template": [
+            "const Steps = () => <NavigationExample mode=\"steps\" />;"
+          ]
+        },
+        "components-section-navigation--shared-side-menu": {
+          "id": "components-section-navigation--shared-side-menu",
+          "name": "Shared Side Menu",
+          "snippet": "const SharedSideMenu = () => <SideMenuExample />;",
+          "template": [
+            "const SharedSideMenu = () => <SideMenuExample />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -16,7 +16,7 @@ export function storyContributionDetails(state: DemoState, development: StoryDev
   };
   const source = (record: { sourceKind?: string; sourceRecordKey?: string }) => {
     if (record.sourceKind) add("Recorded in", sentenceLabel(record.sourceKind));
-    add("Record reference", record.sourceRecordKey);
+
   };
   const find = <T extends { id: string }>(prefix: string, records: T[]): T | undefined => records.find((record) => development.id === `${prefix}-${record.id}`);
   const observation = find("observation", state.everydayObservations);
@@ -64,7 +64,7 @@ export function storyContributionDetails(state: DemoState, development: StoryDev
   const measurement = find("measurement", state.measurementResults);
   if (measurement) {
     add("Instrument version", measurement.instrumentVersion);
-    add("Result reference", measurement.id);
+
     add("Reported by", measurement.raterLabel || sentenceLabel(measurement.informant));
     const definition = state.instrumentDefinitions.find((item) => item.key === measurement.instrumentKey && item.version === measurement.instrumentVersion);
     for (const [key, value] of Object.entries(measurement.values)) add(definition?.definition.domains.find((domain) => domain.key === key)?.label ?? sentenceLabel(key), value);
@@ -81,7 +81,7 @@ export function storyContributionDetails(state: DemoState, development: StoryDev
   const shared = find("shared", state.receivedThreadItems);
   if (shared) {
     add("Source status", sentenceLabel(shared.currentStatus)); add("Review status", sentenceLabel(shared.clinicalStatus));
-    add("Source version", shared.originVersion); add("Record reference", shared.originRecordId);
+    add("Source version", shared.originVersion);
   }
   return result;
 }

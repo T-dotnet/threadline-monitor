@@ -1,0 +1,30 @@
+{
+  "components": {
+    "patterns-entry-safety": {
+      "id": "patterns-entry-safety",
+      "name": "EntrySafetyNotice",
+      "path": "./src/stories/CharterSafety.stories.tsx",
+      "import": "import { EntrySafetyNotice } from '../app/EntrySafetyNotice';",
+      "stories": {
+        "patterns-entry-safety--at-point-of-entry": {
+          "id": "patterns-entry-safety--at-point-of-entry",
+          "name": "At Point Of Entry",
+          "snippet": "const AtPointOfEntry = () => <EntrySafetyNotice />;",
+          "template": [
+            "const AtPointOfEntry = () => <EntrySafetyNotice",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

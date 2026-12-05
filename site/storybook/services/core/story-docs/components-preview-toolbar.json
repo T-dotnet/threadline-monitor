@@ -1,0 +1,53 @@
+{
+  "components": {
+    "components-preview-toolbar": {
+      "id": "components-preview-toolbar",
+      "name": "PreviewToolbar",
+      "path": "./src/stories/PreviewToolbar.stories.tsx",
+      "import": "import { ButtonLink } from '../ui/button';\nimport { PreviewToolbar } from '../ui/preview-toolbar';",
+      "stories": {
+        "components-preview-toolbar--checkpoint": {
+          "id": "components-preview-toolbar--checkpoint",
+          "name": "Checkpoint",
+          "snippet": "const Checkpoint = () => (\n  <PreviewToolbar\n    title=\"Feature parity checkpoint · 5188\"\n    description=\"Synthetic fixtures. No live database.\"\n  >\n    <ButtonLink variant=\"ghost\" href=\"http://127.0.0.1:5188/\">Open preview</ButtonLink>\n  </PreviewToolbar>\n);",
+          "template": [
+            "const Checkpoint = () => (\n  <PreviewToolbar",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Feature parity checkpoint · 5188\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Synthetic fixtures. No live database.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <ButtonLink variant=\"ghost\" href=\"http://127.0.0.1:5188/\">Open preview</ButtonLink>",
+              "space": "\n    "
+            },
+            "\n  </PreviewToolbar>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

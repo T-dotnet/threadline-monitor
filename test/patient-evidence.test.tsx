@@ -412,7 +412,7 @@ describe("Patient Evidence", () => {
     fireEvent.click(details);
     expect(details).toHaveAttribute("aria-expanded", "true");
     expect(within(row).getByRole("region", { name: /^Request details for/ })).toHaveAttribute("id", details.getAttribute("aria-controls"));
-    expect(within(row).getByText("Record reference: started")).toBeVisible();
+    expect(within(row).queryByText("Record reference: started")).not.toBeInTheDocument();
     expect(within(row).getByText("Instrument version")).toBeVisible();
     expect(within(row).getByText("2 Dec 2026")).toBeVisible();
     fireEvent.click(details);
@@ -464,7 +464,7 @@ describe("Patient Evidence", () => {
     expect(within(imported).getByText("teacher", { exact: true })).toBeVisible();
     expect(imported.querySelector("time")).toHaveAttribute("datetime", "2026-10-31");
     expect(within(imported).getByText("Source: Historical import")).toBeVisible();
-    expect(within(imported).getByText("Record reference: timeline-import")).toBeVisible();
+    expect(within(imported).queryByText("Record reference: timeline-import")).not.toBeInTheDocument();
     expect(imported).toHaveTextContent("Measured at source on 31 Oct 2026");
     expect(within(collected).getByText("Caregiver A", { exact: true })).toBeVisible();
     expect(collected.querySelector("time")).toHaveAttribute("datetime", "2026-12-02");

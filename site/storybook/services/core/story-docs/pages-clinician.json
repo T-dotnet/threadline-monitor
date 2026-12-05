@@ -1,0 +1,325 @@
+{
+  "components": {
+    "pages-clinician": {
+      "id": "pages-clinician",
+      "name": "Clinician",
+      "path": "./src/stories/ClinicianPages.stories.tsx",
+      "import": "import { PagePreview } from './page-preview';",
+      "stories": {
+        "pages-clinician--home": {
+          "id": "pages-clinician--home",
+          "name": "Home",
+          "snippet": "const Home = () => <PagePreview />;",
+          "template": [
+            "const Home = () => <PagePreview />;"
+          ]
+        },
+        "pages-clinician--clients": {
+          "id": "pages-clinician--clients",
+          "name": "Clients",
+          "snippet": "const Clients = () => <PagePreview route=\"#/clients\" />;",
+          "template": [
+            "const Clients = () => <PagePreview route=\"#/clients\" />;"
+          ]
+        },
+        "pages-clinician--empty-clients": {
+          "id": "pages-clinician--empty-clients",
+          "name": "Empty Clients",
+          "snippet": "const EmptyClients = () => <PagePreview route=\"#/clients\" />;",
+          "template": [
+            "const EmptyClients = () => <PagePreview route=\"#/clients\" />;"
+          ]
+        },
+        "pages-clinician--overview": {
+          "id": "pages-clinician--overview",
+          "name": "Overview",
+          "snippet": "const Overview = () => <PagePreview route={`${record}overview`} />;",
+          "template": [
+            "const Overview = () => <PagePreview route={`${record}overview`} />;"
+          ]
+        },
+        "pages-clinician--story": {
+          "id": "pages-clinician--story",
+          "name": "Story",
+          "snippet": "const Story = () => <PagePreview route={`${record}story`} />;",
+          "template": [
+            "const Story = () => <PagePreview route={`${record}story`} />;"
+          ]
+        },
+        "pages-clinician--care-records": {
+          "id": "pages-clinician--care-records",
+          "name": "Care Records",
+          "snippet": "const CareRecords = () => <PagePreview route={`${record}care`} />;",
+          "template": [
+            "const CareRecords = () => <PagePreview route={`${record}care`} />;"
+          ]
+        },
+        "pages-clinician--medication-and-treatment": {
+          "id": "pages-clinician--medication-and-treatment",
+          "name": "Medication And Treatment",
+          "snippet": "const MedicationAndTreatment = () => <PagePreview route={`${record}care/treatment`} />;",
+          "template": [
+            "const MedicationAndTreatment = () => <PagePreview route={`${record}care/treatment`} />;"
+          ]
+        },
+        "pages-clinician--interventions": {
+          "id": "pages-clinician--interventions",
+          "name": "Interventions",
+          "snippet": "const Interventions = () => <PagePreview route={`${record}care/interventions`} />;",
+          "template": [
+            "const Interventions = () => <PagePreview route={`${record}care/interventions`} />;"
+          ]
+        },
+        "pages-clinician--clinical-information": {
+          "id": "pages-clinician--clinical-information",
+          "name": "Clinical Information",
+          "snippet": "const ClinicalInformation = () => <PagePreview route={`${record}care/clinical`} />;",
+          "template": [
+            "const ClinicalInformation = () => <PagePreview route={`${record}care/clinical`} />;"
+          ]
+        },
+        "pages-clinician--physical-health": {
+          "id": "pages-clinician--physical-health",
+          "name": "Physical Health",
+          "snippet": "const PhysicalHealth = () => <PagePreview route={`${record}care/physical`} />;",
+          "template": [
+            "const PhysicalHealth = () => <PagePreview route={`${record}care/physical`} />;"
+          ]
+        },
+        "pages-clinician--tolerability": {
+          "id": "pages-clinician--tolerability",
+          "name": "Tolerability",
+          "snippet": "const Tolerability = () => <PagePreview route={`${record}care/tolerability`} />;",
+          "template": [
+            "const Tolerability = () => <PagePreview route={`${record}care/tolerability`} />;"
+          ]
+        },
+        "pages-clinician--sleep": {
+          "id": "pages-clinician--sleep",
+          "name": "Sleep",
+          "snippet": "const Sleep = () => <PagePreview route={`${record}care/sleep`} />;",
+          "template": [
+            "const Sleep = () => <PagePreview route={`${record}care/sleep`} />;"
+          ]
+        },
+        "pages-clinician--goals": {
+          "id": "pages-clinician--goals",
+          "name": "Goals",
+          "snippet": "const Goals = () => <PagePreview route={`${record}goals`} />;",
+          "template": [
+            "const Goals = () => <PagePreview route={`${record}goals`} />;"
+          ]
+        },
+        "pages-clinician--child-perspective": {
+          "id": "pages-clinician--child-perspective",
+          "name": "Child Perspective",
+          "snippet": "const ChildPerspective = () => <PagePreview route={`${record}care/child`} />;",
+          "template": [
+            "const ChildPerspective = () => <PagePreview route={`${record}care/child`} />;"
+          ]
+        },
+        "pages-clinician--care-setup": {
+          "id": "pages-clinician--care-setup",
+          "name": "Care Setup",
+          "snippet": "const CareSetup = () => <PagePreview route={`${record}care/setup`} />;",
+          "template": [
+            "const CareSetup = () => <PagePreview route={`${record}care/setup`} />;"
+          ]
+        },
+        "pages-clinician--monitoring-plan": {
+          "id": "pages-clinician--monitoring-plan",
+          "name": "Monitoring Plan",
+          "snippet": "const MonitoringPlan = () => <PagePreview route={`${record}care/plan`} />;",
+          "template": [
+            "const MonitoringPlan = () => <PagePreview route={`${record}care/plan`} />;"
+          ]
+        },
+        "pages-clinician--recording-checklist": {
+          "id": "pages-clinician--recording-checklist",
+          "name": "Recording Checklist",
+          "snippet": "const RecordingChecklist = () => <PagePreview route={`${record}care/before`} />;",
+          "template": [
+            "const RecordingChecklist = () => <PagePreview route={`${record}care/before`} />;"
+          ]
+        },
+        "pages-clinician--evidence-results": {
+          "id": "pages-clinician--evidence-results",
+          "name": "Evidence Results",
+          "snippet": "const EvidenceResults = () => <PagePreview route={`${record}evidence`} />;",
+          "template": [
+            "const EvidenceResults = () => <PagePreview route={`${record}evidence`} />;"
+          ]
+        },
+        "pages-clinician--questionnaires": {
+          "id": "pages-clinician--questionnaires",
+          "name": "Questionnaires",
+          "snippet": "const Questionnaires = () => <PagePreview route={`${record}evidence/requests`} />;",
+          "template": [
+            "const Questionnaires = () => <PagePreview route={`${record}evidence/requests`} />;"
+          ]
+        },
+        "pages-clinician--measurement-history": {
+          "id": "pages-clinician--measurement-history",
+          "name": "Measurement History",
+          "snippet": "const MeasurementHistory = () => <PagePreview route={`${record}evidence/history`} />;",
+          "template": [
+            "const MeasurementHistory = () => <PagePreview route={`${record}evidence/history`} />;"
+          ]
+        },
+        "pages-clinician--reviews": {
+          "id": "pages-clinician--reviews",
+          "name": "Reviews",
+          "snippet": "const Reviews = () => <PagePreview route={`${record}reviews`} />;",
+          "template": [
+            "const Reviews = () => <PagePreview route={`${record}reviews`} />;"
+          ]
+        },
+        "pages-clinician--clinical-review": {
+          "id": "pages-clinician--clinical-review",
+          "name": "Clinical Review",
+          "snippet": "const ClinicalReview = () => <PagePreview route={`${record}review`} />;",
+          "template": [
+            "const ClinicalReview = () => <PagePreview route={`${record}review`} />;"
+          ]
+        },
+        "pages-clinician--messages": {
+          "id": "pages-clinician--messages",
+          "name": "Messages",
+          "snippet": "const Messages = () => <PagePreview route={`${record}messages`} />;",
+          "template": [
+            "const Messages = () => <PagePreview route={`${record}messages`} />;"
+          ]
+        },
+        "pages-clinician--resources": {
+          "id": "pages-clinician--resources",
+          "name": "Resources",
+          "snippet": "const Resources = () => <PagePreview route={`${record}sharing/resources`} />;",
+          "template": [
+            "const Resources = () => <PagePreview route={`${record}sharing/resources`} />;"
+          ]
+        },
+        "pages-clinician--connected-products": {
+          "id": "pages-clinician--connected-products",
+          "name": "Connected Products",
+          "snippet": "const ConnectedProducts = () => <PagePreview route={`${record}sharing/connections`} />;",
+          "template": [
+            "const ConnectedProducts = () => <PagePreview route={`${record}sharing/connections`} />;"
+          ]
+        },
+        "pages-clinician--permissions": {
+          "id": "pages-clinician--permissions",
+          "name": "Permissions",
+          "snippet": "const Permissions = () => <PagePreview route={`${record}sharing/permissions`} />;",
+          "template": [
+            "const Permissions = () => <PagePreview route={`${record}sharing/permissions`} />;"
+          ]
+        },
+        "pages-clinician--settings": {
+          "id": "pages-clinician--settings",
+          "name": "Settings",
+          "snippet": "const Settings = () => <PagePreview route=\"#/settings\" />;",
+          "template": [
+            "const Settings = () => <PagePreview route=\"#/settings\" />;"
+          ]
+        },
+        "pages-clinician--notification-settings": {
+          "id": "pages-clinician--notification-settings",
+          "name": "Notification Settings",
+          "snippet": "const NotificationSettings = () => <PagePreview route=\"#/settings/notifications\" />;",
+          "template": [
+            "const NotificationSettings = () => <PagePreview route=\"#/settings/notifications\" />;"
+          ]
+        },
+        "pages-clinician--practice-settings": {
+          "id": "pages-clinician--practice-settings",
+          "name": "Practice Settings",
+          "snippet": "const PracticeSettings = () => <PagePreview route=\"#/settings/practice\" />;",
+          "template": [
+            "const PracticeSettings = () => <PagePreview route=\"#/settings/practice\" />;"
+          ]
+        },
+        "pages-clinician--privacy-and-security": {
+          "id": "pages-clinician--privacy-and-security",
+          "name": "Privacy And Security",
+          "snippet": "const PrivacyAndSecurity = () => <PagePreview route=\"#/settings/security\" />;",
+          "template": [
+            "const PrivacyAndSecurity = () => <PagePreview route=\"#/settings/security\" />;"
+          ]
+        },
+        "pages-clinician--help-and-support": {
+          "id": "pages-clinician--help-and-support",
+          "name": "Help And Support",
+          "snippet": "const HelpAndSupport = () => <PagePreview route=\"#/settings/support\" />;",
+          "template": [
+            "const HelpAndSupport = () => <PagePreview route=\"#/settings/support\" />;"
+          ]
+        },
+        "pages-clinician--legal-and-policies": {
+          "id": "pages-clinician--legal-and-policies",
+          "name": "Legal And Policies",
+          "snippet": "const LegalAndPolicies = () => <PagePreview route=\"#/settings/legal\" />;",
+          "template": [
+            "const LegalAndPolicies = () => <PagePreview route=\"#/settings/legal\" />;"
+          ]
+        },
+        "pages-clinician--evidence-library": {
+          "id": "pages-clinician--evidence-library",
+          "name": "Evidence Library",
+          "snippet": "const EvidenceLibrary = () => <PagePreview route=\"#/settings?explanation=storybook-layout\" />;",
+          "template": [
+            "const EvidenceLibrary = () => <PagePreview route=\"#/settings?explanation=storybook-layout\" />;"
+          ]
+        },
+        "pages-clinician--unavailable-record": {
+          "id": "pages-clinician--unavailable-record",
+          "name": "Unavailable Record",
+          "snippet": "const UnavailableRecord = () => <PagePreview route=\"#/clients/unavailable/overview\" />;",
+          "template": [
+            "const UnavailableRecord = () => <PagePreview route=\"#/clients/unavailable/overview\" />;"
+          ]
+        },
+        "pages-clinician--messages-with-thread": {
+          "id": "pages-clinician--messages-with-thread",
+          "name": "Messages With Thread",
+          "snippet": "const MessagesWithThread = () => <PagePreview route={`${record}messages`} />;",
+          "template": [
+            "const MessagesWithThread = () => <PagePreview route={`${record}messages`} />;"
+          ]
+        },
+        "pages-clinician--resources-available": {
+          "id": "pages-clinician--resources-available",
+          "name": "Resources Available",
+          "snippet": "const ResourcesAvailable = () => <PagePreview route={`${record}sharing/resources`} />;",
+          "template": [
+            "const ResourcesAvailable = () => <PagePreview route={`${record}sharing/resources`} />;"
+          ]
+        },
+        "pages-clinician--connected-product-example": {
+          "id": "pages-clinician--connected-product-example",
+          "name": "Connected Product Example",
+          "snippet": "const ConnectedProductExample = () => <PagePreview route={`${record}sharing/connections`} />;",
+          "template": [
+            "const ConnectedProductExample = () => <PagePreview route={`${record}sharing/connections`} />;"
+          ]
+        },
+        "pages-clinician--sharing": {
+          "id": "pages-clinician--sharing",
+          "name": "Sharing",
+          "snippet": "const Sharing = () => <PagePreview route={`${record}sharing`} />;",
+          "template": [
+            "const Sharing = () => <PagePreview route={`${record}sharing`} />;"
+          ]
+        },
+        "pages-clinician--message-inbox": {
+          "id": "pages-clinician--message-inbox",
+          "name": "Message Inbox",
+          "snippet": "const MessageInbox = () => <PagePreview route=\"#/messages\" />;",
+          "template": [
+            "const MessageInbox = () => <PagePreview route=\"#/messages\" />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

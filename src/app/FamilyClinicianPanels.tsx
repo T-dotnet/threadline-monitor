@@ -1,3 +1,4 @@
+import { EntrySafetyNotice } from "./EntrySafetyNotice";
 import { InlineDisclosure } from "../ui/inline-disclosure";
 import { Disclosure } from "../ui/disclosure";
 import { FormActions, FormField, FormIntro } from "../ui/form";
@@ -111,7 +112,7 @@ export function NewMessageDialog({ patientId, returnFocusRef, onClose, onCreated
   }
   return <Modal title="New message" context={patient?.givenName} closeLabel="Close new message" initialFocusSelector='[name="subject"]' returnFocusRef={returnFocusRef} busy={busy} onClose={onClose}
     footer={(requestClose) => <FormActions className="pt-0"><Button form={formId} type="submit" disabled={busy}><Send className="size-4" aria-hidden="true" />{busy ? "Recording..." : "Record message"}</Button><Button variant="secondary" disabled={busy} onClick={requestClose}>Cancel</Button></FormActions>}>
-    <FormIntro />
+    <EntrySafetyNotice /><FormIntro />
     <form id={formId} onSubmit={create} className="mt-5"><fieldset disabled={busy} className="space-y-5">
       <FormField label="Purpose"><Select name="type"><option value="information_request">Information request</option><option value="observation_clarification">Observation clarification</option><option value="care_coordination">Care coordination</option><option value="administrative">Administrative</option></Select></FormField>
       <FormField label="Subject" required><Input name="subject" maxLength={160} required /></FormField>

@@ -1,0 +1,61 @@
+{
+  "components": {
+    "components-brand-and-thread": {
+      "id": "components-brand-and-thread",
+      "name": "Brandandthread",
+      "path": "./src/stories/Brand.stories.tsx",
+      "import": "import { ThreadLine as MasterLine, ThreadMark as MasterMark } from '../ui/thread-line';\nimport { ThreadlineLogo as MasterLogo } from '../ui/brand';",
+      "stories": {
+        "components-brand-and-thread--threadline-logo": {
+          "id": "components-brand-and-thread--threadline-logo",
+          "name": "Threadline Logo",
+          "snippet": "const ThreadlineLogo = () => <MasterLogo className=\"w-48\" />;",
+          "template": [
+            "const ThreadlineLogo = () => <MasterLogo className=\"w-48\" />;"
+          ]
+        },
+        "components-brand-and-thread--inverse-logo": {
+          "id": "components-brand-and-thread--inverse-logo",
+          "name": "Inverse Logo",
+          "snippet": "const InverseLogo = () => <div className=\"bg-heading p-6\"><MasterLogo inverse className=\"w-48\" /></div>;",
+          "template": [
+            "const InverseLogo = () => <div className=\"bg-heading p-6\"><MasterLogo inverse className=\"w-48\" /></div>;"
+          ]
+        },
+        "components-brand-and-thread--thread-line": {
+          "id": "components-brand-and-thread--thread-line",
+          "name": "Thread Line",
+          "snippet": "const ThreadLine = () => <div className=\"max-w-3xl\"><MasterLine contributions={contributions} /><p className=\"mt-3 text-sm text-text-secondary\">Contribution marks show recorded items. Shape and spacing do not represent clinical progress.</p></div>;",
+          "template": [
+            "const ThreadLine = () => <div className=\"max-w-3xl\"><MasterLine contributions={contributions} /><p className=\"mt-3 text-sm text-text-secondary\">Contribution marks show recorded items. Shape and spacing do not represent clinical progress.</p></div>;"
+          ]
+        },
+        "components-brand-and-thread--thread-mark": {
+          "id": "components-brand-and-thread--thread-mark",
+          "name": "Thread Mark",
+          "snippet": "const ThreadMark = () => <MasterMark contribution={contributions[0]} />;",
+          "template": [
+            "const ThreadMark = () => <MasterMark contribution={contributions[0]} />;"
+          ]
+        },
+        "components-brand-and-thread--empty-thread": {
+          "id": "components-brand-and-thread--empty-thread",
+          "name": "Empty Thread",
+          "snippet": "const EmptyThread = () => <MasterLine contributions={[]} />;",
+          "template": [
+            "const EmptyThread = () => <MasterLine contributions={[]} />;"
+          ]
+        },
+        "components-brand-and-thread--new-contribution": {
+          "id": "components-brand-and-thread--new-contribution",
+          "name": "New Contribution",
+          "snippet": "const NewContribution = () => <MasterLine contributions={contributions} newContributionId=\"preview-3\" />;",
+          "template": [
+            "const NewContribution = () => <MasterLine contributions={contributions} newContributionId=\"preview-3\" />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

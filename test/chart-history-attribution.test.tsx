@@ -1,3 +1,5 @@
+import { instrumentName, recordedReporterName } from "../src/domain/presentation";
+import { displayDate } from "../src/domain/longitudinal";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { initialDemoState } from "../src/data/fixtures";
@@ -33,7 +35,8 @@ function openTable() {
 }
 
 function rowFor(table: HTMLElement, resultId: string) {
-  return within(table).getByText(resultId).closest("tr")!;
+  const result = currentState.measurementResults.find((item) => item.id === resultId)!;
+  return within(table).getByRole("button", { name: `View source: ${instrumentName(result.instrumentKey)}, ${recordedReporterName(currentState, result)}, ${displayDate(result.observedOn)}` }).closest("tr")!;
 }
 
 describe("Historical reporter attribution in chart provenance", () => {
@@ -59,8 +62,8 @@ describe("Historical reporter attribution in chart provenance", () => {
     expect(within(earlier).getByText("0.00")).toBeInTheDocument();
     expect(within(latest).getByText("Updated teacher label")).toBeInTheDocument();
     expect(within(latest).getByText("Collected in Threadline")).toBeInTheDocument();
-    expect(within(earlier).getByText("Rater reference: teacher-a")).toBeInTheDocument();
-    expect(within(latest).getByText("Rater reference: teacher-a")).toBeInTheDocument();
+    expect(within(earlier).queryByText("Rater reference: teacher-a")).not.toBeInTheDocument();
+    expect(within(latest).queryByText("Rater reference: teacher-a")).not.toBeInTheDocument();
   });
 
   it.each([
@@ -90,7 +93,7 @@ describe("Historical reporter attribution in chart provenance", () => {
     expect(within(rowFor(table, "reporter-b-source")).getByText("Caregiver")).toBeInTheDocument();
     expect(within(table).queryByText("Caregiver (1)")).not.toBeInTheDocument();
     expect(within(table).queryByText("Caregiver (2)")).not.toBeInTheDocument();
-    expect(within(table).getByText("Rater reference: caregiver-a")).toBeInTheDocument();
-    expect(within(table).getByText("Rater reference: caregiver-b")).toBeInTheDocument();
+    expect(within(table).queryByText("Rater reference: caregiver-a")).not.toBeInTheDocument();
+    expect(within(table).queryByText("Rater reference: caregiver-b")).not.toBeInTheDocument();
   });
 });

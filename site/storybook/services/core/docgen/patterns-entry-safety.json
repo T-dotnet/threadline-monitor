@@ -1,0 +1,18 @@
+{
+  "components": {
+    "patterns-entry-safety": {
+      "id": "patterns-entry-safety",
+      "path": "./src/stories/CharterSafety.stories.tsx",
+      "name": "EntrySafetyNotice",
+      "description": "Reuses the existing family Help and safety guidance at the point of entry.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EntrySafetyNotice",
+        "exportName": "EntrySafetyNotice",
+        "filePath": "src/app/EntrySafetyNotice.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

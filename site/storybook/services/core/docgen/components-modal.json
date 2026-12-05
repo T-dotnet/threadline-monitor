@@ -1,0 +1,557 @@
+{
+  "components": {
+    "components-modal": {
+      "id": "components-modal",
+      "path": "./src/stories/Modal.stories.tsx",
+      "name": "Modal",
+      "description": "A protected editing surface. The caller owns save outcomes and disabled form controls.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Modal",
+        "exportName": "Modal",
+        "filePath": "src/ui/modal.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "hideHeader": {
+            "name": "hideHeader",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Keep the accessible title while omitting the visual header.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "anchorRef": {
+            "name": "anchorRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<HTMLElement | null>"
+            },
+            "description": "A compact modal positioned beside its triggering control.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "onNavigateAway": {
+            "name": "onNavigateAway",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Dismiss local state when navigation already has a destination.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "(requestClose: () => void) => ReactNode"
+            },
+            "description": "Optional actions receive the same protected dismissal as Escape and the close control.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "busy": {
+            "name": "busy",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "dirty": {
+            "name": "dirty",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "context": {
+            "name": "context",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "closeLabel": {
+            "name": "closeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"Close dialog\""
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "initialFocusSelector": {
+            "name": "initialFocusSelector",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Use only when a specific field should precede the first available field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "resetKey": {
+            "name": "resetKey",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Change only after an acknowledged save or an intentional reset.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "returnFocusRef": {
+            "name": "returnFocusRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<HTMLElement | null>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          },
+          "backAction": {
+            "name": "backAction",
+            "required": false,
+            "type": {
+              "name": "{ label: string; onBack(): void; }"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/ui/modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/modal.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hideHeader": {
+          "name": "hideHeader",
+          "description": "Keep the accessible title while omitting the visual header.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "anchorRef": {
+          "name": "anchorRef",
+          "description": "A compact modal positioned beside its triggering control.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<HTMLElement | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<HTMLElement | null>"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onNavigateAway": {
+          "name": "onNavigateAway",
+          "description": "Dismiss local state when navigation already has a destination.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "Optional actions receive the same protected dismissal as Escape and the close control.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(requestClose: () => void) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(requestClose: () => void) => ReactNode"
+            }
+          }
+        },
+        "busy": {
+          "name": "busy",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "dirty": {
+          "name": "dirty",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "context": {
+          "name": "context",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Close dialog\""
+            }
+          }
+        },
+        "initialFocusSelector": {
+          "name": "initialFocusSelector",
+          "description": "Use only when a specific field should precede the first available field.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "resetKey": {
+          "name": "resetKey",
+          "description": "Change only after an acknowledged save or an intentional reset.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "returnFocusRef": {
+          "name": "returnFocusRef",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<HTMLElement | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<HTMLElement | null>"
+            }
+          }
+        },
+        "backAction": {
+          "name": "backAction",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ label: string; onBack(): void; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ label: string; onBack(): void; }"
+            }
+          }
+        }
+      }
+    }
+  }
+}

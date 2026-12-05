@@ -1,0 +1,8 @@
+{
+  "checkpoint": "clinician-5200",
+  "source_baseline": 5198,
+  "app_sha256": "fca94046294a5c7a9c530f886e1d3f315418b1db0e058df873feb377d87c69dd",
+  "catalogue_sha256": "40f01e959d768db4b00b1c629f461858e129335e5cffb350b3ad4501e121359e",
+  "draft_recovery": "Excluded by owner; unchanged",
+  "purpose": "Independent synthetic charter-fix checkpoint; preserves previous local services."
+}

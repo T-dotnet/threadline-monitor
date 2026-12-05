@@ -1,0 +1,14 @@
+{
+  "components": {
+    "pages-family": {
+      "id": "pages-family",
+      "path": "./src/stories/FamilyPages.stories.tsx",
+      "name": "Family",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/FamilyPages.stories.tsx: (4:0)\n> 4 | const meta = { title: \"Pages/Family\", parameters: { layout: \"fullscreen\", role: \"family\" } } satisfies Meta;\n    | ^\n\n./src/stories/FamilyPages.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { PagePreview } from \"./page-preview\";\n\nconst meta = { title: \"Pages/Family\", parameters: { layout: \"fullscreen\", role: \"family\" } } satisfies Meta;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\nexport const Home: Story = { render: () => <PagePreview /> };\nexport const WithMessagesAndUpdates: Story = { parameters: { familyActivity: true }, render: () => <PagePreview /> };\nexport const QuestionnaireTask: Story = { parameters: { familyActivity: true }, render: () => <PagePreview route=\"#/family/patient-priya/evidence?request=storybook-family-follow-up\" /> };\nexport const EmptyHome: Story = { parameters: { empty: true }, render: () => <PagePreview /> };\nexport const Story: Story = { render: () => <PagePreview route=\"#/family/patient-priya/story\" /> };\nexport const Evidence: Story = { render: () => <PagePreview route=\"#/family/patient-priya/evidence\" /> };\nexport const Sharing: Story = { render: () => <PagePreview route=\"#/family/patient-priya/sharing\" /> };\nexport const Messages: Story = { parameters: { familyActivity: true }, render: () => <PagePreview route=\"#/family/patient-priya/sharing/messages\" /> };\nexport const Resources: Story = { render: () => <PagePreview route=\"#/family/patient-priya/sharing/resources\" /> };\nexport const ConnectedProducts: Story = { render: () => <PagePreview route=\"#/family/patient-priya/sharing/connections\" /> };\nexport const CareTeamAndAccess: Story = { render: () => <PagePreview route=\"#/family/patient-priya/sharing/permissions\" /> };\nexport const Settings: Story = { render: () => <PagePreview route=\"#/settings\" /> };\nexport const NotificationSettings: Story = { render: () => <PagePreview route=\"#/settings/notifications\" /> };\nexport const ConnectedProductSettings: Story = { render: () => <PagePreview route=\"#/settings/connections\" /> };\n\nexport const Understanding: Story = { parameters: { familyActivity: true }, render: () => <PagePreview route=\"#/family/patient-priya/understanding\" /> };\nexport const Priorities: Story = { render: () => <PagePreview route=\"#/family/patient-priya/priorities\" /> };\nexport const Reviews: Story = { parameters: { familyActivity: true }, render: () => <PagePreview route=\"#/family/patient-priya/reviews\" /> };\n"
+      }
+    }
+  }
+}

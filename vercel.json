@@ -1,10 +1,17 @@
 {
-  "buildCommand": "npm run build:preview && npm run build-storybook && cp -R storybook-static dist-preview/storybook",
-  "outputDirectory": "dist-preview",
-  "rewrites": [
+  "framework": null,
+  "installCommand": "echo \"Using verified static checkpoint\"",
+  "buildCommand": "echo \"Using verified app and catalogue\"",
+  "outputDirectory": "site",
+  "headers": [
     {
-      "source": "/storybook",
-      "destination": "/storybook/index.html"
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

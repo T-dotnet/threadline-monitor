@@ -1,0 +1,30 @@
+{
+  "components": {
+    "patterns-record-grouping": {
+      "id": "patterns-record-grouping",
+      "name": "GroupedRecords",
+      "path": "./src/stories/RecordGrouping.stories.tsx",
+      "import": "import { RecordFilterField, RecordListControls, RecordSearchField } from '../ui/record-list-controls';\nimport { RecordGroup, RecordGroupingToggle } from '../ui/record-grouping';",
+      "stories": {
+        "patterns-record-grouping--responsive-controls": {
+          "id": "patterns-record-grouping--responsive-controls",
+          "name": "Responsive Controls",
+          "snippet": "const ResponsiveControls = () => <GroupedRecords />;",
+          "template": [
+            "const ResponsiveControls = () => <GroupedRecords",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

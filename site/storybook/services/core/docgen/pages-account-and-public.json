@@ -1,0 +1,14 @@
+{
+  "components": {
+    "pages-account-and-public": {
+      "id": "pages-account-and-public",
+      "path": "./src/stories/AccountPages.stories.tsx",
+      "name": "Accountandpublic",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/AccountPages.stories.tsx: (8:0)\n> 8 | const meta = { title: \"Pages/Account and public\", parameters: { layout: \"fullscreen\", role: \"signed-out\" } } satisfies Meta;\n    | ^\n\n./src/stories/AccountPages.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { SignIn } from \"../app/SignIn\";\nimport { PasswordRecovery } from \"../app/PasswordRecovery\";\nimport { AccountStatus } from \"../app/AccountStatus\";\nimport { LegalDocumentView } from \"../app/LegalDocumentView\";\nimport { ExternalCollection } from \"../app/ExternalCollection\";\n\nconst meta = { title: \"Pages/Account and public\", parameters: { layout: \"fullscreen\", role: \"signed-out\" } } satisfies Meta;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\nexport const SignInPage: Story = { render: () => <SignIn /> };\nexport const PasswordRecoveryPage: Story = { render: () => <PasswordRecovery /> };\nexport const PendingApproval: Story = { parameters: { role: \"pending\" }, render: () => <AccountStatus /> };\nexport const SuspendedAccount: Story = { parameters: { role: \"suspended\" }, render: () => <AccountStatus /> };\nexport const LegalAndPrivacy: Story = { render: () => <LegalDocumentView /> };\nexport const PrivacyPolicy: Story = { render: () => <LegalDocumentView policyKey=\"privacy_notice\" /> };\nexport const CollectionUnavailable: Story = { render: () => <ExternalCollection token=\"synthetic-unavailable-preview\" /> };\n"
+      }
+    }
+  }
+}

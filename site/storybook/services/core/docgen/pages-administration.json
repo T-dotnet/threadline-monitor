@@ -1,0 +1,14 @@
+{
+  "components": {
+    "pages-administration": {
+      "id": "pages-administration",
+      "path": "./src/stories/AdminPages.stories.tsx",
+      "name": "Administration",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/AdminPages.stories.tsx: (11:0)\n> 11 | const meta = { title: \"Pages/Administration\", parameters: { layout: \"fullscreen\", role: \"admin\" } } satisfies Meta;\n     | ^\n\n./src/stories/AdminPages.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { AdminHome } from \"../app/AdminHome\";\nimport { InstrumentLibrary } from \"../app/InstrumentLibrary\";\nimport { EvidenceLibrary } from \"../app/EvidenceLibrary\";\nimport { CommunicationsAdmin } from \"../app/CommunicationsAdmin\";\nimport { PlatformOperationsPanel } from \"../app/PlatformOperationsPanel\";\nimport { LegalCentre } from \"../app/LegalCentre\";\nimport { IntegrationReadinessPanel } from \"../app/IntegrationReadinessPanel\";\nimport { PageFrame } from \"./page-preview\";\n\nconst meta = { title: \"Pages/Administration\", parameters: { layout: \"fullscreen\", role: \"admin\" } } satisfies Meta;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\nexport const Accounts: Story = { render: () => <AdminHome /> };\nexport const Instruments: Story = { render: () => <PageFrame><InstrumentLibrary /></PageFrame> };\nexport const Evidence: Story = { render: () => <PageFrame><EvidenceLibrary embedded /></PageFrame> };\nexport const Communications: Story = { render: () => <PageFrame><CommunicationsAdmin /></PageFrame> };\nexport const Operations: Story = { render: () => <PageFrame><PlatformOperationsPanel /></PageFrame> };\nexport const Governance: Story = { render: () => <PageFrame><LegalCentre onOpenDocument={() => undefined} /></PageFrame> };\nexport const IntegrationReadiness: Story = { render: () => <PageFrame><IntegrationReadinessPanel /></PageFrame> };\n"
+      }
+    }
+  }
+}

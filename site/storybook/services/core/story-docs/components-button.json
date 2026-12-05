@@ -1,0 +1,394 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "path": "./src/stories/Button.stories.tsx",
+      "import": "import { Button, ButtonLink as MasterButtonLink } from '../ui/button';\nimport { Plus } from 'lucide-react';",
+      "stories": {
+        "components-button--primary": {
+          "id": "components-button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <Button variant=\"brand\" disabled={false}>\n    Save changes\n  </Button>\n);",
+          "template": [
+            "const Primary = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"brand\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Save changes",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-button--secondary": {
+          "id": "components-button--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => (\n  <Button variant=\"secondary\" disabled={false}>\n    Save changes\n  </Button>\n);",
+          "template": [
+            "const Secondary = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Save changes",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-button--ghost": {
+          "id": "components-button--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => (\n  <Button variant=\"ghost\" disabled={false}>\n    Save changes\n  </Button>\n);",
+          "template": [
+            "const Ghost = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Save changes",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-button--link": {
+          "id": "components-button--link",
+          "name": "Link",
+          "snippet": "const Link = () => <p className=\"text-sm leading-6\"><Button\n  variant=\"link\"\n  disabled={false}\n>\n  View details\n</Button></p>;",
+          "template": [
+            "const Link = () => <p className=\"text-sm leading-6\"><Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"link\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n  disabled={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  View details",
+              "space": "\n  "
+            },
+            "\n</Button></p>;"
+          ]
+        },
+        "components-button--destructive": {
+          "id": "components-button--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => (\n  <Button variant=\"danger\" disabled={false}>\n    Remove record\n  </Button>\n);",
+          "template": [
+            "const Destructive = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Remove record",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-button--disabled": {
+          "id": "components-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Button variant=\"brand\" disabled>Save changes</Button>;",
+          "template": [
+            "const Disabled = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"brand\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Save changes"
+            },
+            "</Button>;"
+          ]
+        },
+        "components-button--saving": {
+          "id": "components-button--saving",
+          "name": "Saving",
+          "snippet": "const Saving = () => (\n  <Button variant=\"brand\" disabled aria-busy>\n    Saving…\n  </Button>\n);",
+          "template": [
+            "const Saving = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"brand\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-busy",
+              "text": " aria-busy",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "aria-busy",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Saving…",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-button--with-icon": {
+          "id": "components-button--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => (\n  <Button variant=\"brand\" disabled={false}>\n    <><Plus className=\"size-4\" aria-hidden=\"true\" />Add care record</>\n  </Button>\n);",
+          "template": [
+            "const WithIcon = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"brand\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <><Plus className=\"size-4\" aria-hidden=\"true\" />Add care record</>",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-button--full-width": {
+          "id": "components-button--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => (\n  <Button variant=\"brand\" disabled={false} fullWidth>\n    Save changes\n  </Button>\n);",
+          "template": [
+            "const FullWidth = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"brand\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "disabled",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Save changes",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "components-button--button-link": {
+          "id": "components-button--button-link",
+          "name": "Button Link",
+          "snippet": "const ButtonLink = () => <div className=\"flex flex-wrap gap-3\"><MasterButtonLink href=\"#source\">Open source</MasterButtonLink><Button variant=\"secondary\">Share with family</Button></div>;",
+          "template": [
+            "const ButtonLink = () => <div className=\"flex flex-wrap gap-3\"><MasterButtonLink href=\"#source\">Open source</MasterButtonLink><Button variant=\"secondary\">Share with family</Button></div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

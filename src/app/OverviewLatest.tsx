@@ -1,3 +1,4 @@
+import { RecordedResultSource } from "./RecordedResultSource";
 import { LabelValue, LabelValueList } from "../ui/label-value";
 import { formatMeasurementValue } from "../domain/presentation";
 import { useId } from "react";
@@ -20,7 +21,7 @@ export function OverviewLatest({ patientId, onOpenEvidence }: { patientId: strin
   }
   const comparisons = [...latestByMeasure.values()];
   if (!comparisons.length) return null;
-  const rows = comparisons.map((item) => <MeasurementSummary key={item.key} item={item} />);
+  const rows = comparisons.map((item) => <MeasurementSummary key={item.key} item={item} patientId={patientId} />);
 
   return <section aria-labelledby={headingId} className="min-w-0 border-t border-divider pt-6">
     <header className="flex flex-wrap items-start justify-between gap-3">
@@ -34,11 +35,11 @@ export function OverviewLatest({ patientId, onOpenEvidence }: { patientId: strin
   </section>;
 }
 
-function MeasurementSummary({ item }: { item: StoryMeasurementComparison }) {
+function MeasurementSummary({ item, patientId }: { item: StoryMeasurementComparison; patientId: string }) {
   return <article className="grid min-w-0 grid-cols-2 items-start gap-x-6 gap-y-4 py-5 sm:grid-cols-[minmax(0,1.8fr)_minmax(0,0.7fr)_minmax(0,1fr)]">
     <div className="col-span-2 min-w-0 space-y-1 sm:col-span-1">
       <RecordHeading>{item.domain}</RecordHeading>
-      <RecordMetadata>{item.instrumentName}</RecordMetadata>
+      <RecordMetadata>{item.instrumentName} · {item.rater}</RecordMetadata><p className="text-xs leading-5 text-text-secondary">Latest reporting person for this measure; other perspectives are in All evidence.</p><RecordedResultSource patientId={patientId} resultId={item.latest.resultId} label="Latest source" />{item.previous ? <RecordedResultSource patientId={patientId} resultId={item.previous.resultId} label="Previous source" /> : null}
     </div>
     <LabelValueList columns={1}><LabelValue label="Latest score" variant="metric" detail={<>Collected <time dateTime={item.latest.date}>{displayDate(item.latest.date)}</time></>}>{formatMeasurementValue(item.latest.value)}</LabelValue></LabelValueList>
     {item.previous ? <LabelValueList columns={1}><LabelValue label="Previous score" variant="metric" detail={<time dateTime={item.previous.date}>{displayDate(item.previous.date)}</time>}>{formatMeasurementValue(item.previous.value)}</LabelValue></LabelValueList> : null}

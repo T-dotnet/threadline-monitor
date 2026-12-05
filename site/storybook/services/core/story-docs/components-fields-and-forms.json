@@ -1,0 +1,165 @@
+{
+  "components": {
+    "components-fields-and-forms": {
+      "id": "components-fields-and-forms",
+      "name": "Fieldsandforms",
+      "path": "./src/stories/Fields.stories.tsx",
+      "import": "import { Button } from '../ui/button';\nimport {\n  FormActions as MasterActions,\n  FormField as MasterField,\n  FormIntro as MasterIntro,\n} from '../ui/form';\nimport {\n  Checkbox as MasterCheckbox,\n  Input as MasterInput,\n  Radio as MasterRadio,\n  Select as MasterSelect,\n  Textarea as MasterTextarea,\n} from '../ui/input';\nimport {\n  RecordListControls as MasterControls,\n  RecordFilterField as MasterFilter,\n  RecordSearchField as MasterSearch,\n} from '../ui/record-list-controls';",
+      "stories": {
+        "components-fields-and-forms--input": {
+          "id": "components-fields-and-forms--input",
+          "name": "Input",
+          "snippet": "const Input = () => <label className=\"block text-sm font-semibold text-heading\">Record title<MasterInput className=\"mt-2\" placeholder=\"Enter a title\" /></label>;",
+          "template": [
+            "const Input = () => <label className=\"block text-sm font-semibold text-heading\">Record title<MasterInput className=\"mt-2\" placeholder=\"Enter a title\" /></label>;"
+          ]
+        },
+        "components-fields-and-forms--disabled-input": {
+          "id": "components-fields-and-forms--disabled-input",
+          "name": "Disabled Input",
+          "snippet": "const DisabledInput = () => <MasterField label=\"Record title\"><MasterInput disabled defaultValue=\"Unavailable field\" /></MasterField>;",
+          "template": [
+            "const DisabledInput = () => <MasterField label=\"Record title\"><MasterInput disabled defaultValue=\"Unavailable field\" /></MasterField>;"
+          ]
+        },
+        "components-fields-and-forms--invalid-input": {
+          "id": "components-fields-and-forms--invalid-input",
+          "name": "Invalid Input",
+          "snippet": "const InvalidInput = () => <MasterField label=\"Email\" required><MasterInput type=\"email\" aria-invalid=\"true\" aria-describedby=\"email-error\" defaultValue=\"example\" className=\"border-error\" /></MasterField>;",
+          "template": [
+            "const InvalidInput = () => <MasterField label=\"Email\" required><MasterInput type=\"email\" aria-invalid=\"true\" aria-describedby=\"email-error\" defaultValue=\"example\" className=\"border-error\" /></MasterField>;"
+          ]
+        },
+        "components-fields-and-forms--select": {
+          "id": "components-fields-and-forms--select",
+          "name": "Select",
+          "snippet": "const Select = () => <MasterField label=\"Record type\"><MasterSelect defaultValue=\"all\"><option value=\"all\">All care records</option><option value=\"observations\">Observations</option></MasterSelect></MasterField>;",
+          "template": [
+            "const Select = () => <MasterField label=\"Record type\"><MasterSelect defaultValue=\"all\"><option value=\"all\">All care records</option><option value=\"observations\">Observations</option></MasterSelect></MasterField>;"
+          ]
+        },
+        "components-fields-and-forms--disabled-select": {
+          "id": "components-fields-and-forms--disabled-select",
+          "name": "Disabled Select",
+          "snippet": "const DisabledSelect = () => <MasterField label=\"Record type\"><MasterSelect disabled defaultValue=\"all\"><option value=\"all\">All care records</option></MasterSelect></MasterField>;",
+          "template": [
+            "const DisabledSelect = () => <MasterField label=\"Record type\"><MasterSelect disabled defaultValue=\"all\"><option value=\"all\">All care records</option></MasterSelect></MasterField>;"
+          ]
+        },
+        "components-fields-and-forms--invalid-select": {
+          "id": "components-fields-and-forms--invalid-select",
+          "name": "Invalid Select",
+          "snippet": "const InvalidSelect = () => <><MasterField label=\"Record type\" required><MasterSelect required defaultValue=\"\" aria-invalid=\"true\" aria-describedby=\"record-type-error\" className=\"border-error\"><option value=\"\">Choose a record type</option><option value=\"observations\">Observations</option></MasterSelect></MasterField><p id=\"record-type-error\" className=\"mt-2 text-sm text-error\">Choose a record type.</p></>;",
+          "template": [
+            "const InvalidSelect = () => <><MasterField label=\"Record type\" required><MasterSelect required defaultValue=\"\" aria-invalid=\"true\" aria-describedby=\"record-type-error\" className=\"border-error\"><option value=\"\">Choose a record type</option><option value=\"observations\">Observations</option></MasterSelect></MasterField><p id=\"record-type-error\" className=\"mt-2 text-sm text-error\">Choose a record type.</p></>;"
+          ]
+        },
+        "components-fields-and-forms--textarea": {
+          "id": "components-fields-and-forms--textarea",
+          "name": "Textarea",
+          "snippet": "const Textarea = () => <MasterField label=\"Note\"><MasterTextarea placeholder=\"Add a synthetic note\" /></MasterField>;",
+          "template": [
+            "const Textarea = () => <MasterField label=\"Note\"><MasterTextarea placeholder=\"Add a synthetic note\" /></MasterField>;"
+          ]
+        },
+        "components-fields-and-forms--checkbox": {
+          "id": "components-fields-and-forms--checkbox",
+          "name": "Checkbox",
+          "snippet": "const Checkbox = () => <div className=\"space-y-3\"><label className=\"flex min-h-11 items-center gap-3 text-sm text-heading\"><MasterCheckbox defaultChecked />Optional reminders</label><label className=\"flex min-h-11 items-center gap-3 text-sm text-text-secondary\"><MasterCheckbox disabled />Unavailable option</label></div>;",
+          "template": [
+            "const Checkbox = () => <div className=\"space-y-3\"><label className=\"flex min-h-11 items-center gap-3 text-sm text-heading\"><MasterCheckbox defaultChecked />Optional reminders</label><label className=\"flex min-h-11 items-center gap-3 text-sm text-text-secondary\"><MasterCheckbox disabled />Unavailable option</label></div>;"
+          ]
+        },
+        "components-fields-and-forms--radio": {
+          "id": "components-fields-and-forms--radio",
+          "name": "Radio",
+          "snippet": "const Radio = () => <fieldset><legend className=\"text-sm font-semibold text-heading\">Layout preference</legend><label className=\"flex min-h-11 items-center gap-3 text-sm\"><MasterRadio name=\"preview-layout\" value=\"comfortable\" defaultChecked />Comfortable</label><label className=\"flex min-h-11 items-center gap-3 text-sm\"><MasterRadio name=\"preview-layout\" value=\"compact\" />Compact</label></fieldset>;",
+          "template": [
+            "const Radio = () => <fieldset><legend className=\"text-sm font-semibold text-heading\">Layout preference</legend><label className=\"flex min-h-11 items-center gap-3 text-sm\"><MasterRadio name=\"preview-layout\" value=\"comfortable\" defaultChecked />Comfortable</label><label className=\"flex min-h-11 items-center gap-3 text-sm\"><MasterRadio name=\"preview-layout\" value=\"compact\" />Compact</label></fieldset>;"
+          ]
+        },
+        "components-fields-and-forms--form-field": {
+          "id": "components-fields-and-forms--form-field",
+          "name": "Form Field",
+          "snippet": "const FormField = () => <div className=\"space-y-5\"><MasterField label=\"Title\" required><MasterInput required /></MasterField><MasterField label=\"Additional detail\"><MasterTextarea /></MasterField></div>;",
+          "template": [
+            "const FormField = () => <div className=\"space-y-5\"><MasterField label=\"Title\" required><MasterInput required /></MasterField><MasterField label=\"Additional detail\"><MasterTextarea /></MasterField></div>;"
+          ]
+        },
+        "components-fields-and-forms--form-intro": {
+          "id": "components-fields-and-forms--form-intro",
+          "name": "Form Intro",
+          "snippet": "const FormIntro = () => <MasterIntro />;",
+          "template": [
+            "const FormIntro = () => <MasterIntro />;"
+          ]
+        },
+        "components-fields-and-forms--form-actions": {
+          "id": "components-fields-and-forms--form-actions",
+          "name": "Form Actions",
+          "snippet": "const FormActions = () => <MasterActions><Button>Save record</Button><Button variant=\"secondary\">Cancel</Button></MasterActions>;",
+          "template": [
+            "const FormActions = () => <MasterActions><Button>Save record</Button><Button variant=\"secondary\">Cancel</Button></MasterActions>;"
+          ]
+        },
+        "components-fields-and-forms--record-list-controls": {
+          "id": "components-fields-and-forms--record-list-controls",
+          "name": "Record List Controls",
+          "snippet": "const RecordListControls = () => <Filters />;",
+          "template": [
+            "const RecordListControls = () => <Filters />;"
+          ]
+        },
+        "components-fields-and-forms--toolbar": {
+          "id": "components-fields-and-forms--toolbar",
+          "name": "Toolbar",
+          "snippet": "const Toolbar = () => <Filters toolbar />;",
+          "template": [
+            "const Toolbar = () => <Filters toolbar />;"
+          ]
+        },
+        "components-fields-and-forms--record-filter-field": {
+          "id": "components-fields-and-forms--record-filter-field",
+          "name": "Record Filter Field",
+          "snippet": "const RecordFilterField = () => <Filters />;",
+          "template": [
+            "const RecordFilterField = () => <Filters />;"
+          ]
+        },
+        "components-fields-and-forms--record-search-field": {
+          "id": "components-fields-and-forms--record-search-field",
+          "name": "Record Search Field",
+          "snippet": "const RecordSearchField = () => <Filters />;",
+          "template": [
+            "const RecordSearchField = () => <Filters />;"
+          ]
+        },
+        "components-fields-and-forms--client-filters": {
+          "id": "components-fields-and-forms--client-filters",
+          "name": "Client Filters",
+          "snippet": "const ClientFilters = () => <ListControlLayouts layout=\"clients\" />;",
+          "template": [
+            "const ClientFilters = () => <ListControlLayouts layout=\"clients\" />;"
+          ]
+        },
+        "components-fields-and-forms--evidence-filters": {
+          "id": "components-fields-and-forms--evidence-filters",
+          "name": "Evidence Filters",
+          "snippet": "const EvidenceFilters = () => <ListControlLayouts layout=\"evidence\" />;",
+          "template": [
+            "const EvidenceFilters = () => <ListControlLayouts layout=\"evidence\" />;"
+          ]
+        },
+        "components-fields-and-forms--single-search": {
+          "id": "components-fields-and-forms--single-search",
+          "name": "Single Search",
+          "snippet": "const SingleSearch = () => <ListControlLayouts layout=\"single\" />;",
+          "template": [
+            "const SingleSearch = () => <ListControlLayouts layout=\"single\" />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

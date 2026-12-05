@@ -4,7 +4,7 @@ import { FileText } from "lucide-react";
 import { useState } from "react";
 import type { InstrumentDefinition, MeasurementResponse, ResponseValue } from "../domain/instrument";
 import { displayDate } from "../domain/longitudinal";
-import { instrumentName, roleName, scoreMethodName, titleCase } from "../domain/presentation";
+import { instrumentName, roleName, scoreMethodName, titleCase, sourceVersionLabel } from "../domain/presentation";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Disclosure } from "../ui/disclosure";
@@ -83,11 +83,11 @@ function SubmissionReadingView({ patientId, resultId, importId, domainKey, onBus
     <InlineDisclosure label="Source" accessibleLabel={`Source and scoring details for ${focused ? selectedDomainLabel : measure}, ${person}, ${displayDate(observedOn)}`} className="mt-5">
       <LabelValueList className="mt-4 min-w-0">
         <SourceValue label="Source">{sourceLabel}</SourceValue>
-        <SourceValue label="Instrument version">{instrumentVersion}</SourceValue>
-        {scoringKey ? <SourceValue label="Scoring method">{scoreMethodName(scoringKey)}{scoringVersion ? <span className="mt-1 block text-xs">Version {scoringVersion}</span> : null}</SourceValue> : null}
-        <SourceValue label="Record reference">{sourceId}</SourceValue>
-        {imported ? <><SourceValue label="Imported"><time dateTime={imported.importedAt}>{displayDate(imported.importedAt)}</time></SourceValue>{text(original.sourceSystem) ? <SourceValue label="Source system">{text(original.sourceSystem)}</SourceValue> : null}{text(original.sourceRecordId) ? <SourceValue label="Source record">{text(original.sourceRecordId)}</SourceValue> : null}{text(original.sourceVersion) ? <SourceValue label="Source version">{text(original.sourceVersion)}</SourceValue> : null}</> : null}
-        {text(authorisation.reference) ? <SourceValue label="Sharing authorisation">{text(authorisation.grantedByRole) ? <span className="block">Granted by {roleName(String(authorisation.grantedByRole))}</span> : null}{text(authorisation.reference)}</SourceValue> : null}
+        <SourceValue label="Instrument version">{sourceVersionLabel(instrumentVersion)}</SourceValue>
+        {scoringKey ? <SourceValue label="Scoring method">{scoreMethodName(scoringKey)}{scoringVersion ? <span className="mt-1 block text-xs">{sourceVersionLabel(scoringVersion)}</span> : null}</SourceValue> : null}
+
+        {imported ? <><SourceValue label="Imported"><time dateTime={imported.importedAt}>{displayDate(imported.importedAt)}</time></SourceValue>{text(original.sourceSystem) ? <SourceValue label="Source system">{text(original.sourceSystem)}</SourceValue> : null}{text(original.sourceVersion) ? <SourceValue label="Source version">{text(original.sourceVersion)}</SourceValue> : null}</> : null}
+        {text(authorisation.reference) ? <SourceValue label="Sharing authorisation">{text(authorisation.grantedByRole) ? <span className="block">Granted by {roleName(String(authorisation.grantedByRole))}</span> : null}</SourceValue> : null}
       </LabelValueList>
       <p className="mt-4 text-xs leading-6 text-text-secondary">Missing responses retain their recorded state and are not converted to zero. Recorded changes do not establish a treatment effect.</p>
     </InlineDisclosure>

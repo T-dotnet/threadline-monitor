@@ -1,0 +1,73 @@
+{
+  "components": {
+    "components-record-results-status": {
+      "id": "components-record-results-status",
+      "name": "RecordResultsStatus",
+      "path": "./src/stories/RecordResultsStatus.stories.tsx",
+      "import": "import { Button } from '../ui/button';\nimport { RecordResultsStatus } from '../ui/record-list-controls';",
+      "stories": {
+        "components-record-results-status--all-results": {
+          "id": "components-record-results-status--all-results",
+          "name": "All Results",
+          "snippet": "const AllResults = () => (\n  <RecordResultsStatus>\n    Showing 4 of 4 goals · In progress first\n  </RecordResultsStatus>\n);",
+          "template": [
+            "const AllResults = () => (\n  <RecordResultsStatus",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Showing 4 of 4 goals · In progress first",
+              "space": "\n    "
+            },
+            "\n  </RecordResultsStatus>\n);"
+          ]
+        },
+        "components-record-results-status--no-results": {
+          "id": "components-record-results-status--no-results",
+          "name": "No Results",
+          "snippet": "const NoResults = () => (\n  <RecordResultsStatus>\n    Showing 0 of 4 goals\n  </RecordResultsStatus>\n);",
+          "template": [
+            "const NoResults = () => (\n  <RecordResultsStatus",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Showing 0 of 4 goals",
+              "space": "\n    "
+            },
+            "\n  </RecordResultsStatus>\n);"
+          ]
+        },
+        "components-record-results-status--with-filter-action": {
+          "id": "components-record-results-status--with-filter-action",
+          "name": "With Filter Action",
+          "snippet": "const WithFilterAction = () => <FilteredExample />;",
+          "template": [
+            "const WithFilterAction = () => <FilteredExample />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

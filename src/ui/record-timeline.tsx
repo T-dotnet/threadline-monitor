@@ -52,7 +52,7 @@ export function RecordTimelineEntry({ recordId, title, date, dateLabel, dateFall
   const recordedDate = date ? <time dateTime={date}>{dateLabel ? `${dateLabel} ` : ""}{displayDate(date)}</time> : <span>{dateFallback}</span>;
   const attribution = sourceDisclosure ?? <div data-ui="record-source" className="mt-4 min-w-0 space-y-1 text-xs font-normal leading-[1.5] text-text-secondary">
     {showSource ? <p>Source: {sentenceLabel(source || "Recorded in Threadline")}</p> : null}
-    {sourceRecordKey ? <p className="[overflow-wrap:anywhere]">Record reference: {sourceRecordKey}</p> : null}
+
     {sourceDetails ? <InlineDisclosure label={sourceLabel} accessibleLabel={`${sourceLabel} for ${title}${informant ? `, ${informant}` : ""}${date ? `, ${displayDate(date)}` : ""}`}>{sourceDetails}</InlineDisclosure> : null}
   </div>;
   return <li data-ui="record-timeline-entry" data-record-id={recordId} hidden={hidden} className={hidden ? "hidden" : request ? "py-5" : "grid gap-2 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-3"}>

@@ -1,0 +1,37 @@
+{
+  "components": {
+    "components-modal": {
+      "id": "components-modal",
+      "name": "Modal",
+      "path": "./src/stories/Modal.stories.tsx",
+      "import": "import { Button } from '../ui/button';\nimport { FormField } from '../ui/form';\nimport { Input, Textarea } from '../ui/input';\nimport { Modal } from '../ui/modal';",
+      "stories": {
+        "components-modal--closed": {
+          "id": "components-modal--closed",
+          "name": "Closed",
+          "snippet": "const Closed = () => <ModalExample />;",
+          "template": [
+            "const Closed = () => <ModalExample />;"
+          ]
+        },
+        "components-modal--editing": {
+          "id": "components-modal--editing",
+          "name": "Editing",
+          "snippet": "const Editing = () => <ModalExample initiallyOpen />;",
+          "template": [
+            "const Editing = () => <ModalExample initiallyOpen />;"
+          ]
+        },
+        "components-modal--busy": {
+          "id": "components-modal--busy",
+          "name": "Busy",
+          "snippet": "const Busy = () => <ModalExample initiallyOpen busy />;",
+          "template": [
+            "const Busy = () => <ModalExample initiallyOpen busy />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

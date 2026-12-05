@@ -1,0 +1,214 @@
+{
+  "v": 1,
+  "components": {
+    "pages-account-and-public": {
+      "id": "pages-account-and-public",
+      "name": "Accountandpublic",
+      "docgen": {
+        "$ref": "../services/core/docgen/pages-account-and-public.json#/components/pages-account-and-public"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/pages-account-and-public.json#/components/pages-account-and-public"
+      }
+    },
+    "pages-administration": {
+      "id": "pages-administration",
+      "name": "Administration",
+      "docgen": {
+        "$ref": "../services/core/docgen/pages-administration.json#/components/pages-administration"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/pages-administration.json#/components/pages-administration"
+      }
+    },
+    "components-brand-and-thread": {
+      "id": "components-brand-and-thread",
+      "name": "Brandandthread",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-brand-and-thread.json#/components/components-brand-and-thread"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-brand-and-thread.json#/components/components-brand-and-thread"
+      }
+    },
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-button.json#/components/components-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-button.json#/components/components-button"
+      }
+    },
+    "patterns-care-forms": {
+      "id": "patterns-care-forms",
+      "name": "Careforms",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-care-forms.json#/components/patterns-care-forms"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-care-forms.json#/components/patterns-care-forms"
+      }
+    },
+    "patterns-entry-safety": {
+      "id": "patterns-entry-safety",
+      "name": "EntrySafetyNotice",
+      "description": "Reuses the existing family Help and safety guidance at the point of entry.",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-entry-safety.json#/components/patterns-entry-safety"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-entry-safety.json#/components/patterns-entry-safety"
+      }
+    },
+    "pages-clinician": {
+      "id": "pages-clinician",
+      "name": "Clinician",
+      "docgen": {
+        "$ref": "../services/core/docgen/pages-clinician.json#/components/pages-clinician"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/pages-clinician.json#/components/pages-clinician"
+      }
+    },
+    "pages-family": {
+      "id": "pages-family",
+      "name": "Family",
+      "docgen": {
+        "$ref": "../services/core/docgen/pages-family.json#/components/pages-family"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/pages-family.json#/components/pages-family"
+      }
+    },
+    "components-feedback-and-actions": {
+      "id": "components-feedback-and-actions",
+      "name": "Feedbackandactions",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-feedback-and-actions.json#/components/components-feedback-and-actions"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-feedback-and-actions.json#/components/components-feedback-and-actions"
+      }
+    },
+    "components-fields-and-forms": {
+      "id": "components-fields-and-forms",
+      "name": "Fieldsandforms",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-fields-and-forms.json#/components/components-fields-and-forms"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-fields-and-forms.json#/components/components-fields-and-forms"
+      }
+    },
+    "components-label-and-value": {
+      "id": "components-label-and-value",
+      "name": "LabelValue",
+      "description": "A read-only label and value, grouped inside a parent definition list.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-label-and-value.json#/components/components-label-and-value"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-label-and-value.json#/components/components-label-and-value"
+      }
+    },
+    "components-modal": {
+      "id": "components-modal",
+      "name": "Modal",
+      "description": "A protected editing surface. The caller owns save outcomes and disabled form controls.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-modal.json#/components/components-modal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-modal.json#/components/components-modal"
+      }
+    },
+    "components-section-navigation": {
+      "id": "components-section-navigation",
+      "name": "Sectionnavigation",
+      "description": "The master content surface. Sections share one divider and have no enclosing box.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-section-navigation.json#/components/components-section-navigation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-section-navigation.json#/components/components-section-navigation"
+      }
+    },
+    "components-preview-toolbar": {
+      "id": "components-preview-toolbar",
+      "name": "PreviewToolbar",
+      "description": "Shared local-preview chrome; application routes keep their existing shell.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-preview-toolbar.json#/components/components-preview-toolbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-preview-toolbar.json#/components/components-preview-toolbar"
+      }
+    },
+    "components-record-disclosure-summary": {
+      "id": "components-record-disclosure-summary",
+      "name": "RecordDisclosureSummary",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-record-disclosure-summary.json#/components/components-record-disclosure-summary"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-record-disclosure-summary.json#/components/components-record-disclosure-summary"
+      }
+    },
+    "patterns-record-grouping": {
+      "id": "patterns-record-grouping",
+      "name": "GroupedRecords",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-record-grouping.json#/components/patterns-record-grouping"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-record-grouping.json#/components/patterns-record-grouping"
+      }
+    },
+    "components-record-results-status": {
+      "id": "components-record-results-status",
+      "name": "RecordResultsStatus",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-record-results-status.json#/components/components-record-results-status"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-record-results-status.json#/components/components-record-results-status"
+      }
+    },
+    "components-divider-surfaces": {
+      "id": "components-divider-surfaces",
+      "name": "Dividersurfaces",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-divider-surfaces.json#/components/components-divider-surfaces"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-divider-surfaces.json#/components/components-divider-surfaces"
+      }
+    },
+    "foundations-threadline-system": {
+      "id": "foundations-threadline-system",
+      "name": "Threadlinesystem",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-threadline-system.json#/components/foundations-threadline-system"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-threadline-system.json#/components/foundations-threadline-system"
+      }
+    },
+    "components-record-timeline": {
+      "id": "components-record-timeline",
+      "name": "Recordtimeline",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-record-timeline.json#/components/components-record-timeline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-record-timeline.json#/components/components-record-timeline"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

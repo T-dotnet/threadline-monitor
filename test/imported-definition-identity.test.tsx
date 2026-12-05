@@ -150,7 +150,7 @@ describe("Imported questionnaire definition identity", () => {
     expect(screen.getByText("19 Nov 2026")).toBeVisible();
     expect(screen.getByText("Original source parent")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: /^Source and scoring details for/ }));
-    for (const value of ["source-record", "source-authorisation", "Interface source", "exact-import", "1 Dec 2026"]) expect(screen.getByText(value, { exact: true })).toBeVisible();
+    for (const value of ["Interface source", "1 Dec 2026"]) expect(screen.getByText(value, { exact: true })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Establish treatment baseline" }));
     expect(hook.confirmMeasurementBaseline).toHaveBeenCalledExactlyOnceWith(patientId, { measurementImportId: "exact-import" }, "treatment_baseline", "Clinician-confirmed treatment baseline");
     expect(onBusyChange).toHaveBeenLastCalledWith(true);

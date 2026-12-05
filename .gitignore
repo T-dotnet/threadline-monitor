@@ -20,3 +20,6 @@ restricted-instruments/
 .impeccable/hook.cache.json
 
 /node_modules
+
+/storybook-family-static/
+/site/

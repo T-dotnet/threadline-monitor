@@ -1,0 +1,104 @@
+{
+  "components": {
+    "components-record-disclosure-summary": {
+      "id": "components-record-disclosure-summary",
+      "path": "./src/stories/RecordDisclosureSummary.stories.tsx",
+      "name": "RecordDisclosureSummary",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RecordDisclosureSummary",
+        "exportName": "RecordDisclosureSummary",
+        "filePath": "src/ui/record-grouping.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/record-grouping.tsx"
+              }
+            ]
+          },
+          "count": {
+            "name": "count",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/record-grouping.tsx"
+              }
+            ]
+          },
+          "badges": {
+            "name": "badges",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/ui/record-grouping.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "count": {
+          "name": "count",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "badges": {
+          "name": "badges",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

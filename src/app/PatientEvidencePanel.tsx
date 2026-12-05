@@ -5,7 +5,7 @@ import { ChevronRight, ClipboardList, Search } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { outstandingCheckInWorkload } from "../domain/check-in-burden";
 import { displayDate, measurementDomainLabel, measurementSeries, type MeasurementSeries } from "../domain/longitudinal";
-import { instrumentName, roleName, scoreMethodName, formatMeasurementValue } from "../domain/presentation";
+import { instrumentName, roleName, scoreMethodName, formatMeasurementValue, sourceVersionLabel, recordedReporterName } from "../domain/presentation";
 import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
 import { EvidenceInfo } from "../ui/evidence-info";
@@ -54,7 +54,7 @@ export function PatientEvidencePanel({ patientId, section, onSectionChange }: {
     const domainKey = item.key.split("|")[4];
     const domain = definition?.definition.domains?.find((domain) => domain.key === domainKey)?.label ?? measurementDomainLabel(result.instrumentKey, domainKey);
     const measure = definition?.displayName ?? instrumentName(result.instrumentKey);
-    const person = result.raterLabel ?? roleName(result.informant);
+    const person = recordedReporterName(state, result);
     const personKey = JSON.stringify([result.informant, result.raterKey ?? null]);
     return { kind: "series" as const, key: item.key, date: latest.date, series: item, measure, measureKey: result.instrumentKey, person, personKey,
       searchText: [measure, domain, person, roleName(result.informant), ...item.points.flatMap((point) => [displayDate(point.date), point.date])].join(" ").toLocaleLowerCase("en-AU") };
@@ -103,6 +103,7 @@ export function PatientEvidencePanel({ patientId, section, onSectionChange }: {
         {!outstanding ? <Button ref={questionnairesTrigger} variant="ghost" className="px-0 py-0 hover:bg-transparent" aria-haspopup="dialog" onClick={openQuestionnaires}><Badge tone="neutral">Evidence collections</Badge></Button> : null}</div>
       </div>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-text-secondary">Results and questionnaires, with each person's perspective kept separate.</p>
+      {state.strengthReflections.filter((item) => item.patientId === patientId).slice(0, 1).map((item) => <p key={item.id} className="mt-3 max-w-2xl text-sm leading-6 text-text-secondary"><strong className="text-heading">Strength to keep in view:</strong> {item.reflection} · {roleName(item.informant)} · {displayDate(item.observedOn)}</p>)}
     </header>
     {outstanding ? <ActionNotice label="Outstanding evidence collections" title={`${outstanding} evidence collection${outstanding === 1 ? " is" : "s are"} outstanding`}
       description="Responses are still needed. Review the open requests and their status."
@@ -146,7 +147,7 @@ function MeasurementResultGroup({ patientId, series, contextSeries, onViewRespon
     <section aria-labelledby={`${id}-heading`} className="min-w-0">
       <header>
         <div className="flex min-w-0 flex-col items-start gap-2"><RecordHeading id={`${id}-heading`} level={3} variant="domain">{domain}</RecordHeading><Badge tone="info">{definition?.displayName ?? instrumentName(result.instrumentKey)}</Badge></div>
-        <p className="mt-2 break-words text-xs leading-5 text-text-secondary">Instrument version {result.instrumentVersion} · {scoreMethodName(result.scoringKey)} version {result.scoringVersion}</p>
+        <p className="mt-2 break-words text-xs leading-5 text-text-secondary">{sourceVersionLabel(result.instrumentVersion)} · {scoreMethodName(result.scoringKey)}</p>
       </header>
       <div className="mt-5 grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(18rem,2fr)_minmax(0,3fr)] lg:gap-8">
         <div className="min-w-0 divide-y divide-divider">{series.map((item) => <LatestReporterResult key={item.key} series={item} onViewResponses={onViewResponses} />)}</div>
@@ -166,7 +167,7 @@ function LatestReporterResult({ series, onViewResponses }: { series: Measurement
   const domainKey = series.key.split("|")[4];
   const definition = state.instrumentDefinitions.find((item) => item.key === result.instrumentKey && item.version === result.instrumentVersion);
   const domain = definition?.definition.domains?.find((item) => item.key === domainKey)?.label ?? measurementDomainLabel(result.instrumentKey, domainKey);
-  const person = result.raterLabel ?? roleName(result.informant);
+  const person = recordedReporterName(state, result);
   return <article aria-label={`${domain}, ${person}`} className="min-w-0 py-4 first:pt-0 last:pb-0">
       <div className="min-w-0">
         <div className="min-w-0">
@@ -184,8 +185,8 @@ function LatestReporterResult({ series, onViewResponses }: { series: Measurement
         </div>
       </div>
     {showSource ? <div id={`${id}-source`} role="region" aria-label={`Source for ${domain}, ${person}`} className="mt-5 border-t border-divider pt-4 text-sm">
-      <LabelValueList><LabelValue label="Instrument">{definition?.displayName ?? instrumentName(result.instrumentKey)} · Version {result.instrumentVersion}</LabelValue><LabelValue label="Scoring method">{scoreMethodName(result.scoringKey)} · Version {result.scoringVersion}</LabelValue><LabelValue label="Source">{result.sourceKind === "historical_import" ? "Historical import" : "Collected in Threadline"}</LabelValue><LabelValue label="Record reference">{result.id}</LabelValue></LabelValueList>
-      <p className="mt-3 max-w-2xl text-xs leading-5 text-text-secondary">Different instruments, versions, scoring methods and individual raters remain separate. Recorded changes do not establish a treatment effect.</p>
+      <LabelValueList><LabelValue label="Instrument">{definition?.displayName ?? instrumentName(result.instrumentKey)} · {sourceVersionLabel(result.instrumentVersion)}</LabelValue><LabelValue label="Scoring method">{scoreMethodName(result.scoringKey)} · {sourceVersionLabel(result.scoringVersion)}</LabelValue><LabelValue label="Source">{result.sourceKind === "historical_import" ? "Historical import" : "Collected in Threadline"}</LabelValue><LabelValue label="Person reporting">{person}</LabelValue><LabelValue label="Observation date">{displayDate(result.observedOn)}</LabelValue></LabelValueList>
+      <Button variant="ghost" onClick={(event) => onViewResponses(result.id, event.currentTarget, domainKey)}>View responses</Button><p className="mt-3 max-w-2xl text-xs leading-5 text-text-secondary">Different instruments, versions, scoring methods and individual raters remain separate. Recorded changes do not establish a treatment effect.</p>
     </div> : null}
     {showHistory ? <div id={`${id}-history`} role="region" aria-label={`History for ${domain}, ${person}`} className="mt-5 overflow-x-auto border-t border-divider pt-4 text-sm">
       <table className="w-full text-left text-sm">

@@ -1,0 +1,69 @@
+{
+  "components": {
+    "pages-account-and-public": {
+      "id": "pages-account-and-public",
+      "name": "Accountandpublic",
+      "path": "./src/stories/AccountPages.stories.tsx",
+      "import": "import { AccountStatus } from '../app/AccountStatus';\nimport { ExternalCollection } from '../app/ExternalCollection';\nimport { LegalDocumentView } from '../app/LegalDocumentView';\nimport { PasswordRecovery } from '../app/PasswordRecovery';\nimport { SignIn } from '../app/SignIn';",
+      "stories": {
+        "pages-account-and-public--sign-in-page": {
+          "id": "pages-account-and-public--sign-in-page",
+          "name": "Sign In Page",
+          "snippet": "const SignInPage = () => <SignIn />;",
+          "template": [
+            "const SignInPage = () => <SignIn />;"
+          ]
+        },
+        "pages-account-and-public--password-recovery-page": {
+          "id": "pages-account-and-public--password-recovery-page",
+          "name": "Password Recovery Page",
+          "snippet": "const PasswordRecoveryPage = () => <PasswordRecovery />;",
+          "template": [
+            "const PasswordRecoveryPage = () => <PasswordRecovery />;"
+          ]
+        },
+        "pages-account-and-public--pending-approval": {
+          "id": "pages-account-and-public--pending-approval",
+          "name": "Pending Approval",
+          "snippet": "const PendingApproval = () => <AccountStatus />;",
+          "template": [
+            "const PendingApproval = () => <AccountStatus />;"
+          ]
+        },
+        "pages-account-and-public--suspended-account": {
+          "id": "pages-account-and-public--suspended-account",
+          "name": "Suspended Account",
+          "snippet": "const SuspendedAccount = () => <AccountStatus />;",
+          "template": [
+            "const SuspendedAccount = () => <AccountStatus />;"
+          ]
+        },
+        "pages-account-and-public--legal-and-privacy": {
+          "id": "pages-account-and-public--legal-and-privacy",
+          "name": "Legal And Privacy",
+          "snippet": "const LegalAndPrivacy = () => <LegalDocumentView />;",
+          "template": [
+            "const LegalAndPrivacy = () => <LegalDocumentView />;"
+          ]
+        },
+        "pages-account-and-public--privacy-policy": {
+          "id": "pages-account-and-public--privacy-policy",
+          "name": "Privacy Policy",
+          "snippet": "const PrivacyPolicy = () => <LegalDocumentView policyKey=\"privacy_notice\" />;",
+          "template": [
+            "const PrivacyPolicy = () => <LegalDocumentView policyKey=\"privacy_notice\" />;"
+          ]
+        },
+        "pages-account-and-public--collection-unavailable": {
+          "id": "pages-account-and-public--collection-unavailable",
+          "name": "Collection Unavailable",
+          "snippet": "const CollectionUnavailable = () => <ExternalCollection token=\"synthetic-unavailable-preview\" />;",
+          "template": [
+            "const CollectionUnavailable = () => <ExternalCollection token=\"synthetic-unavailable-preview\" />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

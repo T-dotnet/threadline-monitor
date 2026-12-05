@@ -1,3 +1,4 @@
+import { recordedReporterName } from "./presentation";
 import type { DemoState, MeasurementRequest, PatientAction } from "./model";
 import { measurementSeries } from "./longitudinal";
 import { receivedItemDate, receivedItemLabel } from "./thread-experience";
@@ -45,7 +46,7 @@ export function storyMeasurementComparisons(state: DemoState, patientId: string)
         instrumentName: definition?.displayName ?? latest.result.instrumentKey.toUpperCase(),
         domain,
         informant: latest.result.informant,
-        rater: latest.result.raterLabel ?? latest.result.informant,
+        rater: recordedReporterName(state, latest.result),
         latest: { value: latest.value, date: latest.date, resultId: latest.id },
         previous: previous ? { value: previous.value, date: previous.date, resultId: previous.id } : null,
       } satisfies StoryMeasurementComparison];

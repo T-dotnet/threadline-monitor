@@ -46,7 +46,7 @@ describe("Story contribution reading", () => {
     fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(within(row).getByText("Home routine")).toBeVisible();
-    expect(within(row).getByText("source-note")).toBeVisible();
+    expect(within(row).queryByText("source-note")).not.toBeInTheDocument();
     expect(within(row).getByText("Parent report")).toBeVisible();
     expect(within(row).getByText("Version")).toBeVisible();
     fireEvent.click(toggle);
@@ -73,9 +73,9 @@ describe("Story contribution reading", () => {
   it("keeps correction and earlier-version labels visible before opening details", () => {
     state.everydayObservations.push({ ...state.everydayObservations[0], id: "corrected", version: 2, supersedesId: "note", correctionReason: "Corrected a synthetic date.", sourceRecordKey: "source-corrected" });
     render(<CurrentStoryChapter patientId={patientId} />);
-    expect(screen.getByText("Corrected observation")).toBeVisible();
-    expect(screen.getByText("Earlier version")).toBeVisible();
-    const corrected = screen.getByText("Corrected observation").closest("li")!;
+    expect(screen.getByText(/Corrected observation/)).toBeVisible();
+    expect(screen.getByText(/Earlier version/)).toBeVisible();
+    const corrected = screen.getByText(/Corrected observation/).closest("li")!;
     fireEvent.click(within(corrected).getByRole("button", { name: /Record details/ }));
     expect(within(corrected).getByText("Corrected a synthetic date.")).toBeVisible();
   });

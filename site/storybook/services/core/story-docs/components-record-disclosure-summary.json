@@ -1,0 +1,141 @@
+{
+  "components": {
+    "components-record-disclosure-summary": {
+      "id": "components-record-disclosure-summary",
+      "name": "RecordDisclosureSummary",
+      "path": "./src/stories/RecordDisclosureSummary.stories.tsx",
+      "import": "import { Badge } from '../ui/badge';\nimport { Disclosure } from '../ui/disclosure';\nimport { RecordDisclosureSummary } from '../ui/record-grouping';",
+      "stories": {
+        "components-record-disclosure-summary--default": {
+          "id": "components-record-disclosure-summary--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Disclosure>\n  <RecordDisclosureSummary label=\"Morning routine\" />\n  <p className=\"py-4 text-sm text-text-secondary\">Synthetic record detail remains available when the summary is expanded.</p>\n</Disclosure>;",
+          "template": [
+            "const Default = () => <Disclosure>\n  <RecordDisclosureSummary",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Morning routine\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n  <p className=\"py-4 text-sm text-text-secondary\">Synthetic record detail remains available when the summary is expanded.</p>\n</Disclosure>;"
+          ]
+        },
+        "components-record-disclosure-summary--with-count": {
+          "id": "components-record-disclosure-summary--with-count",
+          "name": "With Count",
+          "snippet": "const WithCount = () => <Disclosure>\n  <RecordDisclosureSummary label=\"Observation\" count={3} />\n  <p className=\"py-4 text-sm text-text-secondary\">Synthetic record detail remains available when the summary is expanded.</p>\n</Disclosure>;",
+          "template": [
+            "const WithCount = () => <Disclosure>\n  <RecordDisclosureSummary",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Observation\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": " count={3}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "count"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n  <p className=\"py-4 text-sm text-text-secondary\">Synthetic record detail remains available when the summary is expanded.</p>\n</Disclosure>;"
+          ]
+        },
+        "components-record-disclosure-summary--with-badges": {
+          "id": "components-record-disclosure-summary--with-badges",
+          "name": "With Badges",
+          "snippet": "const WithBadges = () => <Disclosure>\n  <RecordDisclosureSummary\n    label=\"Morning routine\"\n    badges={<><Badge tone=\"warning\">Updated</Badge><Badge tone=\"info\">In progress</Badge></>}\n  />\n  <p className=\"py-4 text-sm text-text-secondary\">Synthetic record detail remains available when the summary is expanded.</p>\n</Disclosure>;",
+          "template": [
+            "const WithBadges = () => <Disclosure>\n  <RecordDisclosureSummary",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Morning routine\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "badges",
+              "text": "\n    badges={<><Badge tone=\"warning\">Updated</Badge><Badge tone=\"info\">In progress</Badge></>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "badges"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n  <p className=\"py-4 text-sm text-text-secondary\">Synthetic record detail remains available when the summary is expanded.</p>\n</Disclosure>;"
+          ]
+        },
+        "components-record-disclosure-summary--long-label": {
+          "id": "components-record-disclosure-summary--long-label",
+          "name": "Long Label",
+          "snippet": "const LongLabel = () => <Disclosure>\n  <RecordDisclosureSummary\n    label=\"A longer synthetic record title that wraps while keeping its count and update badge available\"\n    count={12}\n    badges={<Badge tone=\"warning\">Updated</Badge>}\n  />\n  <p className=\"py-4 text-sm text-text-secondary\">Synthetic record detail remains available when the summary is expanded.</p>\n</Disclosure>;",
+          "template": [
+            "const LongLabel = () => <Disclosure>\n  <RecordDisclosureSummary",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"A longer synthetic record title that wraps while keeping its count and update badge available\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": "\n    count={12}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "badges",
+              "text": "\n    badges={<Badge tone=\"warning\">Updated</Badge>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "count",
+                "badges"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n  <p className=\"py-4 text-sm text-text-secondary\">Synthetic record detail remains available when the summary is expanded.</p>\n</Disclosure>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

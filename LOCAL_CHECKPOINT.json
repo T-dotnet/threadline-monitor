@@ -1,0 +1,9 @@
+{
+  "checkpoint": "clinician-5200",
+  "local_url": "http://127.0.0.1:5200/#/home",
+  "catalogue": "http://127.0.0.1:5200/storybook/",
+  "preserved_checkpoint": 5198,
+  "draft_recovery": "Excluded by owner; unchanged",
+  "data": "Synthetic demonstrator; browser storage is scoped to its origin",
+  "offline": "Static app and catalogue, with all required local assets. Mac must be awake and user logged in for installed service."
+}

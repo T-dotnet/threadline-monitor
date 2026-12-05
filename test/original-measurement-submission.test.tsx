@@ -140,7 +140,7 @@ describe("Original submission reading view", () => {
     expect(screen.getByText("Teacher source fixture")).toBeVisible();
     expect(screen.getByRole("region", { name: "Recorded scores" })).toHaveTextContent("0.00");
     fireEvent.click(screen.getByRole("button", { name: /^Source and scoring details for/ }));
-    for (const value of ["1 Dec 2026", "Interface source", "external-record", "authorisation-fixture", "own-import", "External Method"]) expect(screen.getByText(value, { exact: true })).toBeVisible();
+    for (const value of ["1 Dec 2026", "Interface source", "External Method"]) expect(screen.getByText(value, { exact: true })).toBeVisible();
     expect(screen.getByRole("button", { name: "Mark historical reference" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Establish treatment baseline" })).toBeVisible();
     expect(screen.queryByText("Caregiver interface fixture")).not.toBeInTheDocument();

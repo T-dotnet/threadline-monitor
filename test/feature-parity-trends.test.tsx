@@ -1,3 +1,5 @@
+import { instrumentName, recordedReporterName } from "../src/domain/presentation";
+import { displayDate } from "../src/domain/longitudinal";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { initialDemoState } from "../src/data/fixtures";
@@ -70,8 +72,8 @@ describe("Combined measurement charts with treatment context", () => {
     expect(compatible.querySelector('[data-rater-series$="teacher-a"] polyline')).toBeNull();
     expect(within(compatible as HTMLElement).getByText("Caregiver A: 2.00")).toBeInTheDocument();
     expect(container.querySelector('[data-measurement-value="99"]')).toBeNull();
-    expect(screen.getByText(/Instrument version fixture-v2/)).toBeInTheDocument();
-    expect(screen.getByText(/^Instrument version fixture-v1 · Synthetic Summary version fixture-v2$/)).toBeInTheDocument();
+    expect(screen.getAllByText(/fixture version 2/)[0]).toBeInTheDocument();
+    expect(screen.getByText(/^fixture version 1 · fixture version 2$/)).toBeInTheDocument();
   });
 
   it("keeps each rater's visual identity consistent when a rater is absent from another domain", () => {
@@ -98,8 +100,8 @@ describe("Combined measurement charts with treatment context", () => {
     expect(container.querySelectorAll("[data-rater-series]")).toHaveLength(2);
     expect(container.querySelectorAll("polyline")).toHaveLength(0);
     fireEvent.click(screen.getByText("View accessible data table and provenance"));
-    expect(screen.getByText("Rater reference: caregiver-a")).toBeInTheDocument();
-    expect(screen.getByText("Rater reference: caregiver-b")).toBeInTheDocument();
+    expect(screen.queryByText("Rater reference: caregiver-a")).not.toBeInTheDocument();
+    expect(screen.queryByText("Rater reference: caregiver-b")).not.toBeInTheDocument();
   });
 
   it("aligns dated treatment records and every measure by elapsed time on a shared date axis", () => {
@@ -145,7 +147,7 @@ describe("Combined measurement charts with treatment context", () => {
     expect(source.id).not.toBe("");
     expect(within(eventKey).queryByText("Synthetic medication before: Started")).not.toBeInTheDocument();
     fireEvent.click(within(source as HTMLElement).getByRole("button", { name: /^Source for Synthetic school support/ }));
-    expect(within(source as HTMLElement).getByText(/source-support/)).toBeInTheDocument();
+    expect(within(source as HTMLElement).queryByText(/source-support/)).not.toBeInTheDocument();
     expect(container.querySelector('[data-treatment-date="2026-01-11"]')!.textContent).toContain("T2 + 1");
     expect(container.querySelector('[data-treatment-date="2026-01-11"] title')!.textContent).toContain("Synthetic school support");
   });
@@ -164,7 +166,7 @@ describe("Combined measurement charts with treatment context", () => {
     fireEvent.click(screen.getByText("View accessible data table and provenance"));
     const table = screen.getByRole("table");
     expect(within(table).getByText("0.00")).toBeInTheDocument();
-    expect(within(table).getByText("a1")).toBeInTheDocument();
+    expect(sourceFor("a1")).toBeInTheDocument();
     expect(within(table).getAllByText("Caregiver A")).toHaveLength(2);
     fireEvent.click(screen.getByRole("button", { name: "Hide Caregiver B for Domain a" }));
     expect(screen.getByRole("status")).toHaveTextContent("No people selected");
@@ -214,8 +216,8 @@ describe("Combined measurement charts with treatment context", () => {
     expect(container.querySelector('[data-measurement-date="2026-01-01"]')).not.toBeNull();
     expect(screen.queryByRole("button", { name: /Caregiver B/ })).not.toBeInTheDocument();
     fireEvent.click(screen.getByText("View accessible data table and provenance"));
-    expect(screen.getByText("earlier-source")).toBeInTheDocument();
-    expect(screen.getByText("latest-source")).toBeInTheDocument();
+    expect(sourceFor("earlier-source")).toBeInTheDocument();
+    expect(sourceFor("latest-source")).toBeInTheDocument();
   });
 
   it("respects an empty supplied filter result instead of restoring unfiltered state results", () => {
@@ -284,7 +286,7 @@ describe("Combined measurement charts with treatment context", () => {
     expect(recordDisclosure).toHaveAttribute("open");
     expect(window.location.hash).toBe(hash);
     fireEvent.click(screen.getByRole("button", { name: /^Source for Synthetic medication inside/ }));
-    expect(within(recordDisclosure).getByText(/source-inside/)).toBeInTheDocument();
+    expect(within(recordDisclosure).queryByText(/source-inside/)).not.toBeInTheDocument();
   });
 
   it("keeps the treatment lane and plot aligned when either scrolls without moving provenance or another result row", () => {
@@ -316,3 +318,8 @@ describe("Combined measurement charts with treatment context", () => {
     expect(window.location.hash).toBe(hash);
   });
 });
+
+function sourceFor(id: string) {
+ const result = currentState.measurementResults.find((item) => item.id === id)!;
+ return screen.getByRole("button", { name: `View source: ${instrumentName(result.instrumentKey)}, ${recordedReporterName(currentState, result)}, ${displayDate(result.observedOn)}` });
+}

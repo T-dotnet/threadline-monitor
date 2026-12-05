@@ -1,0 +1,119 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "path": "./src/stories/Button.stories.tsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "Button",
+        "filePath": "src/ui/button.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"brand\" | \"secondary\" | \"ghost\" | \"link\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"brand\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"ghost\""
+                },
+                {
+                  "value": "\"link\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"brand\""
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/ui/button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/ui/button.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/ui/button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/ui/button.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"brand\" | \"secondary\" | \"ghost\" | \"link\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "brand",
+              "secondary",
+              "ghost",
+              "link",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"brand\" | \"secondary\" | \"ghost\" | \"link\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "\"brand\""
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

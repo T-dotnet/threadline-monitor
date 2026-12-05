@@ -1,0 +1,14 @@
+{
+  "components": {
+    "patterns-record-grouping": {
+      "id": "patterns-record-grouping",
+      "path": "./src/stories/RecordGrouping.stories.tsx",
+      "name": "GroupedRecords",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"GroupedRecords\" component.\nsrc/stories/RecordGrouping.stories.tsx: (18:0)\n> 18 | const meta = { title: \"Patterns/Record grouping\", component: GroupedRecords } satisfies Meta<typeof GroupedRecords>;\n     | ^\n\n./src/stories/RecordGrouping.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { useState } from \"react\";\nimport { RecordGroup, RecordGroupingToggle } from \"../ui/record-grouping\";\nimport { RecordFilterField, RecordListControls, RecordSearchField } from \"../ui/record-list-controls\";\n\nfunction GroupedRecords() {\n  const [grouped, setGrouped] = useState(false);\n  const [query, setQuery] = useState(\"\");\n  return <div className=\"min-w-0\">\n    <RecordListControls layout=\"grouped\">\n      <RecordFilterField label=\"Browse story contributions\" value=\"all\" onChange={() => {}} options={[{ value: \"all\", label: \"All contributions\" }]} />\n      <RecordSearchField label=\"Search contributions\" placeholder=\"Search type, title, detail or source\" value={query} onChange={setQuery} />\n      <RecordGroupingToggle label=\"Group by contribution type\" checked={grouped} onChange={setGrouped} />\n    </RecordListControls>\n    {grouped ? <RecordGroup label=\"Observation\" count={1}><p className=\"py-4 text-sm\">An example contribution retains its original detail.</p></RecordGroup> : <p className=\"py-4 text-sm\">An example contribution retains its original detail.</p>}\n  </div>;\n}\nconst meta = { title: \"Patterns/Record grouping\", component: GroupedRecords } satisfies Meta<typeof GroupedRecords>;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\nexport const ResponsiveControls: Story = {};\n"
+      }
+    }
+  }
+}

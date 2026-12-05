@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-brand-and-thread": {
+      "id": "components-brand-and-thread",
+      "path": "./src/stories/Brand.stories.tsx",
+      "name": "Brandandthread",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/Brand.stories.tsx: (7:0)\n> 7 | const meta = { title: \"Components/Brand and thread\", tags: [\"autodocs\"] } satisfies Meta;\n    | ^\n\n./src/stories/Brand.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { ThreadlineLogo as MasterLogo } from \"../ui/brand\";\nimport { ThreadLine as MasterLine, ThreadMark as MasterMark } from \"../ui/thread-line\";\nimport type { ThreadContribution } from \"../domain/thread-experience\";\n\nconst contributions: ThreadContribution[] = [\"parent\", \"child\", \"school\", \"clinician\"].map((role, index) => ({ id: `preview-${index}`, patientId: \"preview\", role: role as ThreadContribution[\"role\"], label: \"Synthetic contribution\", date: \"2026-12-02\", originSystem: \"monitor\" }));\nconst meta = { title: \"Components/Brand and thread\", tags: [\"autodocs\"] } satisfies Meta;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\nexport const ThreadlineLogo: Story = { render: () => <MasterLogo className=\"w-48\" /> };\nexport const InverseLogo: Story = { render: () => <div className=\"bg-heading p-6\"><MasterLogo inverse className=\"w-48\" /></div> };\nexport const ThreadLine: Story = { render: () => <div className=\"max-w-3xl\"><MasterLine contributions={contributions} /><p className=\"mt-3 text-sm text-text-secondary\">Contribution marks show recorded items. Shape and spacing do not represent clinical progress.</p></div> };\nexport const ThreadMark: Story = { render: () => <MasterMark contribution={contributions[0]} /> };\nexport const EmptyThread: Story = { render: () => <MasterLine contributions={[]} /> };\nexport const NewContribution: Story = { render: () => <MasterLine contributions={contributions} newContributionId=\"preview-3\" /> };\n"
+      }
+    }
+  }
+}

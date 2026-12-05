@@ -55,3 +55,6 @@ Goal A authorises independently achievable clinical functionality only. Provisio
 ## Selected local clinician delivery
 
 This source currently belongs to selected checkpoint `clinician-5198`. Before every clinician change, read the workspace root `AGENTS.md`, `local-server/AGENTS.md` and `local-server/clinician-5198.json` in `/Users/danielenicoletti/Documents/ChatGPT/Treadline review`. The manifest's current `active_source` is authoritative, even if this source later becomes historical. All clinician chats update the same selected 5198 checkpoint, preserving accepted Goals and Care/Story changes, local/offline app and matching catalogue, service and browser data. Use the managed publisher with the expected current served index; merge concurrent completed changes before rebuilding. Do not select a new port or publish to 5196 unless explicitly requested.
+
+## Charter checkpoint, 6 December 2026
+The owner explicitly requested a new clinician checkpoint on port 5200, preserving the existing 5195 and 5198 services and their browser data. This source belongs to clinician-5200. Do not publish it over either old checkpoint. Build app and matching catalogue together; publish through local-server/manage-clinician-5200.py. The owner excluded TL-13 draft recovery: keep existing draft behaviour unchanged.

@@ -1,0 +1,149 @@
+{
+  "components": {
+    "patterns-care-forms": {
+      "id": "patterns-care-forms",
+      "name": "Careforms",
+      "path": "./src/stories/CareForms.stories.tsx",
+      "import": "import { AddMeasureForm } from '../app/AddMeasureForm';\nimport { CareParticipationForm } from '../app/CareParticipationForm';\nimport { CareRecordForm } from '../app/CareRecordForm';\nimport { GoalCreate } from '../app/GoalExperience';\nimport { MeasurementPlanPanel } from '../app/MeasurementPlanPanel';\nimport { RecordSheet } from '../app/RecordSheet';",
+      "stories": {
+        "patterns-care-forms--medication": {
+          "id": "patterns-care-forms--medication",
+          "name": "Medication",
+          "snippet": "const Medication = () => <CareRecordForm patientId={patientId} kind=\"medication\" />;",
+          "template": [
+            "const Medication = () => <CareRecordForm patientId={patientId} kind=\"medication\" />;"
+          ]
+        },
+        "patterns-care-forms--intervention": {
+          "id": "patterns-care-forms--intervention",
+          "name": "Intervention",
+          "snippet": "const Intervention = () => <CareRecordForm patientId={patientId} kind=\"intervention\" />;",
+          "template": [
+            "const Intervention = () => <CareRecordForm patientId={patientId} kind=\"intervention\" />;"
+          ]
+        },
+        "patterns-care-forms--service-and-support": {
+          "id": "patterns-care-forms--service-and-support",
+          "name": "Service And Support",
+          "snippet": "const ServiceAndSupport = () => <CareRecordForm patientId={patientId} kind=\"care_activity\" />;",
+          "template": [
+            "const ServiceAndSupport = () => <CareRecordForm patientId={patientId} kind=\"care_activity\" />;"
+          ]
+        },
+        "patterns-care-forms--clinical-information": {
+          "id": "patterns-care-forms--clinical-information",
+          "name": "Clinical Information",
+          "snippet": "const ClinicalInformation = () => <CareRecordForm patientId={patientId} kind=\"clinical\" />;",
+          "template": [
+            "const ClinicalInformation = () => <CareRecordForm patientId={patientId} kind=\"clinical\" />;"
+          ]
+        },
+        "patterns-care-forms--physical-health": {
+          "id": "patterns-care-forms--physical-health",
+          "name": "Physical Health",
+          "snippet": "const PhysicalHealth = () => <CareRecordForm patientId={patientId} kind=\"physical\" />;",
+          "template": [
+            "const PhysicalHealth = () => <CareRecordForm patientId={patientId} kind=\"physical\" />;"
+          ]
+        },
+        "patterns-care-forms--physical-schedule": {
+          "id": "patterns-care-forms--physical-schedule",
+          "name": "Physical Schedule",
+          "snippet": "const PhysicalSchedule = () => <CareRecordForm patientId={patientId} kind=\"physical_schedule\" />;",
+          "template": [
+            "const PhysicalSchedule = () => <CareRecordForm patientId={patientId} kind=\"physical_schedule\" />;"
+          ]
+        },
+        "patterns-care-forms--tolerability": {
+          "id": "patterns-care-forms--tolerability",
+          "name": "Tolerability",
+          "snippet": "const Tolerability = () => <CareRecordForm patientId={patientId} kind=\"tolerability\" />;",
+          "template": [
+            "const Tolerability = () => <CareRecordForm patientId={patientId} kind=\"tolerability\" />;"
+          ]
+        },
+        "patterns-care-forms--review-marker": {
+          "id": "patterns-care-forms--review-marker",
+          "name": "Review Marker",
+          "snippet": "const ReviewMarker = () => <CareRecordForm patientId={patientId} kind=\"review_marker\" />;",
+          "template": [
+            "const ReviewMarker = () => <CareRecordForm patientId={patientId} kind=\"review_marker\" />;"
+          ]
+        },
+        "patterns-care-forms--sleep-observation": {
+          "id": "patterns-care-forms--sleep-observation",
+          "name": "Sleep Observation",
+          "snippet": "const SleepObservation = () => <CareParticipationForm patientId={patientId} kind=\"sleep\" />;",
+          "template": [
+            "const SleepObservation = () => <CareParticipationForm patientId={patientId} kind=\"sleep\" />;"
+          ]
+        },
+        "patterns-care-forms--sleep-diary-setup": {
+          "id": "patterns-care-forms--sleep-diary-setup",
+          "name": "Sleep Diary Setup",
+          "snippet": "const SleepDiarySetup = () => <CareParticipationForm patientId={patientId} kind=\"sleep_activation\" />;",
+          "template": [
+            "const SleepDiarySetup = () => <CareParticipationForm patientId={patientId} kind=\"sleep_activation\" />;"
+          ]
+        },
+        "patterns-care-forms--sleep-diary-unavailable": {
+          "id": "patterns-care-forms--sleep-diary-unavailable",
+          "name": "Sleep Diary Unavailable",
+          "snippet": "const SleepDiaryUnavailable = () => <CareParticipationForm patientId={patientId} kind=\"sleep_diary\" />;",
+          "template": [
+            "const SleepDiaryUnavailable = () => <CareParticipationForm patientId={patientId} kind=\"sleep_diary\" />;"
+          ]
+        },
+        "patterns-care-forms--child-settings": {
+          "id": "patterns-care-forms--child-settings",
+          "name": "Child Settings",
+          "snippet": "const ChildSettings = () => <CareParticipationForm patientId={patientId} kind=\"child_settings\" />;",
+          "template": [
+            "const ChildSettings = () => <CareParticipationForm patientId={patientId} kind=\"child_settings\" />;"
+          ]
+        },
+        "patterns-care-forms--child-contribution-unavailable": {
+          "id": "patterns-care-forms--child-contribution-unavailable",
+          "name": "Child Contribution Unavailable",
+          "snippet": "const ChildContributionUnavailable = () => <CareParticipationForm patientId={patientId} kind=\"child_contribution\" />;",
+          "template": [
+            "const ChildContributionUnavailable = () => <CareParticipationForm patientId={patientId} kind=\"child_contribution\" />;"
+          ]
+        },
+        "patterns-care-forms--create-goal": {
+          "id": "patterns-care-forms--create-goal",
+          "name": "Create Goal",
+          "snippet": "const CreateGoal = () => <GoalCreate patientId={patientId} embedded onDone={() => undefined} />;",
+          "template": [
+            "const CreateGoal = () => <GoalCreate patientId={patientId} embedded onDone={() => undefined} />;"
+          ]
+        },
+        "patterns-care-forms--add-measure": {
+          "id": "patterns-care-forms--add-measure",
+          "name": "Add Measure",
+          "snippet": "const AddMeasure = () => <AddMeasureForm patientId={patientId} onBusyChange={() => undefined} onSaved={() => undefined} />;",
+          "template": [
+            "const AddMeasure = () => <AddMeasureForm patientId={patientId} onBusyChange={() => undefined} onSaved={() => undefined} />;"
+          ]
+        },
+        "patterns-care-forms--monitoring-settings": {
+          "id": "patterns-care-forms--monitoring-settings",
+          "name": "Monitoring Settings",
+          "snippet": "const MonitoringSettings = () => <MeasurementPlanPanel patientId={patientId} embedded />;",
+          "template": [
+            "const MonitoringSettings = () => <MeasurementPlanPanel patientId={patientId} embedded />;"
+          ]
+        },
+        "patterns-care-forms--observation-dialog": {
+          "id": "patterns-care-forms--observation-dialog",
+          "name": "Observation Dialog",
+          "snippet": "const ObservationDialog = () => <RecordSheet patientId={patientId} kind=\"observation\" onClose={() => undefined} />;",
+          "template": [
+            "const ObservationDialog = () => <RecordSheet patientId={patientId} kind=\"observation\" onClose={() => undefined} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

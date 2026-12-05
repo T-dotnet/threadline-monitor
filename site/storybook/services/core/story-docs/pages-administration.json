@@ -1,0 +1,69 @@
+{
+  "components": {
+    "pages-administration": {
+      "id": "pages-administration",
+      "name": "Administration",
+      "path": "./src/stories/AdminPages.stories.tsx",
+      "import": "import { AdminHome } from '../app/AdminHome';\nimport { CommunicationsAdmin } from '../app/CommunicationsAdmin';\nimport { EvidenceLibrary } from '../app/EvidenceLibrary';\nimport { InstrumentLibrary } from '../app/InstrumentLibrary';\nimport { IntegrationReadinessPanel } from '../app/IntegrationReadinessPanel';\nimport { LegalCentre } from '../app/LegalCentre';\nimport { PageFrame } from './page-preview';\nimport { PlatformOperationsPanel } from '../app/PlatformOperationsPanel';",
+      "stories": {
+        "pages-administration--accounts": {
+          "id": "pages-administration--accounts",
+          "name": "Accounts",
+          "snippet": "const Accounts = () => <AdminHome />;",
+          "template": [
+            "const Accounts = () => <AdminHome />;"
+          ]
+        },
+        "pages-administration--instruments": {
+          "id": "pages-administration--instruments",
+          "name": "Instruments",
+          "snippet": "const Instruments = () => <PageFrame><InstrumentLibrary /></PageFrame>;",
+          "template": [
+            "const Instruments = () => <PageFrame><InstrumentLibrary /></PageFrame>;"
+          ]
+        },
+        "pages-administration--evidence": {
+          "id": "pages-administration--evidence",
+          "name": "Evidence",
+          "snippet": "const Evidence = () => <PageFrame><EvidenceLibrary embedded /></PageFrame>;",
+          "template": [
+            "const Evidence = () => <PageFrame><EvidenceLibrary embedded /></PageFrame>;"
+          ]
+        },
+        "pages-administration--communications": {
+          "id": "pages-administration--communications",
+          "name": "Communications",
+          "snippet": "const Communications = () => <PageFrame><CommunicationsAdmin /></PageFrame>;",
+          "template": [
+            "const Communications = () => <PageFrame><CommunicationsAdmin /></PageFrame>;"
+          ]
+        },
+        "pages-administration--operations": {
+          "id": "pages-administration--operations",
+          "name": "Operations",
+          "snippet": "const Operations = () => <PageFrame><PlatformOperationsPanel /></PageFrame>;",
+          "template": [
+            "const Operations = () => <PageFrame><PlatformOperationsPanel /></PageFrame>;"
+          ]
+        },
+        "pages-administration--governance": {
+          "id": "pages-administration--governance",
+          "name": "Governance",
+          "snippet": "const Governance = () => <PageFrame><LegalCentre onOpenDocument={() => undefined} /></PageFrame>;",
+          "template": [
+            "const Governance = () => <PageFrame><LegalCentre onOpenDocument={() => undefined} /></PageFrame>;"
+          ]
+        },
+        "pages-administration--integration-readiness": {
+          "id": "pages-administration--integration-readiness",
+          "name": "Integration Readiness",
+          "snippet": "const IntegrationReadiness = () => <PageFrame><IntegrationReadinessPanel /></PageFrame>;",
+          "template": [
+            "const IntegrationReadiness = () => <PageFrame><IntegrationReadinessPanel /></PageFrame>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -60,7 +60,7 @@ describe("Consolidated Results history continuity", () => {
     render(<MeasurementPanel patientId={patientId} sections="history" showPlan={false} importId="chosen" />);
     const timeline = screen.getByRole("list", { name: "Measurement history" });
     expect(within(timeline).getAllByRole("listitem")).toHaveLength(1);
-    expect(timeline).toHaveTextContent("Record reference: chosen");
+    expect(timeline).not.toHaveTextContent("Record reference: chosen");
     expect(timeline).not.toHaveTextContent("Record reference: unrelated");
     expect(timeline.querySelector("time")).toHaveAttribute("datetime", "2026-11-20T09:00:00Z");
     expect(timeline).toHaveTextContent("synthetic-sharing-authorisation-snap5-001");

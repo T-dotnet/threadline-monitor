@@ -1,0 +1,157 @@
+{
+  "components": {
+    "components-divider-surfaces": {
+      "id": "components-divider-surfaces",
+      "name": "Dividersurfaces",
+      "path": "./src/stories/Surfaces.stories.tsx",
+      "import": "import { Button } from '../ui/button';\nimport { Card, CardContent, CardHeader } from '../ui/card';\nimport {\n  SectionContent as MasterContent,\n  Divider as MasterDivider,\n  EmptyState as MasterEmptyState,\n  SectionHeader as MasterHeader,\n  DividerList as MasterList,\n  PageContainer as MasterPageContainer,\n  PageHeader as MasterPageHeader,\n  Section as MasterSection,\n  SectionHeading as MasterSectionHeading,\n} from '../ui/section';\nimport { Disclosure as MasterDisclosure } from '../ui/disclosure';\nimport { DisclosureRow as MasterDisclosureRow } from '../ui/disclosure-row';\nimport {\n  InlineDisclosure as MasterInlineDisclosure,\n  DisclosureTrigger as MasterTrigger,\n} from '../ui/inline-disclosure';",
+      "stories": {
+        "components-divider-surfaces--section": {
+          "id": "components-divider-surfaces--section",
+          "name": "Section",
+          "snippet": "const Section = () => <SectionExample />;",
+          "template": [
+            "const Section = () => <SectionExample />;"
+          ]
+        },
+        "components-divider-surfaces--section-header": {
+          "id": "components-divider-surfaces--section-header",
+          "name": "Section Header",
+          "snippet": "const SectionHeader = () => <MasterSection><MasterHeader heading=\"Section heading\" description=\"Shared serif heading and vertical rhythm.\" /></MasterSection>;",
+          "template": [
+            "const SectionHeader = () => <MasterSection><MasterHeader heading=\"Section heading\" description=\"Shared serif heading and vertical rhythm.\" /></MasterSection>;"
+          ]
+        },
+        "components-divider-surfaces--section-header-with-action": {
+          "id": "components-divider-surfaces--section-header-with-action",
+          "name": "Section Header With Action",
+          "snippet": "const SectionHeaderWithAction = () => <MasterSection><MasterHeader heading=\"Messages\" description=\"Shared title, description and action placement.\" actions={<Button>New message</Button>} /></MasterSection>;",
+          "template": [
+            "const SectionHeaderWithAction = () => <MasterSection><MasterHeader heading=\"Messages\" description=\"Shared title, description and action placement.\" actions={<Button>New message</Button>} /></MasterSection>;"
+          ]
+        },
+        "components-divider-surfaces--section-content": {
+          "id": "components-divider-surfaces--section-content",
+          "name": "Section Content",
+          "snippet": "const SectionContent = () => <MasterSection><MasterHeader heading=\"Content\" /><MasterContent><p className=\"text-sm leading-6 text-text-secondary\">Content sits on the workspace surface and wraps naturally on smaller screens.</p></MasterContent></MasterSection>;",
+          "template": [
+            "const SectionContent = () => <MasterSection><MasterHeader heading=\"Content\" /><MasterContent><p className=\"text-sm leading-6 text-text-secondary\">Content sits on the workspace surface and wraps naturally on smaller screens.</p></MasterContent></MasterSection>;"
+          ]
+        },
+        "components-divider-surfaces--divider-list": {
+          "id": "components-divider-surfaces--divider-list",
+          "name": "Divider List",
+          "snippet": "const DividerList = () => <MasterList>{[\"First record\", \"Second record\", \"Third record\"].map((text) => <p key={text} className=\"py-5\">{text}</p>)}</MasterList>;",
+          "template": [
+            "const DividerList = () => <MasterList>{[\"First record\", \"Second record\", \"Third record\"].map((text) => <p key={text} className=\"py-5\">{text}</p>)}</MasterList>;"
+          ]
+        },
+        "components-divider-surfaces--divider": {
+          "id": "components-divider-surfaces--divider",
+          "name": "Divider",
+          "snippet": "const Divider = () => <div className=\"space-y-6\"><p>First section</p><MasterDivider /><p>Next section</p></div>;",
+          "template": [
+            "const Divider = () => <div className=\"space-y-6\"><p>First section</p><MasterDivider /><p>Next section</p></div>;"
+          ]
+        },
+        "components-divider-surfaces--page-header": {
+          "id": "components-divider-surfaces--page-header",
+          "name": "Page Header",
+          "snippet": "const PageHeader = () => <MasterPageHeader title=\"Clients\" description=\"Shared title, description and action placement.\" actions={<Button>Add client</Button>} />;",
+          "template": [
+            "const PageHeader = () => <MasterPageHeader title=\"Clients\" description=\"Shared title, description and action placement.\" actions={<Button>Add client</Button>} />;"
+          ]
+        },
+        "components-divider-surfaces--disclosure": {
+          "id": "components-divider-surfaces--disclosure",
+          "name": "Disclosure",
+          "snippet": "const Disclosure = () => <MasterDisclosure><summary>Source details</summary><p className=\"mt-4 text-sm text-text-secondary\">Synthetic layout example. The original source stays available on request.</p></MasterDisclosure>;",
+          "template": [
+            "const Disclosure = () => <MasterDisclosure><summary>Source details</summary><p className=\"mt-4 text-sm text-text-secondary\">Synthetic layout example. The original source stays available on request.</p></MasterDisclosure>;"
+          ]
+        },
+        "components-divider-surfaces--disclosure-row": {
+          "id": "components-divider-surfaces--disclosure-row",
+          "name": "Disclosure Row",
+          "snippet": "const DisclosureRow = () => <MasterDisclosureRow label=\"Earlier records\" summary=\"Expand to view the dated entries.\"><p className=\"text-sm\">Synthetic entry shown after expansion.</p></MasterDisclosureRow>;",
+          "template": [
+            "const DisclosureRow = () => <MasterDisclosureRow label=\"Earlier records\" summary=\"Expand to view the dated entries.\"><p className=\"text-sm\">Synthetic entry shown after expansion.</p></MasterDisclosureRow>;"
+          ]
+        },
+        "components-divider-surfaces--inline-disclosure": {
+          "id": "components-divider-surfaces--inline-disclosure",
+          "name": "Inline Disclosure",
+          "snippet": "const InlineDisclosure = () => <MasterInlineDisclosure label=\"Source\"><p>Recorded in the synthetic component preview.</p></MasterInlineDisclosure>;",
+          "template": [
+            "const InlineDisclosure = () => <MasterInlineDisclosure label=\"Source\"><p>Recorded in the synthetic component preview.</p></MasterInlineDisclosure>;"
+          ]
+        },
+        "components-divider-surfaces--disclosure-trigger": {
+          "id": "components-divider-surfaces--disclosure-trigger",
+          "name": "Disclosure Trigger",
+          "snippet": "const DisclosureTrigger = () => <ControlledTrigger />;",
+          "template": [
+            "const DisclosureTrigger = () => <ControlledTrigger />;"
+          ]
+        },
+        "components-divider-surfaces--legacy-card-aliases": {
+          "id": "components-divider-surfaces--legacy-card-aliases",
+          "name": "Legacy Card Aliases",
+          "snippet": "const LegacyCardAliases = () => <Card><CardHeader heading=\"Compatibility aliases\" /><CardContent>Card, CardHeader and CardContent use exactly the same master sections. Application pages import Section directly.</CardContent></Card>;",
+          "template": [
+            "const LegacyCardAliases = () => <Card><CardHeader heading=\"Compatibility aliases\" /><CardContent>Card, CardHeader and CardContent use exactly the same master sections. Application pages import Section directly.</CardContent></Card>;"
+          ]
+        },
+        "components-divider-surfaces--page-container": {
+          "id": "components-divider-surfaces--page-container",
+          "name": "Page Container",
+          "snippet": "const PageContainer = () => <MasterPageContainer><MasterPageHeader title=\"Worklist\" description=\"Shared page width and responsive gutters.\" /><MasterSectionHeading>Current work</MasterSectionHeading></MasterPageContainer>;",
+          "template": [
+            "const PageContainer = () => <MasterPageContainer><MasterPageHeader title=\"Worklist\" description=\"Shared page width and responsive gutters.\" /><MasterSectionHeading>Current work</MasterSectionHeading></MasterPageContainer>;"
+          ]
+        },
+        "components-divider-surfaces--section-heading": {
+          "id": "components-divider-surfaces--section-heading",
+          "name": "Section Heading",
+          "snippet": "const SectionHeading = () => <div className=\"space-y-4\"><MasterSectionHeading>Section title</MasterSectionHeading><MasterSectionHeading level={3}>Subsection title</MasterSectionHeading></div>;",
+          "template": [
+            "const SectionHeading = () => <div className=\"space-y-4\"><MasterSectionHeading>Section title</MasterSectionHeading><MasterSectionHeading level={3}>Subsection title</MasterSectionHeading></div>;"
+          ]
+        },
+        "components-divider-surfaces--empty-state": {
+          "id": "components-divider-surfaces--empty-state",
+          "name": "Empty State",
+          "snippet": "const EmptyState = () => <MasterEmptyState icon={ClipboardList} title=\"No care events recorded yet\" description=\"Start with an observation, a care event or something that matters to this child. Each record keeps its date and source.\" action={<Button>Add first care record</Button>} />;",
+          "template": [
+            "const EmptyState = () => <MasterEmptyState icon={ClipboardList} title=\"No care events recorded yet\" description=\"Start with an observation, a care event or something that matters to this child. Each record keeps its date and source.\" action={<Button>Add first care record</Button>} />;"
+          ]
+        },
+        "components-divider-surfaces--empty-search": {
+          "id": "components-divider-surfaces--empty-search",
+          "name": "Empty Search",
+          "snippet": "const EmptySearch = () => <MasterEmptyState icon={Search} title=\"No matching records\" description=\"Try another search or clear the filters.\" action={<Button variant=\"secondary\">Clear search</Button>} />;",
+          "template": [
+            "const EmptySearch = () => <MasterEmptyState icon={Search} title=\"No matching records\" description=\"Try another search or clear the filters.\" action={<Button variant=\"secondary\">Clear search</Button>} />;"
+          ]
+        },
+        "components-divider-surfaces--empty-read-only": {
+          "id": "components-divider-surfaces--empty-read-only",
+          "name": "Empty Read Only",
+          "snippet": "const EmptyReadOnly = () => <MasterEmptyState compact icon={ClipboardList} title=\"No previous reviews yet\" description=\"Completed reviews and their reports will appear here with their dates and sources.\" />;",
+          "template": [
+            "const EmptyReadOnly = () => <MasterEmptyState compact icon={ClipboardList} title=\"No previous reviews yet\" description=\"Completed reviews and their reports will appear here with their dates and sources.\" />;"
+          ]
+        },
+        "components-divider-surfaces--section-densities": {
+          "id": "components-divider-surfaces--section-densities",
+          "name": "Section Densities",
+          "snippet": "const SectionDensities = () => <div className=\"space-y-6\">{([\"section\", \"embedded\", \"divided\", \"compact\"] as const).map((variant) => <MasterSection key={variant}><MasterHeader heading={`${variant} section`} description=\"Shared density variant.\" variant={variant} /><MasterContent variant={variant === \"section\" ? \"section\" : variant === \"divided\" ? \"divided\" : \"embedded\"}>The master owns this spacing.</MasterContent></MasterSection>)}</div>;",
+          "template": [
+            "const SectionDensities = () => <div className=\"space-y-6\">{([\"section\", \"embedded\", \"divided\", \"compact\"] as const).map((variant) => <MasterSection key={variant}><MasterHeader heading={`${variant} section`} description=\"Shared density variant.\" variant={variant} /><MasterContent variant={variant === \"section\" ? \"section\" : variant === \"divided\" ? \"divided\" : \"embedded\"}>The master owns this spacing.</MasterContent></MasterSection>)}</div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

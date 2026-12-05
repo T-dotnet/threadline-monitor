@@ -1,0 +1,85 @@
+{
+  "components": {
+    "components-record-timeline": {
+      "id": "components-record-timeline",
+      "name": "Recordtimeline",
+      "path": "./src/stories/Timeline.stories.tsx",
+      "import": "import { Badge } from '../ui/badge';\nimport { Button } from '../ui/button';\nimport {\n  RecordTimelineEntry as MasterEntry,\n  RecordHeading as MasterHeading,\n  RecordMetadata as MasterMetadata,\n  RecordNarrative as MasterNarrative,\n  RecordText as MasterText,\n  RecordTimeline as MasterTimeline,\n} from '../ui/record-timeline';",
+      "stories": {
+        "components-record-timeline--record-timeline": {
+          "id": "components-record-timeline--record-timeline",
+          "name": "Record Timeline",
+          "snippet": "const RecordTimeline = () => <MasterTimeline label=\"Synthetic dated records\"><MasterEntry title=\"Family observation\" date=\"2026-12-02\" kind=\"Everyday observation\" metadata=\"Reported by Parent\" source=\"Synthetic Storybook fixture\" sourceRecordKey=\"preview-observation\"><p>Synthetic layout text for a dated record with source details.</p></MasterEntry><MasterEntry title=\"Review preparation\" date=\"2026-12-01\" kind=\"In progress\" kindTone=\"info\" source=\"Synthetic Storybook fixture\"><p>Rows share dividers and preserve dates and source information.</p></MasterEntry></MasterTimeline>;",
+          "template": [
+            "const RecordTimeline = () => <MasterTimeline label=\"Synthetic dated records\"><MasterEntry title=\"Family observation\" date=\"2026-12-02\" kind=\"Everyday observation\" metadata=\"Reported by Parent\" source=\"Synthetic Storybook fixture\" sourceRecordKey=\"preview-observation\"><p>Synthetic layout text for a dated record with source details.</p></MasterEntry><MasterEntry title=\"Review preparation\" date=\"2026-12-01\" kind=\"In progress\" kindTone=\"info\" source=\"Synthetic Storybook fixture\"><p>Rows share dividers and preserve dates and source information.</p></MasterEntry></MasterTimeline>;"
+          ]
+        },
+        "components-record-timeline--record-timeline-entry": {
+          "id": "components-record-timeline--record-timeline-entry",
+          "name": "Record Timeline Entry",
+          "snippet": "const RecordTimelineEntry = () => <MasterTimeline label=\"Single synthetic record\"><MasterEntry title=\"A long record title that wraps naturally at narrow viewport widths\" date=\"2026-12-02\" kind=\"Care record\" metadata=\"Synthetic context\" source=\"Synthetic Storybook fixture\" sourceRecordKey=\"preview-record-001\" actions={<Button variant=\"secondary\">View record</Button>}><p>Context stays beside the dated record and remains readable on mobile.</p></MasterEntry></MasterTimeline>;",
+          "template": [
+            "const RecordTimelineEntry = () => <MasterTimeline label=\"Single synthetic record\"><MasterEntry title=\"A long record title that wraps naturally at narrow viewport widths\" date=\"2026-12-02\" kind=\"Care record\" metadata=\"Synthetic context\" source=\"Synthetic Storybook fixture\" sourceRecordKey=\"preview-record-001\" actions={<Button variant=\"secondary\">View record</Button>}><p>Context stays beside the dated record and remains readable on mobile.</p></MasterEntry></MasterTimeline>;"
+          ]
+        },
+        "components-record-timeline--record-heading": {
+          "id": "components-record-timeline--record-heading",
+          "name": "Record Heading",
+          "snippet": "const RecordHeading = () => <MasterHeading>A clear record title</MasterHeading>;",
+          "template": [
+            "const RecordHeading = () => <MasterHeading>A clear record title</MasterHeading>;"
+          ]
+        },
+        "components-record-timeline--record-metadata": {
+          "id": "components-record-timeline--record-metadata",
+          "name": "Record Metadata",
+          "snippet": "const RecordMetadata = () => <MasterMetadata><Badge tone=\"info\">Clinical information</Badge><span aria-hidden=\"true\">·</span><span>Synthetic context</span></MasterMetadata>;",
+          "template": [
+            "const RecordMetadata = () => <MasterMetadata><Badge tone=\"info\">Clinical information</Badge><span aria-hidden=\"true\">·</span><span>Synthetic context</span></MasterMetadata>;"
+          ]
+        },
+        "components-record-timeline--record-text": {
+          "id": "components-record-timeline--record-text",
+          "name": "Record Text",
+          "snippet": "const RecordText = () => <MasterText>A synthetic observation uses the same regular body text as labelled data values.</MasterText>;",
+          "template": [
+            "const RecordText = () => <MasterText>A synthetic observation uses the same regular body text as labelled data values.</MasterText>;"
+          ]
+        },
+        "components-record-timeline--questionnaire-requests": {
+          "id": "components-record-timeline--questionnaire-requests",
+          "name": "Questionnaire Requests",
+          "snippet": "const QuestionnaireRequests = () => <MasterTimeline label=\"Synthetic request rows\" variant=\"request\"><MasterEntry title=\"Existing request layout\" date=\"2026-12-10\" dateLabel=\"Due\" kind=\"Questionnaire\" source=\"Synthetic Storybook fixture\" informant=\"parent\" badge={<Badge tone=\"warning\">Pending</Badge>} variant=\"request\" sourceLabel=\"Request details\" sourceDetails={<p>Additional synthetic request information.</p>} actions={<Button variant=\"secondary\">View request</Button>} /></MasterTimeline>;",
+          "template": [
+            "const QuestionnaireRequests = () => <MasterTimeline label=\"Synthetic request rows\" variant=\"request\"><MasterEntry title=\"Existing request layout\" date=\"2026-12-10\" dateLabel=\"Due\" kind=\"Questionnaire\" source=\"Synthetic Storybook fixture\" informant=\"parent\" badge={<Badge tone=\"warning\">Pending</Badge>} variant=\"request\" sourceLabel=\"Request details\" sourceDetails={<p>Additional synthetic request information.</p>} actions={<Button variant=\"secondary\">View request</Button>} /></MasterTimeline>;"
+          ]
+        },
+        "components-record-timeline--missing-date": {
+          "id": "components-record-timeline--missing-date",
+          "name": "Missing Date",
+          "snippet": "const MissingDate = () => <MasterTimeline label=\"Record with unavailable date\"><MasterEntry title=\"Undated source record\" date={null} source=\"Synthetic Storybook fixture\" /></MasterTimeline>;",
+          "template": [
+            "const MissingDate = () => <MasterTimeline label=\"Record with unavailable date\"><MasterEntry title=\"Undated source record\" date={null} source=\"Synthetic Storybook fixture\" /></MasterTimeline>;"
+          ]
+        },
+        "components-record-timeline--domain-heading": {
+          "id": "components-record-timeline--domain-heading",
+          "name": "Domain Heading",
+          "snippet": "const DomainHeading = () => <MasterHeading variant=\"domain\">Inattention</MasterHeading>;",
+          "template": [
+            "const DomainHeading = () => <MasterHeading variant=\"domain\">Inattention</MasterHeading>;"
+          ]
+        },
+        "components-record-timeline--long-contribution": {
+          "id": "components-record-timeline--long-contribution",
+          "name": "Long Contribution",
+          "snippet": "const LongContribution = () => <MasterTimeline label=\"Synthetic long contribution\"><MasterEntry title=\"Everyday observation\" date=\"2026-12-02\" kind=\"Observation\" source=\"Parent report\" showSource={false} sourceLabel=\"Record details\" sourceDetails={<p>Context: Everyday. Version 1. Synthetic interface example.</p>}><MasterNarrative label=\"Everyday observation, 2 Dec 2026\" text={\"A synthetic long observation used to check that paragraphs remain readable without filling the whole chapter. \".repeat(8) + \"\\n\\nThe final paragraph stays available through Read more.\"} /></MasterEntry></MasterTimeline>;",
+          "template": [
+            "const LongContribution = () => <MasterTimeline label=\"Synthetic long contribution\"><MasterEntry title=\"Everyday observation\" date=\"2026-12-02\" kind=\"Observation\" source=\"Parent report\" showSource={false} sourceLabel=\"Record details\" sourceDetails={<p>Context: Everyday. Version 1. Synthetic interface example.</p>}><MasterNarrative label=\"Everyday observation, 2 Dec 2026\" text={\"A synthetic long observation used to check that paragraphs remain readable without filling the whole chapter. \".repeat(8) + \"\\n\\nThe final paragraph stays available through Read more.\"} /></MasterEntry></MasterTimeline>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

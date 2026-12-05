@@ -1,0 +1,17 @@
+{
+  "components": {
+    "components-divider-surfaces": {
+      "id": "components-divider-surfaces",
+      "path": "./src/stories/Surfaces.stories.tsx",
+      "name": "Dividersurfaces",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Divider",
+        "exportName": "Divider",
+        "filePath": "src/ui/section.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

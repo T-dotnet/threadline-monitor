@@ -1,0 +1,77 @@
+{
+  "components": {
+    "components-feedback-and-actions": {
+      "id": "components-feedback-and-actions",
+      "name": "Feedbackandactions",
+      "path": "./src/stories/Feedback.stories.tsx",
+      "import": "import { ActionMenu as MasterActionMenu } from '../ui/action-menu';\nimport { ActionNotice as MasterActionNotice } from '../ui/action-notice';\nimport { Badge as MasterBadge } from '../ui/badge';\nimport { EvidenceInfo as MasterEvidenceInfo } from '../ui/evidence-info';\nimport { FeedbackNotice as MasterFeedbackNotice, SaveFeedback as MasterSaveFeedback } from '../ui/save-feedback';\nimport { Select } from '../ui/input';",
+      "stories": {
+        "components-feedback-and-actions--badge": {
+          "id": "components-feedback-and-actions--badge",
+          "name": "Badge",
+          "snippet": "const Badge = () => <div className=\"flex flex-wrap gap-3\"><MasterBadge>Neutral</MasterBadge><MasterBadge tone=\"success\">Saved</MasterBadge><MasterBadge tone=\"warning\">Review pending</MasterBadge><MasterBadge tone=\"info\">Information</MasterBadge></div>;",
+          "template": [
+            "const Badge = () => <div className=\"flex flex-wrap gap-3\"><MasterBadge>Neutral</MasterBadge><MasterBadge tone=\"success\">Saved</MasterBadge><MasterBadge tone=\"warning\">Review pending</MasterBadge><MasterBadge tone=\"info\">Information</MasterBadge></div>;"
+          ]
+        },
+        "components-feedback-and-actions--save-feedback": {
+          "id": "components-feedback-and-actions--save-feedback",
+          "name": "Save Feedback",
+          "snippet": "const SaveFeedback = () => <SaveExample />;",
+          "template": [
+            "const SaveFeedback = () => <SaveExample />;"
+          ]
+        },
+        "components-feedback-and-actions--save-error": {
+          "id": "components-feedback-and-actions--save-error",
+          "name": "Save Error",
+          "snippet": "const SaveError = () => <MasterSaveFeedback state=\"error\" error=\"A connection could not be established\" onRetry={() => undefined} />;",
+          "template": [
+            "const SaveError = () => <MasterSaveFeedback state=\"error\" error=\"A connection could not be established\" onRetry={() => undefined} />;"
+          ]
+        },
+        "components-feedback-and-actions--action-menu": {
+          "id": "components-feedback-and-actions--action-menu",
+          "name": "Action Menu",
+          "snippet": "const ActionMenu = () => <MenuExample />;",
+          "template": [
+            "const ActionMenu = () => <MenuExample />;"
+          ]
+        },
+        "components-feedback-and-actions--evidence-info": {
+          "id": "components-feedback-and-actions--evidence-info",
+          "name": "Evidence Info",
+          "snippet": "const EvidenceInfo = () => <MasterEvidenceInfo explanationKey=\"storybook-layout\" />;",
+          "template": [
+            "const EvidenceInfo = () => <MasterEvidenceInfo explanationKey=\"storybook-layout\" />;"
+          ]
+        },
+        "components-feedback-and-actions--missing-evidence-info": {
+          "id": "components-feedback-and-actions--missing-evidence-info",
+          "name": "Missing Evidence Info",
+          "snippet": "const MissingEvidenceInfo = () => <><p className=\"text-sm text-text-secondary\">With no explanation in the fixture, the component correctly renders nothing.</p><MasterEvidenceInfo explanationKey=\"unavailable-preview-explanation\" /></>;",
+          "template": [
+            "const MissingEvidenceInfo = () => <><p className=\"text-sm text-text-secondary\">With no explanation in the fixture, the component correctly renders nothing.</p><MasterEvidenceInfo explanationKey=\"unavailable-preview-explanation\" /></>;"
+          ]
+        },
+        "components-feedback-and-actions--feedback-notice": {
+          "id": "components-feedback-and-actions--feedback-notice",
+          "name": "Feedback Notice",
+          "snippet": "const FeedbackNotice = () => <div className=\"max-w-lg\"><MasterFeedbackNotice tone=\"success\">Preferences saved.</MasterFeedbackNotice><MasterFeedbackNotice tone=\"info\">Saving your changes...</MasterFeedbackNotice><MasterFeedbackNotice tone=\"warning\">A response is still pending.</MasterFeedbackNotice><MasterFeedbackNotice tone=\"error\">The save could not be confirmed. Your input is still here.</MasterFeedbackNotice></div>;",
+          "template": [
+            "const FeedbackNotice = () => <div className=\"max-w-lg\"><MasterFeedbackNotice tone=\"success\">Preferences saved.</MasterFeedbackNotice><MasterFeedbackNotice tone=\"info\">Saving your changes...</MasterFeedbackNotice><MasterFeedbackNotice tone=\"warning\">A response is still pending.</MasterFeedbackNotice><MasterFeedbackNotice tone=\"error\">The save could not be confirmed. Your input is still here.</MasterFeedbackNotice></div>;"
+          ]
+        },
+        "components-feedback-and-actions--action-notice": {
+          "id": "components-feedback-and-actions--action-notice",
+          "name": "Action Notice",
+          "snippet": "const ActionNotice = () => <MasterActionNotice label=\"Example notification\" title=\"Care setup is incomplete\" description=\"Review the remaining settings to complete care setup.\" actionLabel=\"Complete setup\" onAction={() => undefined} />;",
+          "template": [
+            "const ActionNotice = () => <MasterActionNotice label=\"Example notification\" title=\"Care setup is incomplete\" description=\"Review the remaining settings to complete care setup.\" actionLabel=\"Complete setup\" onAction={() => undefined} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

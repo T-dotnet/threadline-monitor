@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-section-navigation": {
+      "id": "components-section-navigation",
+      "path": "./src/stories/Navigation.stories.tsx",
+      "name": "Sectionnavigation",
+      "description": "The master content surface. Sections share one divider and have no enclosing box.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Section",
+        "exportName": "Section",
+        "filePath": "src/ui/section.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

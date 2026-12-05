@@ -1,0 +1,165 @@
+{
+  "components": {
+    "components-label-and-value": {
+      "id": "components-label-and-value",
+      "name": "LabelValue",
+      "path": "./src/stories/LabelValue.stories.tsx",
+      "import": "import { LabelValue, LabelValueList } from '../ui/label-value';",
+      "stories": {
+        "components-label-and-value--default": {
+          "id": "components-label-and-value--default",
+          "name": "Default",
+          "snippet": "const Default = () => <dl><LabelValue label=\"Latest update\">3 mornings</LabelValue></dl>;",
+          "template": [
+            "const Default = () => <dl><LabelValue",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Latest update\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "3 mornings"
+            },
+            "</LabelValue></dl>;"
+          ]
+        },
+        "components-label-and-value--date": {
+          "id": "components-label-and-value--date",
+          "name": "Date",
+          "snippet": "const Date = () => <dl><LabelValue label=\"Recorded\"><time dateTime=\"2026-12-01\">1 Dec 2026</time></LabelValue></dl>;",
+          "template": [
+            "const Date = () => <dl><LabelValue",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Recorded\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<time dateTime=\"2026-12-01\">1 Dec 2026</time>"
+            },
+            "</LabelValue></dl>;"
+          ]
+        },
+        "components-label-and-value--note": {
+          "id": "components-label-and-value--note",
+          "name": "Note",
+          "snippet": "const Note = () => <dl><LabelValue label=\"Note\">{\"A synthetic note with enough context to wrap naturally on a narrow screen.\\nA second line stays part of the same recorded value.\"}</LabelValue></dl>;",
+          "template": [
+            "const Note = () => <dl><LabelValue",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Note\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "{\"A synthetic note with enough context to wrap naturally on a narrow screen.\\nA second line stays part of the same recorded value.\"}"
+            },
+            "</LabelValue></dl>;"
+          ]
+        },
+        "components-label-and-value--zero": {
+          "id": "components-label-and-value--zero",
+          "name": "Zero",
+          "snippet": "const Zero = () => <dl><LabelValue label=\"Latest update\">{0}</LabelValue></dl>;",
+          "template": [
+            "const Zero = () => <dl><LabelValue",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Latest update\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "{0}"
+            },
+            "</LabelValue></dl>;"
+          ]
+        },
+        "components-label-and-value--goal-update": {
+          "id": "components-label-and-value--goal-update",
+          "name": "Goal Update",
+          "snippet": "const GoalUpdate = () => <dl className=\"flex flex-wrap gap-x-6 gap-y-4\">\n  <LabelValue label=\"Latest update\">3 mornings</LabelValue>\n  <LabelValue label=\"Recorded\"><time dateTime=\"2026-12-01\">1 Dec 2026</time></LabelValue>\n  <LabelValue label=\"Note\" className=\"basis-full\">Progress recorded as a count of mornings.</LabelValue>\n</dl>;",
+          "template": [
+            "const GoalUpdate = () => <dl className=\"flex flex-wrap gap-x-6 gap-y-4\">\n  <LabelValue label=\"Latest update\">3 mornings</LabelValue>\n  <LabelValue label=\"Recorded\"><time dateTime=\"2026-12-01\">1 Dec 2026</time></LabelValue>\n  <LabelValue label=\"Note\" className=\"basis-full\">Progress recorded as a count of mornings.</LabelValue>\n</dl>;"
+          ]
+        },
+        "components-label-and-value--metric": {
+          "id": "components-label-and-value--metric",
+          "name": "Metric",
+          "snippet": "const Metric = () => <LabelValueList><LabelValue label=\"Latest score\" variant=\"metric\" detail=\"Collected 1 Dec 2026\">0</LabelValue><LabelValue label=\"Source\" detail=\"Synthetic component example\">Recorded in Threadline</LabelValue></LabelValueList>;",
+          "template": [
+            "const Metric = () => <LabelValueList><LabelValue label=\"Latest score\" variant=\"metric\" detail=\"Collected 1 Dec 2026\">0</LabelValue><LabelValue label=\"Source\" detail=\"Synthetic component example\">Recorded in Threadline</LabelValue></LabelValueList>;"
+          ]
+        },
+        "components-label-and-value--data-grid": {
+          "id": "components-label-and-value--data-grid",
+          "name": "Data Grid",
+          "snippet": "const DataGrid = () => <LabelValueList columns={3}>{[[\"Instrument\", \"SWAN\"], [\"Version\", \"phenx-px121502\"], [\"Source\", \"Recorded in Threadline\"]].map(([label, value]) => <LabelValue key={label} label={label}>{value}</LabelValue>)}</LabelValueList>;",
+          "template": [
+            "const DataGrid = () => <LabelValueList columns={3}>{[[\"Instrument\", \"SWAN\"], [\"Version\", \"phenx-px121502\"], [\"Source\", \"Recorded in Threadline\"]].map(([label, value]) => <LabelValue key={label} label={label}>{value}</LabelValue>)}</LabelValueList>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
