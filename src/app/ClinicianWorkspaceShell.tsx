@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "re
 import { ThreadlineLogo } from "../ui/brand";
 import { Button } from "../ui/button";
 import { Disclosure } from "../ui/disclosure";
+import { Select } from "../ui/input";
 import { useDemo } from "./use-demo";
 import { homeLocation, locationHref, type AppLocation, type SettingsSection } from "./app-navigation";
 import type { AppPage } from "./Shell";
@@ -11,7 +12,7 @@ export function ClinicianWorkspaceShell({ page, onNavigate, location, onLocation
   page: AppPage; onNavigate(page: AppPage): void; location?: AppLocation;
   onLocationChange?(next: AppLocation): void; children: ReactNode;
 }) {
-  const { user, signOut } = useDemo();
+  const { state, store, user, signOut } = useDemo();
   const [collapsed, setCollapsed] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
@@ -38,6 +39,8 @@ export function ClinicianWorkspaceShell({ page, onNavigate, location, onLocation
     media.addEventListener("change", resize); return () => media.removeEventListener("change", resize);
   }, []);
   if (!user) return null;
+  const patients = store.accessiblePatients(state, user);
+  const patient = patients.find((item) => item.id === location?.patientId);
   const settings = (section: SettingsSection = "account"): AppLocation => ({ ...homeLocation, page: "settings", settingsSection: section });
   const activeSection = page === "settings" ? location?.settingsSection ?? "account" : undefined;
   function follow(event: MouseEvent<HTMLAnchorElement>, next: AppLocation) {
@@ -78,7 +81,7 @@ export function ClinicianWorkspaceShell({ page, onNavigate, location, onLocation
     <div className="clinician-workspace-main" inert={menuOpen || undefined}>
       <header className="clinician-topbar">
         <button ref={menu} type="button" className="clinician-icon-button clinician-mobile-menu" aria-label="Open clinician navigation" aria-controls="clinician-sidebar" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}><Menu /></button>
-        <div className="clinician-workspace-label"><span className="clinician-workspace-mark" aria-hidden="true"><Users /></span><span>Clinician workspace<span className="clinician-workspace-caption">Connected care</span></span></div>
+        <label className="family-profile-switcher clinician-profile-switcher"><span className="family-profile-avatar" aria-hidden="true">{patient ? patient.givenName.slice(0, 1) : <Users className="size-4" />}</span><span className="family-profile-copy"><Select aria-label="Switch client" value={patient?.id ?? ""} disabled={!patients.length || !onLocationChange} onChange={(event) => onLocationChange?.({ ...homeLocation, page: "patients", patientId: event.target.value, panel: patient ? location?.panel ?? "overview" : "overview" })}><option value="" disabled>{patients.length ? "Select client" : "No clients yet"}</option>{patients.map((item) => <option key={item.id} value={item.id}>{item.givenName}</option>)}</Select><span className="family-profile-caption">{patient ? `Age ${patient.age}` : "Clinician workspace"}</span></span></label>
         <div className="clinician-topbar-tools">
           <a className="clinician-icon-button clinician-resources-shortcut" aria-label="Open Evidence Library" title="Evidence Library" href={locationHref(settings("evidence"))} onClick={(event) => follow(event, settings("evidence"))}><BookOpen /></a>
           <Disclosure ref={account} className="clinician-account border-0 py-0" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) event.currentTarget.open = false; }}>

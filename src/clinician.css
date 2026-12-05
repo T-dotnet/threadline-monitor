@@ -177,3 +177,6 @@
 .clinician-workspace [data-ui='evidence-library'] [role='tabpanel'] > [data-ui='empty-state'],
 .clinician-workspace [data-ui='evidence-library'] [role='tabpanel'] > div > [data-ui='section'],
 .clinician-workspace [data-ui='evidence-library'] [role='tabpanel'] > div > [data-ui='empty-state'] { border-top: 0; }
+
+.clinician-profile-switcher { max-width: 280px; min-width: 0; width: 210px; flex-shrink: 1; }
+.clinician-profile-switcher .family-profile-copy { overflow: hidden; }
