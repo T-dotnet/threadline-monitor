@@ -71,7 +71,7 @@ describe("Overview care setup reminder", () => {
     render(<Workspace />);
     const reminder = screen.getByRole("region", { name: "Complete care setup" });
     expect(within(reminder).getByText("Care setup is incomplete")).toBeVisible();
-    expect(within(reminder).getByRole("button", { name: "Complete setup" })).toHaveAccessibleDescription("Needs review: Monitoring plan, Child participation.");
+    expect(within(reminder).getByRole("button", { name: "Complete setup" })).toHaveAccessibleDescription("Review the remaining settings to complete care setup.");
     expect(reminder.closest("[data-ui=page-header]")).not.toBeNull();
     fireEvent.click(within(reminder).getByRole("button", { name: "Complete setup" }));
     expect(screen.getByRole("dialog", { name: "Care setup" })).toBeInTheDocument();
@@ -84,16 +84,25 @@ describe("Overview care setup reminder", () => {
     expect(screen.getByText("Care setup is incomplete", { exact: true })).toBeVisible();
   });
 
-  it("shows the incomplete notification only on Overview", () => {
+  it("shows the incomplete notification on Overview and Care", () => {
     render(<Workspace />);
-    for (const tab of ["Story", "Care", "Evidence", "Reviews", "Sharing"]) {
+    for (const tab of ["Story", "Evidence", "Reviews", "Sharing"]) {
       fireEvent.click(screen.getByRole("link", { name: tab }));
       expect(screen.queryByRole("region", { name: "Complete care setup" })).not.toBeInTheDocument();
     }
+    fireEvent.click(screen.getByRole("link", { name: "Care" }));
+    const careNotice = within(screen.getByRole("region", { name: "Complete care setup" }));
+    expect(careNotice.queryByRole("list")).not.toBeInTheDocument();
+    expect(careNotice.getByText("Review the remaining settings to complete care setup.")).toBeVisible();
+    expect(screen.queryByText("2 setup items", { exact: true })).not.toBeInTheDocument();
+    fireEvent.click(careNotice.getByRole("button", { name: "Complete setup" }));
+    expect(screen.getByRole("dialog", { name: "Care setup" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Close dialog" }));
+    expect(screen.getByRole("region", { name: "Complete care setup" })).toBeVisible();
     fireEvent.click(screen.getByRole("link", { name: "Overview" }));
     const notice = within(screen.getByRole("region", { name: "Complete care setup" }));
     expect(notice.getByText("Care setup is incomplete", { exact: true })).toBeVisible();
-    expect(notice.getByRole("button", { name: "Complete setup" })).toHaveAccessibleDescription("Needs review: Monitoring plan, Child participation.");
+    expect(notice.getByRole("button", { name: "Complete setup" })).toHaveAccessibleDescription("Review the remaining settings to complete care setup.");
   });
 
   it("returns to Overview automatically after the final save is acknowledged, with the reminder cleared", async () => {
@@ -107,7 +116,7 @@ describe("Overview care setup reminder", () => {
     seed.physicalMonitoringRequirements = [];
     seed.sleepLayerActivations = [];
     render(<Workspace />);
-    expect(screen.getByText("Needs review: Child participation.")).toBeVisible();
+    expect(screen.getByText("Review the remaining settings to complete care setup.")).toBeVisible();
     const checklist = within(screen.getByRole("region", { name: "Care setup" }));
     expect(checklist.getByText("Monitoring plan configured.")).toBeInTheDocument();
     expect(checklist.getByText("Needs review", { exact: true })).toBeVisible();

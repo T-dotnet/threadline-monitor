@@ -10,7 +10,7 @@ export type SideMenuGroup<T extends string> = {
 };
 
 /** Settings and record utilities share one responsive navigation template. */
-export function SideMenuLayout<T extends string>({ title, groups, value, onChange, contentKey = value, contentLabel, showTitle = true, showGroupLabels = true, children }: {
+export function SideMenuLayout<T extends string>({ title, groups, value, onChange, contentKey = value, contentLabel, showTitle = true, showGroupLabels = true, showNavigation = true, children }: {
   title: string;
   groups: readonly SideMenuGroup<T>[];
   value: T;
@@ -19,6 +19,7 @@ export function SideMenuLayout<T extends string>({ title, groups, value, onChang
   contentLabel?: string;
   showTitle?: boolean;
   showGroupLabels?: boolean;
+  showNavigation?: boolean;
   children: ReactNode;
 }) {
   const selectId = useId();
@@ -27,14 +28,14 @@ export function SideMenuLayout<T extends string>({ title, groups, value, onChang
   useEffect(() => {
     if (previousDestination.current !== contentKey) {
       const heading = Array.from(contentRef.current?.querySelectorAll<HTMLElement>("h1, h2") ?? []).find((element) => !element.closest("[hidden]"));
-      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+      if (heading && document.activeElement?.getAttribute("role") !== "tab") { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
       if (window.scrollY) window.scrollTo({ top: 0 });
     }
     previousDestination.current = contentKey;
   }, [contentKey]);
 
-  return <div data-ui="side-menu-layout" className="side-menu-layout">
-    <aside className="side-menu-sidebar" aria-label={`${title} menu`}>
+  return <div data-ui="side-menu-layout" className="side-menu-layout" data-navigation={showNavigation ? "visible" : "hidden"}>
+    {showNavigation ? <aside className="side-menu-sidebar" aria-label={`${title} menu`}>
       {showTitle ? <p className="mb-7 hidden font-serif text-2xl text-heading md:block">{title}</p> : null}
       <label className="block text-sm font-semibold text-heading md:hidden" htmlFor={selectId}>{title} section</label>
       <Select id={selectId} className="mt-2 md:hidden" value={value} onChange={(event) => onChange(event.target.value as T)}>
@@ -46,7 +47,7 @@ export function SideMenuLayout<T extends string>({ title, groups, value, onChang
           <SectionNavigation label={group.navigationLabel ?? group.label} orientation="vertical" items={group.items} value={value} onChange={onChange} />
         </div>)}
       </div>
-    </aside>
+    </aside> : null}
     <div ref={contentRef} className="side-menu-content" role={contentLabel ? "region" : undefined} aria-label={contentLabel}>{children}</div>
   </div>;
 }

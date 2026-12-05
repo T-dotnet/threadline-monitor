@@ -29,6 +29,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     <button
       ref={ref}
       type={type}
+      data-ui="button"
+      data-variant={variant}
       className={controlClassName(variant, fullWidth, className)}
       {...props}
     />
@@ -38,6 +40,6 @@ Button.displayName = "Button";
 
 /** Navigation actions retain native link behavior and the shared control styling. */
 export const ButtonLink = forwardRef<HTMLAnchorElement, AnchorHTMLAttributes<HTMLAnchorElement> & { variant?: Variant; fullWidth?: boolean }>(
-  ({ className, variant = "secondary", fullWidth = false, ...props }, ref) => <a ref={ref} className={controlClassName(variant, fullWidth, className)} {...props} />,
+  ({ className, variant = "secondary", fullWidth = false, ...props }, ref) => <a ref={ref} data-ui="button" data-variant={variant} className={controlClassName(variant, fullWidth, className)} {...props} />,
 );
 ButtonLink.displayName = "ButtonLink";

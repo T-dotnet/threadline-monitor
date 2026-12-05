@@ -6,7 +6,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   root: fileURLToPath(new URL("../..", import.meta.url)),
   envDir: false,
-  cacheDir: "/private/tmp/threadline-parity-complete-5189/vite-cache",
+  cacheDir: "/private/tmp/threadline-clinician-5196/vite-cache",
   plugins: [react(), tailwindcss()],
   define: {
     "import.meta.env.MODE": JSON.stringify("test"),
@@ -23,6 +23,6 @@ export default defineConfig({
       { find: /^(?:.*\/)?lib\/supabase(?:\.ts)?$/, replacement: fileURLToPath(new URL("./supabase.ts", import.meta.url)) },
     ],
   },
-  server: { host: "127.0.0.1", port: 5189, strictPort: true },
+  server: { host: "127.0.0.1", port: 5196, strictPort: true },
   build: { outDir: "dist-preview", emptyOutDir: true },
 });

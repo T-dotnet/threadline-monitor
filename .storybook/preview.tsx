@@ -14,7 +14,7 @@ const preview: Preview = {
     docs: { toc: true },
   },
   initialGlobals: { backgrounds: { value: "workspace" } },
-  decorators: [(Story, context) => <><PreviewToolbar title="Shared masters for 5188" description={import.meta.env.VITE_COMPONENT_SOURCE}><ButtonLink href="http://127.0.0.1:5188/" variant="ghost">Open app preview</ButtonLink></PreviewToolbar><StoryDemoProvider key={context.id} role={context.parameters.role ?? "clinician"} empty={context.parameters.empty ?? false} familyActivity={context.parameters.familyActivity ?? false} sharingActivity={context.parameters.sharingActivity ?? false}><Story /></StoryDemoProvider></>],
+  decorators: [(Story, context) => <><PreviewToolbar title="Shared masters for 5196" description={import.meta.env.VITE_COMPONENT_SOURCE}><ButtonLink href="http://127.0.0.1:5196/" variant="ghost">Open app preview</ButtonLink></PreviewToolbar><StoryDemoProvider key={context.id} role={context.parameters.role ?? "clinician"} empty={context.parameters.empty ?? false} familyActivity={context.parameters.familyActivity ?? false} sharingActivity={context.parameters.sharingActivity ?? false}><Story /></StoryDemoProvider></>],
 };
 
 export default preview;

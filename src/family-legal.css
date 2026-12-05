@@ -1,0 +1,32 @@
+.family-legal-centre { container-type: inline-size; container-name: family-legal; }
+
+.family-policy-tabs [role='tablist'] {
+  flex-wrap: nowrap;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.family-policy-tabs[data-ui='section-navigation'] [role='tab'] {
+  flex-shrink: 0;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+ .family-legal-history {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-block: 32px;
+}
+.family-legal-history-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.family-legal-history-icon { width: 24px; height: 24px; color: var(--color-primary); margin-bottom: 8px; }
+.family-legal-history .family-legal-history-card h2 { font-size: 1.18rem; line-height: 1.4; font-weight: 500; }
+.family-legal-history-card > p { color: var(--color-text-secondary); font-size: 0.92rem; line-height: 1.625; }
+.family-legal-history-card > .family-legal-history-link[data-ui='button'] { margin-top: auto; margin-left: calc(-1 * 12px); color: var(--color-link); }
+@container family-legal (max-width: 40rem) {
+  .family-legal-history { grid-template-columns: minmax(0, 1fr); }
+}
+
+.family-legal-history-card { border-radius: 16px; padding: 24px; background-color: var(--color-surface); }
+.family-legal-history-card.bg-primary-light { background-color: var(--color-primary-light); }

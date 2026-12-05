@@ -1,5 +1,4 @@
 import { ClipboardCheck } from "lucide-react";
-import type { ReactNode } from "react";
 import { EmptyState } from "../ui/section";
 import type { ReviewInstance, ReviewReport } from "../domain/model";
 import { displayDate } from "../domain/longitudinal";
@@ -16,7 +15,7 @@ const reviewLabel = (value: string) => {
 };
 const reviewStatusTone = (status: ReviewInstance["status"]): "success" | "neutral" | "info" => ["approved", "shared"].includes(status) ? "success" : ["cancelled", "superseded"].includes(status) ? "neutral" : "info";
 
-export function ReviewsPanel({ patientId, onOpenReview, activityLabel }: { patientId: string; onOpenReview(): void; activityLabel?: ReactNode }) {
+export function ReviewsPanel({ patientId, onOpenReview }: { patientId: string; onOpenReview(): void }) {
   const { state, user } = useDemo();
   const patient = state.patients.find((item) => item.id === patientId);
   const reviews = state.reviewInstances.filter((item) => item.patientId === patientId)
@@ -40,7 +39,7 @@ export function ReviewsPanel({ patientId, onOpenReview, activityLabel }: { patie
 
   return <div className="min-w-0 space-y-7">
     <section aria-labelledby="current-review-heading">
-      <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-2"><h2 id="current-review-heading" className="font-serif text-2xl text-heading">Current review</h2>{activityLabel}</div>
+      <h2 id="current-review-heading" className="font-serif text-2xl text-heading">Current review</h2>
       {current ? <RecordTimeline label="Current review" className="mt-4 border-y border-divider">
         <RecordTimelineEntry
           title={current ? reviewLabel(current.reviewType) : `Start ${patient?.givenName ?? "the patient"}'s next review`}

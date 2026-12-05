@@ -30,3 +30,17 @@ export const RecordListControls: Story = { render: () => <Filters /> };
 export const Toolbar: Story = { render: () => <Filters toolbar /> };
 export const RecordFilterField: Story = { render: () => <Filters /> };
 export const RecordSearchField: Story = { render: () => <Filters /> };
+
+function ListControlLayouts({ layout }: { layout: "clients" | "evidence" | "single" }) {
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState("all");
+  const [sort, setSort] = useState("name");
+  return <MasterControls layout={layout} label="Search and filter example">
+    <MasterSearch label="Search records" placeholder="Search by title" value={query} onChange={setQuery} />
+    {layout !== "single" ? <MasterFilter label="Show" value={filter} onChange={setFilter} options={[{ value: "all", label: "All records" }, { value: "open", label: "Open requests" }]} /> : null}
+    {layout !== "single" ? <MasterFilter label="Sort by" value={sort} onChange={setSort} options={[{ value: "name", label: "Name" }, { value: "date", label: "Date" }]} /> : null}
+  </MasterControls>;
+}
+export const ClientFilters: Story = { render: () => <ListControlLayouts layout="clients" /> };
+export const EvidenceFilters: Story = { render: () => <ListControlLayouts layout="evidence" /> };
+export const SingleSearch: Story = { render: () => <ListControlLayouts layout="single" /> };

@@ -1,10 +1,20 @@
 import { Search } from "lucide-react";
 import type { ReactNode, Ref } from "react";
+import { cn } from "./utils";
 import { Input, Select } from "./input";
 
-export function RecordListControls({ children, layout = "grid" }: { children: ReactNode; layout?: "grid" | "toolbar" }) {
-  if (layout === "toolbar") return <div className="@container mt-5 min-w-0 border-y border-divider py-5"><div className="grid min-w-0 items-end gap-4 @min-[32rem]:grid-cols-2 @min-[48rem]:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.2fr)]">{children}</div></div>;
-  return <div className="mt-5 grid min-w-0 gap-4 border-y border-divider py-5 sm:grid-cols-2">{children}</div>;
+const controlLayouts = {
+  grid: "sm:grid-cols-2",
+  single: "grid-cols-1",
+  clients: "sm:grid-cols-[minmax(0,1fr)_auto_auto]",
+  evidence: "md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]",
+  toolbar: "@min-[32rem]:grid-cols-2 @min-[48rem]:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.2fr)]",
+};
+
+export function RecordListControls({ children, layout = "grid", label, className }: { children: ReactNode; layout?: keyof typeof controlLayouts; label?: string; className?: string }) {
+  return <div data-ui="record-list-controls" role={label ? "group" : undefined} aria-label={label} className={cn("@container mt-5 min-w-0 rounded-none border-y border-divider bg-transparent py-5", className)}>
+    <div className={cn("grid min-w-0 items-end gap-4", controlLayouts[layout])}>{children}</div>
+  </div>;
 }
 
 export function RecordFilterField({ label, value, onChange, options }: {

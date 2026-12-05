@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import { ActionNotice as MasterActionNotice } from "../ui/action-notice";
 import { Badge as MasterBadge } from "../ui/badge";
 import { SaveFeedback as MasterSaveFeedback, FeedbackNotice as MasterFeedbackNotice, type SaveState } from "../ui/save-feedback";
 import { ActionMenu as MasterActionMenu } from "../ui/action-menu";
@@ -25,3 +26,5 @@ export const EvidenceInfo: Story = { render: () => <MasterEvidenceInfo explanati
 export const MissingEvidenceInfo: Story = { render: () => <><p className="text-sm text-text-secondary">With no explanation in the fixture, the component correctly renders nothing.</p><MasterEvidenceInfo explanationKey="unavailable-preview-explanation" /></> };
 
 export const FeedbackNotice: Story = { render: () => <div className="max-w-lg"><MasterFeedbackNotice tone="success">Preferences saved.</MasterFeedbackNotice><MasterFeedbackNotice tone="info">Saving your changes...</MasterFeedbackNotice><MasterFeedbackNotice tone="warning">A response is still pending.</MasterFeedbackNotice><MasterFeedbackNotice tone="error">The save could not be confirmed. Your input is still here.</MasterFeedbackNotice></div> };
+
+export const ActionNotice: Story = { render: () => <MasterActionNotice label="Example notification" title="Care setup is incomplete" description="Review the remaining settings to complete care setup." actionLabel="Complete setup" onAction={() => undefined} /> };

@@ -55,8 +55,8 @@ describe("Phase 1 application", () => {
     expect(await screen.findByRole("heading", { name: "What needs your attention" })).toBeInTheDocument();
     const logo = screen.getByRole("img", { name: "Threadline" });
     expect(logo).toHaveAttribute("src", "/logo/threadline-logo.svg");
-    expect(logo.closest("header")).toBe(screen.getByRole("banner"));
-    expect(screen.getByRole("navigation", { name: "Main navigation" }).closest("header")).toBe(screen.getByRole("banner"));
+    expect(logo.closest("aside")).toBe(screen.getByRole("complementary", { name: "Clinician workspace" }));
+    expect(screen.getByRole("navigation", { name: "Main navigation" }).closest("aside")).toBe(screen.getByRole("complementary", { name: "Clinician workspace" }));
     expect(screen.getByRole("banner")).not.toHaveTextContent("Synthetic data only");
     expect(screen.queryByText("MONITOR")).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Children needing attention" })).toBeInTheDocument();

@@ -1,3 +1,4 @@
+import { RecordListControls, RecordSearchField, RecordFilterField } from "../ui/record-list-controls";
 import { LabelValue, LabelValueList } from "../ui/label-value";
 import { Disclosure } from "../ui/disclosure";
 import { ArrowLeft, BookOpen, FileLock2, Search, ShieldCheck, ToggleLeft, ToggleRight } from "lucide-react";
@@ -27,10 +28,10 @@ export function InstrumentLibrary() {
       <div><p className="text-xs font-semibold uppercase tracking-label text-heading">Measurement governance</p><h1 className="mt-2 font-serif text-4xl font-light text-heading">Instrument Library</h1><p className="mt-3 max-w-3xl text-text-secondary">A controlled catalogue of definitions, permissions and availability. Questionnaire content remains versioned in code.</p></div>
       <Badge tone="info">{state.instrumentCatalogue.length} target families</Badge>
     </div>
-    <div className="mt-7 grid gap-3 md:grid-cols-[minmax(0,1fr)_15rem]">
-      <label className="relative"><span className="sr-only">Search instruments</span><Search className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-text-secondary" /><Input className="pl-10" placeholder="Search instruments" value={search} onChange={(event) => setSearch(event.target.value)} /></label>
-      <label><span className="sr-only">Filter instruments</span><Select  value={filter} onChange={(event) => setFilter(event.target.value)}><option value="all">All statuses</option><option value="validated">Validated definitions</option><option value="planned">Planned</option><option value="approved_with_limits">Permission with limits</option><option value="synthetic_only">Synthetic availability</option><option value="unavailable">Unavailable</option></Select></label>
-    </div>
+    <RecordListControls label="Search and filter instruments">
+      <RecordSearchField label="Search instruments" placeholder="Search instruments" value={search} onChange={setSearch} />
+      <RecordFilterField label="Filter instruments" value={filter} onChange={setFilter} options={[{value:"all",label:"All statuses"},{value:"validated",label:"Validated definitions"},{value:"planned",label:"Planned"},{value:"approved_with_limits",label:"Permission with limits"},{value:"synthetic_only",label:"Synthetic availability"},{value:"unavailable",label:"Unavailable"}]} />
+    </RecordListControls>
     <div className="mt-6 grid gap-4 lg:grid-cols-2">
       {!entries.length ? <EmptyState className="lg:col-span-2" icon={state.instrumentCatalogue.length ? Search : BookOpen} title={state.instrumentCatalogue.length ? "No matching instruments" : "No instruments available"} description={state.instrumentCatalogue.length ? "Try another name or status, or clear the filters to see the catalogue." : "Instrument metadata and authorised definitions will appear here when available."} action={state.instrumentCatalogue.length ? <Button variant="secondary" onClick={() => { setSearch(""); setFilter("all"); }}>Clear filters</Button> : undefined} /> : null}
       {entries.map((entry) => <button key={entry.familyKey} type="button" onClick={() => setSelectedKey(entry.familyKey)} className="divider-row py-5 text-left transition-colors"><div className="flex items-start justify-between gap-4"><div><Badge tone="info">{entry.measurementDomain}</Badge><h2 className="mt-2 font-serif text-2xl text-heading">{entry.abbreviatedName}</h2><p className="mt-1 text-sm text-text-secondary">{entry.fullName}</p></div><BookOpen className="h-5 w-5 text-primary" /></div><p className="mt-4 line-clamp-2 text-sm text-text-secondary">{entry.purpose}</p><div className="mt-5 flex flex-wrap gap-2"><StatusBadge value={entry.technicalStatus} /><StatusBadge value={entry.licensingStatus} /><StatusBadge value={entry.clinicalStatus} /><StatusBadge value={entry.availability} /></div></button>)}

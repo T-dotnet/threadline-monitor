@@ -1,9 +1,10 @@
-import { ChevronDown, Home, LogOut, Settings, UserRound, Users } from "lucide-react";
+import { ChevronDown, Home, LogOut, Settings, UserRound } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useDemo } from "./use-demo";
 import { Button } from "../ui/button";
 import { cn } from "../ui/utils";
 import { ThreadlineLogo } from "../ui/brand";
+import { ClinicianWorkspaceShell } from "./ClinicianWorkspaceShell";
 import { FamilyWorkspaceShell } from "./FamilyWorkspaceShell";
 import { featureFlags } from "../lib/feature-flags";
 import { homeLocation, locationHref, type AppLocation } from "./app-navigation";
@@ -34,9 +35,10 @@ export function Shell({
   }, []);
   if (!user) return null;
   if (user.role === "family" && featureFlags.threadChapters && location && onLocationChange) return <FamilyWorkspaceShell location={location} onLocationChange={onLocationChange}>{children}</FamilyWorkspaceShell>;
+  if (user.role === "clinician") return <ClinicianWorkspaceShell page={page} onNavigate={onNavigate} location={location} onLocationChange={onLocationChange}>{children}</ClinicianWorkspaceShell>;
   const items = [
     { id: "home" as const, label: "Home", icon: Home },
-    ...(user.role === "clinician" ? [{ id: "patients" as const, label: "Clients", icon: Users }] : []),
+
     { id: "settings" as const, label: "Settings", icon: Settings },
   ];
   return (

@@ -1,0 +1,53 @@
+/* Presentation adapted from T-dotnet/threadline_nav_5.4a @ 1c04a266.
+ * Same masters in the family app and its Storybook. See FAMILY_COMPONENT_SYSTEM.md.
+ */
+:where(.clinician-workspace, body:has(.clinician-workspace)) {
+  font-family: var(--font-sans);
+  font-weight: var(--family-weight-regular);
+}
+
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='button'] {
+  min-height: var(--family-control-height);
+  border-radius: var(--family-radius-pill);
+  padding: var(--family-space-0-75rem) var(--family-space-1-25rem);
+  gap: var(--family-control-gap);
+  font-size: var(--family-control-font);
+  font-weight: var(--family-weight-medium);
+  line-height: var(--family-leading-1-4);
+  text-decoration: none;
+  transition: background-color var(--family-control-duration) var(--family-ease-control), color var(--family-control-duration) var(--family-ease-control), opacity var(--family-control-duration) var(--family-ease-control);
+}
+
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='button']:is([data-variant='default'], [data-variant='secondary'], [data-variant='mint']) { border-color: transparent; background: var(--family-surface-accent); color: var(--color-heading); }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='button']:is([data-variant='brand'], [data-variant='primary']) { border-color: transparent; background: var(--color-primary); color: var(--family-on-primary); }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='button'][data-variant='slate'] { min-height: 48px; background: var(--color-text-primary); color: var(--family-on-primary); }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='button'][data-variant='outline'] { border: 1px solid var(--color-divider); background: var(--family-surface-default); color: var(--color-heading); }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='button'][data-variant='white'] { border-color: transparent; background: var(--family-surface-default); color: var(--color-link); }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='button'][data-variant='muted'] { border: 1px solid var(--color-divider); background: var(--family-surface-muted); color: var(--color-text-secondary); }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='button'][data-variant='ghost'] { min-height: 40px; padding: var(--family-space-0-5rem) var(--family-space-0-75rem); background: transparent; color: var(--color-text-secondary); }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='button'][data-variant='link'] { min-height: 32px; border-radius: 0; padding: var(--family-space-0-125rem) 0; background: transparent; color: var(--color-link); text-decoration: underline; text-underline-offset: 4px; }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='button']:not(:disabled):hover { filter: brightness(0.98); }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='button']:disabled { cursor: not-allowed; opacity: 0.5; }
+.family-button-spinner { animation: family-button-spin var(--family-duration-spinner) linear infinite; }
+@keyframes family-button-spin { to { transform: rotate(360deg); } }
+
+:where(.clinician-workspace, body:has(.clinician-workspace)) :is([data-ui='input'], [data-ui='select'], [data-ui='textarea']) {
+  border-radius: var(--family-control-radius);
+  background-color: color-mix(in srgb, var(--color-workspace-bg) 50%, var(--color-surface));
+  font-family: var(--font-sans);
+  font-size: var(--family-text-0-95rem);
+  font-weight: var(--family-weight-regular);
+  transition: border-color var(--family-control-duration) var(--family-ease-control), box-shadow var(--family-control-duration) var(--family-ease-control);
+}
+:where(.clinician-workspace, body:has(.clinician-workspace)) :is([data-ui='input'], [data-ui='select'], [data-ui='textarea']):focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [aria-invalid='true']:is(input, textarea, select) { border-color: var(--color-error); }
+:where(.clinician-workspace, body:has(.clinician-workspace)) :is(input, textarea)::placeholder { color: var(--color-text-secondary); opacity: 1; }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='badge'] { align-items: center; gap: var(--family-space-0-375rem); font-weight: var(--family-weight-medium); }
+
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='family-surface'] { min-width: 0; border-radius: 0 var(--family-feature-corner) 0 0; background: var(--family-surface-default); }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='family-surface'][data-tone='mint'] { background: var(--family-surface-accent); }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='family-surface'][data-tone='cream'] { background: var(--family-cream); }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='family-surface'][data-padding='regular'] { padding: var(--family-space-2rem); }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='family-surface'][data-padding='compact'] { padding: var(--family-space-1-5rem); }
+:where(.clinician-workspace, body:has(.clinician-workspace)) [data-ui='family-surface'][data-padding='none'] { padding: 0; }
+

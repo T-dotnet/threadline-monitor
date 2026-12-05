@@ -15,7 +15,7 @@ vi.mock("../src/lib/feature-flags", () => ({ featureFlags: { threadChapters: tru
 vi.mock("../src/lib/supabase", () => ({ supabase: null }));
 
 beforeEach(() => {
-  window.history.replaceState(null, "", "/#/home");
+  window.history.replaceState(null, "", "/#/family/patient-priya/overview");
   const state = structuredClone(initialDemoState);
   hook = {
     state, user: { ...state.users.find((item) => item.role === "family"), status: "active" }, loading: false,
@@ -33,7 +33,7 @@ describe("Family area continuity", () => {
   it("keeps an unfinished note across real family routes and identifies each active destination", async () => {
     render(<App />);
     fireEvent.click(await screen.findByRole("button", { name: "Add a note" }));
-    fireEvent.change(screen.getByLabelText("What did you notice?"), { target: { value: "Keep my unfinished family note" } });
+    fireEvent.change(await screen.findByLabelText("What did you notice?"), { target: { value: "Keep my unfinished family note" } });
     const navigation = within(screen.getByRole("navigation", { name: "Family views" }));
     fireEvent.click(navigation.getByRole("link", { name: "Story" }));
     expect(await screen.findByRole("heading", { name: "Current chapter" })).toBeVisible();
@@ -59,7 +59,7 @@ describe("Family area continuity", () => {
     hook.state.reviewReports = [report("shared")];
     render(<App />);
     fireEvent.click(await screen.findByRole("button", { name: "Open shared summary" }));
-    expect(await screen.findByText("Shared narrative shared")).toBeVisible();
+    await waitFor(() => expect(screen.getByText("Shared narrative shared")).toBeVisible());
     expect(screen.getByRole("button", { name: "Download summary PDF" })).toBeVisible();
     expect(window.location.hash).toBe("#/family/patient-priya/story");
   });

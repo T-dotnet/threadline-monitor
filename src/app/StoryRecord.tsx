@@ -17,7 +17,6 @@ import {
   type StoryDevelopment,
 } from "../domain/story";
 import { threadContributions, threadSummary } from "../domain/thread-experience";
-import { storyContributorSummary } from "../domain/story-contributors";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { EmptyState, Section, SectionContent, SectionHeader } from "../ui/section";
@@ -28,7 +27,6 @@ import { RecordTimeline } from "../ui/record-timeline";
 import { StoryContributionEntry } from "./StoryContributionEntry";
 import { ThreadLine } from "../ui/thread-line";
 import { useDemo } from "./use-demo";
-import { StoryContributorsDialog } from "./StoryContributorsDialog";
 
 export function ClinicianNowChapter({ patientId, onOpenEvidence, onStartReview }: { patientId: string; onOpenEvidence(): void; onStartReview(): void }) {
   const { state } = useDemo();
@@ -74,23 +72,20 @@ export function ClinicianNowChapter({ patientId, onOpenEvidence, onStartReview }
   </div>;
 }
 
-export function CurrentStoryChapter({ patientId, emptyAction, activityLabel }: { patientId: string; emptyAction?: ReactNode; activityLabel?: ReactNode }) {
+export function CurrentStoryChapter({ patientId, emptyAction, newContributionIds }: { patientId: string; emptyAction?: ReactNode; newContributionIds?: ReadonlySet<string> }) {
   const { state } = useDemo();
   const [kind, setKind] = useState("all");
   const [query, setQuery] = useState("");
   const search = useRef<HTMLInputElement>(null);
-  const [contributorsOpen, setContributorsOpen] = useState(false);
-  const contributorsTrigger = useRef<HTMLButtonElement>(null);
   const since = currentChapterStart(state, patientId);
   const developments = storyDevelopments(state, patientId, "clinician").filter((item) => item.date >= since);
   const term = query.trim().toLocaleLowerCase("en-AU");
-  const contributors = storyContributorSummary(state, patientId, developments);
   const matching = developments.filter((item) => (kind === "all" || item.kind === kind) && (!term || [developmentKinds[item.kind], item.title, item.detail, sentenceLabel(item.source || "Recorded in Threadline"), displayDate(item.date), item.date].join(" ").toLocaleLowerCase("en-AU").includes(term)));
   const filtered = kind !== "all" || Boolean(term);
   function clearFilters() { setKind("all"); setQuery(""); search.current?.focus(); }
 
   return <section aria-labelledby="current-story-heading" className="min-w-0">
-    <header><div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-2"><h2 id="current-story-heading" className="font-serif text-2xl text-heading">Current chapter</h2>{activityLabel}{developments.length ? <Button ref={contributorsTrigger} variant="ghost" className="px-0 py-0 hover:bg-transparent" aria-haspopup="dialog" onClick={() => setContributorsOpen(true)}><Badge tone="success">{contributors.count ? <>{contributors.count}{contributors.hasUnattributed ? " identified" : ""} contributor{contributors.count === 1 ? "" : "s"}</> : "Contributors"}</Badge></Button> : null}</div><p className="mt-2 text-sm text-text-secondary">Since {displayDate(since)}. Contributions keep their dates and sources.</p></header>
+    <header><div className="record-heading-row"><h2 id="current-story-heading" className="font-serif text-2xl text-heading">Current chapter</h2></div><p className="mt-2 text-sm text-text-secondary">Since {displayDate(since)}. Contributions keep their dates and sources.</p></header>
     {developments.length ? <>
       <RecordListControls>
         <RecordFilterField label="Browse story contributions" value={kind} onChange={setKind} options={[{ value: "all", label: "All contributions" }, ...Object.entries(developmentKinds).map(([value, label]) => ({ value, label }))]} />
@@ -100,9 +95,8 @@ export function CurrentStoryChapter({ patientId, emptyAction, activityLabel }: {
         <p role="status" className="text-sm text-text-secondary">Showing {matching.length} of {developments.length} contributions{term ? ` for “${query.trim()}”` : ""}.</p>
         {filtered ? <Button variant="ghost" onClick={clearFilters}>Clear filters</Button> : null}
       </div>
-      {matching.length ? <DevelopmentList items={matching} /> : <EmptyState className="mt-5" icon={Search} title="No matching contributions" description="Try another contribution type or search, or clear the filters to see the current chapter." action={<Button variant="secondary" onClick={clearFilters}>Clear filters</Button>} />}
+      {matching.length ? <DevelopmentList items={matching} newContributionIds={newContributionIds} /> : <EmptyState className="mt-5" icon={Search} title="No matching contributions" description="Try another contribution type or search, or clear the filters to see the current chapter." action={<Button variant="secondary" onClick={clearFilters}>Clear filters</Button>} />}
     </> : <EmptyState className="mt-5" icon={BookOpen} title="No contributions in this chapter yet" description="Start with an observation, a strength or a care event. Contributions build this chapter with their original dates and sources." action={emptyAction} />}
-    {contributorsOpen ? <StoryContributorsDialog patientId={patientId} developments={developments} since={since} returnFocusRef={contributorsTrigger} onClose={() => setContributorsOpen(false)} /> : null}
   </section>;
 }
 
@@ -205,9 +199,9 @@ const developmentKinds: Record<StoryDevelopment["kind"], string> = {
   goal: "Goal update", life: "Service or support activity", shared: "Shared information", review: "Clinical review",
 };
 
-function DevelopmentList({ items }: { items: StoryDevelopment[] }) {
+function DevelopmentList({ items, newContributionIds }: { items: StoryDevelopment[]; newContributionIds?: ReadonlySet<string> }) {
   if (!items.length) return null;
-  return <RecordTimeline label="Story contributions">{items.map((item) => <StoryContributionEntry key={item.id} item={item} />)}</RecordTimeline>;
+  return <RecordTimeline label="Story contributions">{items.map((item) => <StoryContributionEntry key={item.id} item={item} isNew={newContributionIds?.has(item.id)} />)}</RecordTimeline>;
 }
 
 function Chapter({ chapter, nested = false }: { chapter: StoryChapter; nested?: boolean }) {

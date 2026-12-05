@@ -91,7 +91,8 @@ describe("Patient Evidence", () => {
       { ...request("other-child", "plan", "issued"), patientId: "other-child" },
     ];
     const view = render(<PatientEvidencePanel {...props} section="requests" />);
-    expect(screen.getByRole("button", { name: /evidence collections?/i })).toHaveTextContent("4");
+    expect(screen.getByRole("region", { name: "Outstanding evidence collections" })).toHaveTextContent("4 evidence collections are outstanding");
+    expect(within(screen.getByRole("region", { name: "Outstanding evidence collections" })).queryByRole("list")).not.toBeInTheDocument();
     const summary = screen.getByRole("region", { name: "Questionnaire summary" });
     expect(summary).toHaveTextContent("4 outstanding");
     expect(summary).toHaveTextContent("About 12 minutes");

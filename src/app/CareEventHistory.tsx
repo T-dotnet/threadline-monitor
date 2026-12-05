@@ -1,3 +1,5 @@
+import { pendingCareSetupItems } from "../domain/care-setup";
+import { CareSetupNotice } from "./CareSetupNotice";
 import { EmptyState } from "../ui/section";
 import { ClipboardList, Search } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
@@ -37,6 +39,7 @@ export function CareEventHistory({ patientId, topic = "records", recordFilter, h
   const [showAll, setShowAll] = useState(false);
   const search = useRef<HTMLInputElement>(null);
   const events = careEvents(state, patientId);
+  const pendingSetup = pendingCareSetupItems(state, patientId);
   const category = careRecordTopics.find((item) => item.key === topic)!;
   const categoryEvents = events.filter((item) => topic === "records" ? item.kind !== "Goal" : eventTopic(item.kind) === topic);
   const term = query.trim().toLocaleLowerCase("en-AU");
@@ -50,11 +53,12 @@ export function CareEventHistory({ patientId, topic = "records", recordFilter, h
   return <section aria-labelledby="care-history-heading" className="min-w-0">
     <header>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-2"><h2 ref={headingRef} tabIndex={-1} id="care-history-heading" className="font-serif text-2xl text-heading">{category.title}</h2>{activityLabel}</div>
+        <div className="record-heading-row"><h2 ref={headingRef} tabIndex={-1} id="care-history-heading" className="font-serif text-2xl text-heading">{category.title}</h2><div className="record-heading-badges">{activityLabel}</div></div>
         {categoryEvents.length ? headerAction : null}
       </div>
       <p className="mt-2 max-w-prose text-sm text-text-secondary">Dated care events and observations. Configuration is available in {onOpenSetup ? <Button variant="link" aria-label="Open care setup" aria-haspopup="dialog" onClick={onOpenSetup}>Care setup</Button> : "Care setup"}.</p>
     </header>
+    {onOpenSetup ? <CareSetupNotice pendingItems={pendingSetup} className="md:w-full" onContinue={onOpenSetup} /> : null}
     {events.length || term ? <RecordListControls>
       {recordFilter}
       {events.length || term ? <RecordSearchField inputRef={search} label="Search records" placeholder="Search type, title or detail" value={query} onChange={(value) => { setQuery(value); setShowAll(false); }} /> : null}

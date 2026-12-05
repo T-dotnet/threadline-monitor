@@ -21,12 +21,16 @@ beforeEach(() => {
   hook.setNotificationPreferences.mockReset();
 });
 
+function openDestination(section: string) {
+  act(() => { window.history.pushState(null, "", `/#/settings/${section}`); window.dispatchEvent(new PopStateEvent("popstate")); });
+}
+
 describe("Settings information architecture", () => {
-  it("shows one task at a time with grouped navigation and a matching active destination", () => {
+  it("shows account settings with a matching active destination", () => {
     render(<RoutedSettings />);
     expect(screen.getByRole("heading", { level: 1, name: "Profile" })).toBeVisible();
     expect(screen.getByRole("navigation", { name: "Account settings" })).toBeInTheDocument();
-    expect(screen.getByRole("navigation", { name: "Help and resources" })).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Help and resources" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Profile" })).toHaveAttribute("aria-current", "page");
     expect(screen.queryByRole("heading", { name: "Delivery contacts" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Sessions and access" })).not.toBeInTheDocument();
@@ -39,27 +43,30 @@ describe("Settings information architecture", () => {
     expect(screen.getByRole("link", { name: "Notifications" })).toHaveAttribute("aria-current", "page");
   });
 
-  it("keeps client permissions in the client record and retains the menu on reference pages", async () => {
+  it("keeps client permissions in the client record and reference pages separate", async () => {
     render(<RoutedSettings />);
     fireEvent.click(screen.getByRole("link", { name: "Privacy and security" }));
     expect(screen.getByRole("link", { name: "Open clients" })).toHaveAttribute("href", "#/clients");
     expect(screen.queryByText("Connect another product")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("link", { name: "Evidence Library" }));
+    openDestination("evidence");
     expect(window.location.hash).toBe("#/settings/evidence");
     expect(screen.getByRole("tab", { name: "Contextual guides" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("navigation", { name: "Account settings" })).toBeVisible();
+    expect(screen.queryByRole("navigation", { name: "Account settings" })).not.toBeInTheDocument();
     act(() => window.history.back());
     await waitFor(() => expect(screen.getByRole("heading", { level: 1, name: "Privacy and security" })).toBeVisible());
     expect(window.location.hash).toBe("#/settings/security");
-    fireEvent.click(screen.getByRole("link", { name: "Legal and policies" }));
-    fireEvent.click(screen.getByRole("button", { name: "Privacy policy" }));
+    openDestination("legal");
+    fireEvent.click(screen.getByRole("tab", { name: "Privacy policy" }));
     expect(window.location.hash).toBe("#/settings/legal/privacy_notice");
     expect(screen.getAllByRole("heading", { name: "Threadline Monitor privacy policy" })).toHaveLength(1);
-    expect(screen.getByRole("link", { name: "Legal and policies" })).toHaveAttribute("aria-current", "page");
+    expect(screen.queryByRole("navigation", { name: "Account settings" })).not.toBeInTheDocument();
     expect(screen.getAllByRole("main")).toHaveLength(1);
-    fireEvent.click(screen.getByRole("button", { name: "Back to legal and policies" }));
-    expect(window.location.hash).toBe("#/settings/legal");
-    expect(screen.getByRole("button", { name: "Privacy policy" })).toBeVisible();
+    expect(screen.getByRole("tab", { name: "Privacy policy" })).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(screen.getByRole("tab", { name: "Terms of use" }));
+    expect(screen.getByRole("tab", { name: "Terms of use" })).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(screen.getByRole("button", { name: "View policy acceptance history" }));
+    expect(screen.getByRole("dialog", { name: "Policy acceptance history" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Close dialog" }));
     act(() => window.history.back());
     await waitFor(() => expect(screen.getByRole("heading", { name: "Threadline Monitor privacy policy" })).toBeVisible());
   });
@@ -70,13 +77,13 @@ describe("Settings information architecture", () => {
     fireEvent.change(screen.getByLabelText("Full name"), { target: { value: "Synthetic reviewer" } });
     fireEvent.click(screen.getByRole("link", { name: "Notifications" }));
     fireEvent.change(screen.getByLabelText("Time zone"), { target: { value: "Australia/Adelaide" } });
-    fireEvent.click(screen.getByRole("link", { name: "Help and support" }));
+    openDestination("support");
     fireEvent.change(screen.getByLabelText("Brief subject"), { target: { value: "Synthetic support draft" } });
-    fireEvent.click(screen.getByRole("link", { name: "Profile" }));
+    openDestination("account");
     expect(screen.getByLabelText("Full name")).toHaveValue("Synthetic reviewer");
     fireEvent.click(screen.getByRole("link", { name: "Notifications" }));
     expect(screen.getByLabelText("Time zone")).toHaveValue("Australia/Adelaide");
-    fireEvent.click(screen.getByRole("link", { name: "Help and support" }));
+    openDestination("support");
     expect(screen.getByLabelText("Brief subject")).toHaveValue("Synthetic support draft");
     expect(hook.updateOwnProfile).not.toHaveBeenCalled();
     expect(hook.setNotificationPreferences).not.toHaveBeenCalled();
@@ -84,7 +91,7 @@ describe("Settings information architecture", () => {
 
   it("saves reminder preferences from their destination and clears old feedback on navigation", async () => {
     render(<RoutedSettings />);
-    fireEvent.change(screen.getByLabelText("Settings section"), { target: { value: "notifications" } });
+    fireEvent.click(screen.getByRole("link", { name: "Notifications" }));
     fireEvent.change(screen.getByLabelText("Time zone"), { target: { value: "Australia/Adelaide" } });
     fireEvent.click(screen.getByRole("button", { name: "Save notification preferences" }));
     expect(await screen.findByRole("status")).toHaveTextContent("Notification preferences saved.");

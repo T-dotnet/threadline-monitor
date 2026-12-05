@@ -53,7 +53,7 @@ export function ThreadlinePatientWorkspace({ patientId, initialPanel = "story", 
   const [clientActionsOpen, setClientActionsOpen] = useState(false);
   const clientActionsId = useId();
   const view = location ?? local;
-  const activity = useClinicianRecordActivity(state, patientId, user?.role === "clinician" ? user.id : null, view.panel);
+  const { newStoryIds, ...activity } = useClinicianRecordActivity(state, patientId, user?.role === "clinician" ? user.id : null, view.panel);
   const navigate = (next: Partial<WorkspaceLocation>) => onLocationChange ? onLocationChange(next) : setLocal((current) => ({ ...current, ...next }));
   if (!user) return null;
   const patient = store.patientForUser(state, patientId);
@@ -110,11 +110,11 @@ export function ThreadlinePatientWorkspace({ patientId, initialPanel = "story", 
     />
     <div>
       {view.panel === "overview" ? <Overview patientId={patientId} onOpen={selectPanel} onOpenGoals={() => navigate({ panel: "care", careSection: "goals", reviewOpen: false })} onOpenQuestionnaires={() => navigate({ panel: "evidence", evidenceSection: "requests", reviewOpen: false })} onOpenReviews={() => navigate({ panel: "reports", reviewOpen: false })} onOpenPhysical={() => navigate({ panel: "care", careSection: "physical", reviewOpen: false })} onSetUpMonitoring={() => { navigate({ panel: "care", careSection: "setup", reviewOpen: false }); setCareEntry({ type: "plan" }); }} onReviewParticipation={() => { navigate({ panel: "care", careSection: "setup", reviewOpen: false }); setCareEntry({ type: "participation", kind: "child_settings" }); }} pendingSetup={pendingSetup} setupCompleted={setupCompleted} onAddObservation={() => setRecordKind("observation")} /> : null}
-      {view.panel === "care" ? <CareWorkspace patientId={patientId} activityLabel={<RecordActivityBadges items={activity.care} />} onViewQuestionnaires={() => navigate({ panel: "evidence", evidenceSection: "requests", reviewOpen: false })} onSetupComplete={() => { setSetupCompleted(true); navigate({ panel: "overview", careSection: "records", reviewOpen: false }); }} section={view.careSection} onNavigate={(careSection) => navigate({ careSection })} externalEntry={careEntry} onEntryConsumed={() => setCareEntry(null)} setupReturnFocusRef={careSetupTrigger} emptyRecordAction={<ActionMenu label="Add first care record" actions={recordActions} variant="brand" alignToContainer />} /> : null}
-      {view.panel === "evidence" ? <PatientEvidencePanel patientId={patientId} activityLabel={<RecordActivityBadges items={activity.evidence.filter((item) => item.key === "new_completed")} />} section={view.evidenceSection} onSectionChange={(evidenceSection) => navigate({ evidenceSection })} /> : null}
-      {view.panel === "story" ? <Story patientId={patientId} activityLabel={<RecordActivityBadges items={activity.story} />} emptyAction={<ActionMenu label="Add first contribution" actions={recordActions} variant="brand" alignToContainer />} /> : null}
+      {view.panel === "care" ? <CareWorkspace patientId={patientId} activityLabel={<RecordActivityBadges items={activity.care.filter((item) => item.key !== "setup_needed")} />} onViewQuestionnaires={() => navigate({ panel: "evidence", evidenceSection: "requests", reviewOpen: false })} onSetupComplete={() => { setSetupCompleted(true); navigate({ panel: "overview", careSection: "records", reviewOpen: false }); }} section={view.careSection} onNavigate={(careSection) => navigate({ careSection })} externalEntry={careEntry} onEntryConsumed={() => setCareEntry(null)} setupReturnFocusRef={careSetupTrigger} emptyRecordAction={<ActionMenu label="Add first care record" actions={recordActions} variant="brand" alignToContainer />} /> : null}
+      {view.panel === "evidence" ? <PatientEvidencePanel patientId={patientId} section={view.evidenceSection} onSectionChange={(evidenceSection) => navigate({ evidenceSection })} /> : null}
+      {view.panel === "story" ? <Story patientId={patientId} newContributionIds={newStoryIds} emptyAction={<ActionMenu label="Add first contribution" actions={recordActions} variant="brand" alignToContainer />} /> : null}
       {view.panel === "sharing" ? <Sharing patientId={patientId} section={view.sharingSection ?? "messages"} onNavigate={(sharingSection) => navigate({ sharingSection })} /> : null}
-      {view.panel === "reports" ? <ReviewsPanel patientId={patientId} activityLabel={<RecordActivityBadges items={activity.reports} />} onOpenReview={() => navigate({ panel: "reports", reviewOpen: true })} /> : null}
+      {view.panel === "reports" ? <ReviewsPanel patientId={patientId} onOpenReview={() => navigate({ panel: "reports", reviewOpen: true })} /> : null}
     </div>
     {recordKind ? <RecordSheet patientId={patientId} kind={recordKind} onClose={() => setRecordKind(null)} /> : null}
   </PageContainer>;
@@ -194,10 +194,10 @@ function Overview({ patientId, onOpen, onOpenGoals, onOpenQuestionnaires, onOpen
   </div>;
 }
 
-function Story({ patientId, emptyAction, activityLabel }: { patientId: string; emptyAction: ReactNode; activityLabel?: ReactNode }) {
+function Story({ patientId, emptyAction, newContributionIds }: { patientId: string; emptyAction: ReactNode; newContributionIds?: ReadonlySet<string> }) {
   const { state } = useDemo();
   const contributions = threadContributions(state, patientId);
-  return <div className="space-y-6"><CurrentStoryChapter patientId={patientId} emptyAction={emptyAction} activityLabel={activityLabel} /><EarlierChapters state={state} patientId={patientId} audience="clinician" /><Disclosure className="py-5"><summary>Contribution overview</summary><div className="mt-4"><ThreadLine contributions={contributions} size="strip" /><p className="mt-2 text-sm text-heading">{threadSummary(contributions)}</p><p className="mt-1 text-xs text-text-secondary">The markers illustrate the most recent {Math.min(12, contributions.length)} contributions. Shape and spacing do not show elapsed time or clinical progress. The dated chapters contain the record.</p></div></Disclosure></div>;
+  return <div className="space-y-6"><CurrentStoryChapter patientId={patientId} emptyAction={emptyAction} newContributionIds={newContributionIds} /><EarlierChapters state={state} patientId={patientId} audience="clinician" /><Disclosure className="py-5"><summary>Contribution overview</summary><div className="mt-4"><ThreadLine contributions={contributions} size="strip" /><p className="mt-2 text-sm text-heading">{threadSummary(contributions)}</p><p className="mt-1 text-xs text-text-secondary">The markers illustrate the most recent {Math.min(12, contributions.length)} contributions. Shape and spacing do not show elapsed time or clinical progress. The dated chapters contain the record.</p></div></Disclosure></div>;
 }
 
 const sharingItems: { key: SharingSection; label: string }[] = [

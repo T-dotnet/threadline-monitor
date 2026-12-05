@@ -1,7 +1,8 @@
+import { ActionNotice } from "../ui/action-notice";
 import { LabelValue, LabelValueList } from "../ui/label-value";
 import { EmptyState, SectionHeading } from "../ui/section";
 import { ChevronRight, ClipboardList, Search } from "lucide-react";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { outstandingCheckInWorkload } from "../domain/check-in-burden";
 import { displayDate, measurementDomainLabel, measurementSeries, type MeasurementSeries } from "../domain/longitudinal";
 import { instrumentName, roleName, scoreMethodName, formatMeasurementValue } from "../domain/presentation";
@@ -10,7 +11,7 @@ import { Badge } from "../ui/badge";
 import { EvidenceInfo } from "../ui/evidence-info";
 import { RecordHeading, RecordMetadata, RecordTimeline } from "../ui/record-timeline";
 import { DisclosureTrigger } from "../ui/inline-disclosure";
-import { RecordFilterField, RecordSearchField } from "../ui/record-list-controls";
+import { RecordFilterField, RecordListControls, RecordSearchField } from "../ui/record-list-controls";
 import { Modal } from "../ui/modal";
 import { additionalEvidenceEntries, EvidenceHistoryEntry, type EvidenceHistoryEntryModel } from "./EvidenceResultsHistory";
 import { CombinedMeasurementResultChart } from "./ConsolidatedMeasurements";
@@ -24,9 +25,8 @@ type MeasurementGroupEntry = { kind: "group"; key: string; date: string; series:
 type ResultEntry = MeasurementGroupEntry | EvidenceHistoryEntryModel;
 type ViewResponses = (resultId: string, trigger: HTMLButtonElement, domainKey?: string) => void;
 
-export function PatientEvidencePanel({ patientId, section, onSectionChange, activityLabel }: {
+export function PatientEvidencePanel({ patientId, section, onSectionChange }: {
   patientId: string;
-  activityLabel?: ReactNode;
   section?: EvidenceSection; onSectionChange?(section: EvidenceSection): void;
 }) {
   const { state, user } = useDemo();
@@ -97,20 +97,23 @@ export function PatientEvidencePanel({ patientId, section, onSectionChange, acti
 
   return <EvidencePackageReviewDrafts patientId={patientId}><section aria-label="Patient evidence" className="min-w-0">
     <header className="mb-5 min-w-0">
-      <div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-2 text-sm font-normal leading-6">
+      <div className="record-heading-row text-sm font-normal leading-6">
         <SectionHeading>Evidence</SectionHeading>
-        {activityLabel}
-        <Button ref={questionnairesTrigger} variant="ghost" className="px-0 py-0 hover:bg-transparent" aria-haspopup="dialog" onClick={openQuestionnaires}><Badge tone={outstanding ? "warning" : "neutral"}>{outstanding ? `${outstanding} outstanding evidence collection${outstanding === 1 ? "" : "s"}` : "Evidence collections"}</Badge></Button>
+        <div className="record-heading-badges">
+        {!outstanding ? <Button ref={questionnairesTrigger} variant="ghost" className="px-0 py-0 hover:bg-transparent" aria-haspopup="dialog" onClick={openQuestionnaires}><Badge tone="neutral">Evidence collections</Badge></Button> : null}</div>
       </div>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-text-secondary">Results and questionnaires, with each person's perspective kept separate.</p>
     </header>
+    {outstanding ? <ActionNotice label="Outstanding evidence collections" title={`${outstanding} evidence collection${outstanding === 1 ? " is" : "s are"} outstanding`}
+      description="Responses are still needed. Review the open requests and their status."
+      actionLabel="View evidence collections" onAction={openQuestionnaires} triggerRef={questionnairesTrigger} className="mb-5" /> : null}
     <div className="min-w-0">
         {entries.length ? <>
-          <div role="group" aria-label="Search and filter results" className="mt-5 grid min-w-0 gap-4 border-y border-divider py-5 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+          <RecordListControls label="Search and filter results" layout="evidence">
             <RecordSearchField inputRef={search} label="Search results" placeholder="Search measure, domain, person or date" value={query} onChange={(value) => { setQuery(value); setShowAll(false); }} />
             <RecordFilterField label="Measure" value={measureFilter} onChange={(value) => { setMeasureFilter(value); setShowAll(false); }} options={[{ value: "", label: "All measures" }, ...measureOptions]} />
             <RecordFilterField label="Person reporting" value={personFilter} onChange={(value) => { setPersonFilter(value); setShowAll(false); }} options={[{ value: "", label: "All people" }, ...personOptions]} />
-          </div>
+          </RecordListControls>
           <div className="mt-3 flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1">
             <p role="status" className="text-sm text-text-secondary">Showing {visibleCount} of {matching.length} results{hasFilters ? ` (${entries.length} total)` : ""}.</p>
             {hasFilters && matching.length ? <Button variant="ghost" onClick={clearFilters}>Clear filters</Button> : null}

@@ -1,0 +1,179 @@
+/* Clinician presentation uses the selected family masters. Workflow and clinical data remain in Monitor. */
+@font-face { font-family: Inter; font-style: normal; font-weight: 300; font-display: swap; src: url('/fonts/family/inter-300.ttf') format('truetype'); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/family/inter-500.ttf') format('truetype'); }
+.clinician-workspace { --clinician-sidebar-width: var(--family-sidebar-width-expanded); display: grid; grid-template-columns: var(--clinician-sidebar-width) minmax(0, 1fr); min-height: 100dvh; background: var(--family-surface-muted); color: var(--color-text-primary); }
+.clinician-workspace[data-collapsed='true'] { --clinician-sidebar-width: var(--family-sidebar-width-collapsed); }
+.clinician-workspace-main { min-width: 0; }
+.clinician-workspace :where(.font-semibold, .font-bold, strong, b) { font-weight: var(--family-weight-medium); }
+.clinician-workspace :where(a, button) { -webkit-tap-highlight-color: transparent; }
+.clinician-skip-link { position: fixed; top: -100px; left: 16px; z-index: 80; padding: 16px; background: var(--color-surface); }
+.clinician-skip-link:focus { top: 16px; }
+.clinician-sidebar { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; height: 100dvh; padding: 24px; border-right: 1px solid var(--family-border); background: var(--color-workspace-bg); z-index: 35; }
+.clinician-brand { display: flex; align-items: center; width: 150px; min-height: 28px; margin: 0 10px 32px; }
+.clinician-brand img { width: 150px; max-width: none; }
+.clinician-sidebar-collapse { position: absolute; right: -12px; top: 48px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--family-border); background: var(--color-surface); color: var(--color-text-secondary); box-shadow: var(--family-shadow-icon); }
+.clinician-sidebar-collapse svg { width: 14px; height: 14px; }
+.clinician-sidebar-body { display: flex; flex: 1; flex-direction: column; min-height: 0; margin-inline: -8px; padding-inline: 8px; overflow-y: auto; }
+.clinician-primary-navigation, .clinician-utility-navigation { display: flex; flex-direction: column; gap: 4px; }
+.clinician-utility-navigation { margin-top: auto; padding-top: 32px; }
+.clinician-sidebar nav > a { display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 12px; border-radius: 12px; color: var(--color-text-secondary); font-size: 14px; font-weight: 500; line-height: 1.5; text-decoration: none; white-space: nowrap; }
+.clinician-sidebar nav > a > svg { width: 19px; height: 19px; flex-shrink: 0; stroke-width: 1.7; color: var(--color-muted-green); }
+.clinician-sidebar nav > a:hover, .clinician-sidebar nav > a[aria-current='page'] { background: var(--color-primary-light); color: var(--color-heading); }
+.clinician-nav-divider { border-top: 1px solid var(--family-border); margin: 20px 0 8px; }
+.clinician-workspace[data-collapsed='true'] .clinician-sidebar { padding-inline: 12px; }
+.clinician-workspace[data-collapsed='true'] .clinician-brand { width: 34px; overflow: hidden; }
+.clinician-workspace[data-collapsed='true'] .clinician-nav-label { display: none; }
+.clinician-workspace[data-collapsed='true'] .clinician-sidebar nav > a { justify-content: center; }
+.clinician-topbar { position: sticky; top: 0; z-index: 30; height: var(--family-topbar-height); display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--family-border); padding-inline: 44px; background: var(--color-workspace-bg); }
+.clinician-workspace-label { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: 14px; font-weight: 500; color: var(--color-heading); }
+.clinician-workspace-mark { display: grid; place-items: center; width: 40px; height: 40px; background: var(--color-primary-light); border-radius: 50%; }
+.clinician-workspace-mark svg { width: 19px; height: 19px; stroke-width: 1.5; }
+.clinician-workspace-caption { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--color-text-secondary); }
+.clinician-topbar-tools { display: flex; align-items: center; gap: 16px; }
+.clinician-icon-button { display: inline-flex; justify-content: center; align-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--color-surface); border: 1px solid var(--family-border); color: var(--color-heading); }
+.clinician-icon-button:hover { background: var(--color-primary-light); }
+.clinician-icon-button svg { width: 19px; height: 19px; stroke-width: 1.7; }
+.clinician-account { position: relative; }
+.clinician-account-trigger { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+.clinician-workspace .clinician-account > summary { min-height: 44px; padding: 0; font-family: var(--font-sans); font-size: 14px; }
+.clinician-workspace .clinician-account > summary::after { display: none; }
+.clinician-account-trigger::-webkit-details-marker { display: none; }
+.clinician-account-avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-primary); color: var(--color-surface); font-family: var(--font-serif); font-size: 16px; }
+.clinician-account-chevron { width: 14px; height: 14px; color: var(--color-text-secondary); }
+.clinician-account-menu { position: absolute; right: 0; top: 56px; width: 260px; max-width: calc(100vw - 32px); padding: 20px; background: var(--color-surface); border: 1px solid var(--family-border); border-radius: 16px; box-shadow: var(--shadow-dropdown); }
+.clinician-account-settings { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; color: var(--color-heading); font-size: 14px; text-decoration: none; }
+.clinician-mobile-menu, .clinician-menu-close, .clinician-menu-backdrop, .clinician-mobile-navigation { display: none; }
+.clinician-workspace .page-container { --page-gutter: 40px; width: 100%; max-width: 1120px; padding: 40px var(--page-gutter) 64px; }
+.clinician-workspace [data-ui='page-header'] { margin-bottom: 40px; padding-bottom: 0; }
+.clinician-workspace [data-ui='page-header'] h1 { font-family: var(--font-serif); font-size: 56px; font-weight: 300; line-height: 1.13; letter-spacing: -1.2px; }
+.clinician-workspace [data-ui='page-header'] > div > div:first-child > div { margin-top: 20px; font-size: 14px; line-height: 1.8; }
+.clinician-workspace [data-ui='page-header'] > div > div:last-child:not(:first-child) { align-self: center; }
+.clinician-workspace [data-ui='section-heading'], .clinician-workspace h2.font-serif { font-family: var(--font-sans); font-size: 28px; font-weight: 300; line-height: 1.25; letter-spacing: -0.7px; }
+.clinician-workspace [data-ui='section-heading'][data-variant='subsection'] { font-size: 20px; line-height: 1.4; letter-spacing: -0.3px; }
+.clinician-workspace .clinician-home-layout { grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 28px; margin-top: 0; }
+.clinician-work-group { margin-top: 28px; padding: 28px; background: var(--color-surface); border-radius: 0 var(--family-feature-corner) 0 0; }
+.clinician-work-heading { margin-bottom: 24px; }
+.clinician-work-heading > svg { color: var(--color-muted-green); width: 20px; height: 20px; stroke-width: 1.5; }
+.clinician-work-heading h2, .clinician-workspace .clinician-home-upcoming h2 { font-size: 28px; font-weight: 300; line-height: 1.3; letter-spacing: -0.7px; }
+.clinician-work-group > [data-ui='divider-list'] { margin-top: 0; border-bottom: 0; }
+.clinician-work-row { gap: 20px; padding-block: 24px; }
+.clinician-work-row:last-child { padding-bottom: 0; }
+.clinician-work-identity { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
+.clinician-work-avatar, .clinician-client-avatar { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; background: var(--color-primary-light); color: var(--color-heading); border-radius: 50%; font-family: var(--font-serif); font-size: 20px; font-weight: 300; }
+.clinician-work-reasons { margin-top: 8px; }
+.clinician-workspace .clinician-home-upcoming { border: 0; padding: 28px; border-radius: 0 var(--family-feature-corner) 0 0; background: var(--color-primary-light); }
+.clinician-workspace .clinician-home-upcoming > div:first-child { align-items: center; gap: 12px; margin-bottom: 24px; }
+.clinician-workspace .clinician-home-upcoming > div:first-child > svg { width: 20px; height: 20px; stroke-width: 1.5; color: var(--color-muted-green); }
+.clinician-workspace .clinician-home-upcoming > [data-ui='divider-list'] { margin-top: 0; border-bottom: 0; }
+.clinician-upcoming-row { padding-block: 20px; gap: 12px; }
+.clinician-upcoming-row:last-child { padding-bottom: 0; }
+.clinician-home > p:last-child { margin-top: 28px; line-height: 1.8; max-width: 75ch; }
+.clinician-client-list { border: 0; }
+.clinician-client-row { min-height: 104px; padding-inline: 20px; border-radius: 0; }
+.clinician-client-identity { display: flex; align-items: center; gap: 16px; }
+.clinician-workspace .side-menu-sidebar { top: 110px; }
+.clinician-workspace .side-menu-layout { gap: 32px; }
+.clinician-workspace [data-ui='section-navigation'] > nav { column-gap: 4px; }
+.clinician-workspace [data-ui='section-navigation'] a { font-weight: 500; }
+.clinician-workspace main > [data-ui='page-header'] > div > div:first-child > p:first-child { font-size: 13px; color: var(--color-text-secondary); }
+@media (max-width: 1199px) {
+  .clinician-workspace .clinician-home-layout { grid-template-columns: minmax(0, 1fr); }
+  .clinician-workspace .page-container { --page-gutter: 32px; }
+  .clinician-workspace .side-menu-layout { grid-template-columns: minmax(0, 1fr); }
+  .clinician-workspace .side-menu-sidebar { position: static; }
+  .clinician-workspace .side-menu-content { max-width: none; }
+}
+@media (max-width: 959px) {
+  .clinician-workspace { display: block; }
+  .clinician-sidebar { display: none; }
+  .clinician-topbar { padding-inline: 24px; gap: 16px; height: 76px; }
+  .clinician-mobile-menu { display: inline-flex; }
+  .clinician-workspace-label { margin-right: auto; }
+  .clinician-workspace-mark { display: none; }
+  .clinician-workspace .page-container { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+  .clinician-workspace .clinician-home-layout { grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); }
+  .clinician-mobile-navigation { position: fixed; bottom: 0; inset-inline: 0; z-index: 30; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--color-surface); border-top: 1px solid var(--family-border); }
+  .clinician-mobile-navigation a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 48px; border-radius: 12px; text-decoration: none; color: var(--color-text-secondary); font-size: 12px; }
+  .clinician-mobile-navigation svg { width: 19px; height: 19px; stroke-width: 1.7; }
+  .clinician-mobile-navigation a[aria-current='page'] { background: var(--color-primary-light); color: var(--color-heading); }
+  .clinician-workspace[data-menu-open='true'] .clinician-sidebar { display: flex; position: fixed; inset: 0 auto 0 0; width: min(290px, calc(100vw - 48px)); height: 100dvh; padding: 24px; overflow-y: auto; }
+  .clinician-workspace[data-menu-open='true'] .clinician-nav-label { display: inline; }
+  .clinician-workspace[data-menu-open='true'] .clinician-brand { width: 150px; }
+  .clinician-workspace[data-menu-open='true'] .clinician-sidebar nav > a { justify-content: flex-start; }
+  .clinician-sidebar-collapse { display: none; }
+  .clinician-menu-close { display: inline-flex; position: absolute; right: 16px; top: 16px; }
+  .clinician-menu-close svg { width: 16px; }
+  .clinician-menu-backdrop { display: block; position: fixed; inset: 0; z-index: 34; border: 0; background: var(--family-scrim); }
+}
+@media (max-width: 700px) {
+  .clinician-topbar { padding-inline: 20px; gap: 12px; }
+  .clinician-topbar-tools { gap: 8px; }
+  .clinician-resources-shortcut, .clinician-account-chevron { display: none; }
+  .clinician-workspace .page-container { --page-gutter: 20px; padding-top: 32px; }
+  .clinician-workspace [data-ui='page-header'] { margin-bottom: 32px; }
+  .clinician-workspace [data-ui='page-header'] h1 { font-size: 40px; letter-spacing: -0.8px; }
+  .clinician-workspace [data-ui='page-header'] > div { gap: 20px; }
+  .clinician-workspace .clinician-home-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .clinician-work-group, .clinician-workspace .clinician-home-upcoming { padding: 24px; }
+  .clinician-work-row { align-items: flex-start; }
+  .clinician-work-row > [data-ui='button'] { margin-left: 58px; }
+  .clinician-work-heading h2, .clinician-workspace .clinician-home-upcoming h2 { font-size: 26px; }
+  .clinician-client-row { padding-inline: 0; }
+}
+@media (max-width: 360px) {
+  .clinician-workspace .page-container { --page-gutter: 16px; }
+  .clinician-workspace [data-ui='page-header'] h1 { font-size: 36px; }
+  .clinician-workspace-caption { display: none; }
+  .clinician-workspace-label { font-size: 13px; }
+  .clinician-work-row > [data-ui='button'] { margin-left: 0; }
+}
+
+/* Match the family settings tabs; resource pages keep their own sidebar destinations. */
+.clinician-workspace .side-menu-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.clinician-workspace .side-menu-sidebar { position: static; }
+.clinician-workspace .side-menu-content { max-width: none; }
+.clinician-workspace .side-menu-layout[data-navigation='hidden'] { gap: 0; }
+.clinician-workspace .side-menu-navigation { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+.clinician-workspace .side-menu-navigation > div { margin-top: 0; }
+.clinician-workspace .side-menu-navigation nav { flex-direction: row; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--color-divider); }
+.clinician-workspace .side-menu-navigation nav > :is(a, button) { border: 0; border-bottom: 2px solid transparent; border-radius: 0; font-size: 14px; }
+.clinician-workspace .side-menu-navigation nav > :is(a, button)[aria-current='page'] { border-bottom-color: var(--color-primary); background: transparent; }
+@media (max-width: 767px) {
+  .clinician-workspace .side-menu-sidebar > label,
+  .clinician-workspace .side-menu-sidebar > select { display: none; }
+  .clinician-workspace .side-menu-navigation { display: block; }
+  .clinician-workspace .side-menu-navigation nav { flex-wrap: nowrap; overflow-x: auto; }
+  .clinician-workspace .side-menu-navigation nav a { flex-shrink: 0; white-space: nowrap; }
+}
+
+/* Family help layout with clinician destinations. */
+.clinician-support-grid { display: grid; gap: var(--family-space-40px); align-items: start; }
+.clinician-support-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr); }
+.clinician-support-shortcuts { display: grid; }
+.clinician-support-shortcut { display: grid; grid-template-columns: 20px minmax(0, 1fr) 16px; align-items: start; gap: var(--family-space-12px); min-height: 80px; padding-block: var(--family-space-16px); border-bottom: 1px solid var(--family-border); }
+.clinician-support-shortcut:first-child { padding-top: 0; }
+.clinician-support-shortcut > svg { width: 20px; height: 20px; margin-top: var(--family-space-3px); color: var(--color-muted-green); stroke-width: 1.7; }
+.clinician-support-shortcut > svg:last-child { width: 16px; height: 16px; }
+.clinician-support-shortcut-title { display: block; color: var(--color-heading); font-size: var(--family-text-16px); font-weight: var(--family-weight-medium); line-height: var(--family-leading-1-5); }
+.clinician-support-shortcut-description { display: block; margin-top: var(--family-space-4px); color: var(--color-text-secondary); font-size: var(--family-text-13px); line-height: var(--family-leading-1-6); }
+.clinician-support-shortcut:hover .clinician-support-shortcut-title { text-decoration: underline; text-underline-offset: 4px; }
+.clinician-support-form { display: grid; gap: var(--family-space-24px); }
+.clinician-support-privacy { margin: var(--family-space-12px) 0 0; color: var(--color-text-secondary); font-size: var(--family-text-12px); line-height: var(--family-leading-1-6); }
+.clinician-support-submit { justify-self: start; min-height: 46px; padding-inline: var(--family-space-24px); }
+.clinician-support-service-note { margin: var(--family-space-32px) 0 0; padding-top: var(--family-space-20px); border-top: 1px solid var(--family-border); color: var(--color-text-secondary); font-size: var(--family-text-12px); line-height: var(--family-leading-1-6); }
+@media (max-width: 767px) {
+  .clinician-support-grid { grid-template-columns: minmax(0, 1fr); }
+  .clinician-support-submit { justify-self: stretch; }
+}
+.clinician-support-contact { padding: 32px; background: var(--color-surface); border-radius: 0 var(--family-feature-corner) 0 0; }
+
+/* One heading and badge rhythm across all client record tabs. */
+.clinician-workspace .record-heading-row { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.clinician-workspace .record-heading-badges { display: inline-flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 8px; }
+.clinician-workspace .record-heading-badges:empty { display: none; }
+.clinician-workspace .record-heading-badges > [data-ui='button'] { padding-inline: 0; padding-block: 0; background: transparent; }
+
+/* The Evidence Library tab bar supplies the divider above both panels. */
+.clinician-workspace [data-ui='evidence-library'] [role='tabpanel'] > [data-ui='empty-state'],
+.clinician-workspace [data-ui='evidence-library'] [role='tabpanel'] > div > [data-ui='section'],
+.clinician-workspace [data-ui='evidence-library'] [role='tabpanel'] > div > [data-ui='empty-state'] { border-top: 0; }

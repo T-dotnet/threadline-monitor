@@ -51,8 +51,17 @@ export function DemoProvider({children}:{children:ReactNode}) {
   return rid;
  }
  const methods=useMemo(()=>({
-  state,user,loading:false,error:null,recoveringPassword:false,
+  state,user,localPreview:true,loading:false,error:null,recoveringPassword:false,
   store:{accessiblePatients:(s:any)=>user?.role==='family'?s.patients.filter((p:any)=>p.id===id):s.patients,patientForUser:(s:any,pid:string)=>s.patients.find((p:any)=>p.id===pid)},
+  createSupportRequest:async(input:any)=>{
+   const key='threadline-clinician-5196-support-requests';
+   const requests=JSON.parse(localStorage.getItem(key)??'[]');
+   const request={...input,id:crypto.randomUUID(),createdAt:new Date().toISOString(),status:'local_only',createdBy:user.id};
+   localStorage.setItem(key,JSON.stringify([...requests,request]));
+   setState((s:any)=>({...s,platformOperations:{...s.platformOperations,supportRequests:[...s.platformOperations.supportRequests,request]}}));
+   return request.id;
+  },
+  recordOperationalEvent:async()=>{},
   refresh:async()=>{},signOut:async()=>setUser(null),signIn:async()=>setUser(clinician),
   importMeasurement:async(patientId:string,input:unknown)=>{
    if(user?.role!=='clinician'||!state.patients.some((p:any)=>p.id===patientId))throw new Error('Clinician access to this record is required.');

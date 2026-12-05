@@ -15,3 +15,8 @@ supabase/.temp/
 *.log
 restricted-instruments/
 
+
+.vercel/
+.impeccable/hook.cache.json
+
+/node_modules

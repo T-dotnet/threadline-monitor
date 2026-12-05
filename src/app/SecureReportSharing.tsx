@@ -1,7 +1,8 @@
+import { RecordListControls, RecordSearchField } from "../ui/record-list-controls";
 import { LabelValue, LabelValueList } from "../ui/label-value";
 import { Section } from "../ui/section";
 import { Disclosure } from "../ui/disclosure";
-import { RefreshCw, Search, Send, ShieldCheck } from "lucide-react";
+import { RefreshCw, Send, ShieldCheck } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { ReviewReport } from "../domain/model";
 import { createProfessionalReportPdf } from "../domain/professional-report";
@@ -81,7 +82,7 @@ export function SecureReportSharing({ report }: { report: ReviewReport }) {
     <summary>Share through Secure Messaging</summary>
     <div className="mt-4 rounded-xl bg-info-light p-4 text-sm text-info"><strong>Synthetic transport only.</strong> This workflow prepares and validates an internal REF^I12 message. It does not connect to HealthLink or any external clinical system.</div>
     {!existing ? <div className="mt-4 space-y-4">
-      <label className="block text-sm font-semibold">Find a synthetic clinician or practice<div className="relative mt-2"><Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-text-secondary" /><Input className="pl-9" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search the synthetic directory" /></div></label>
+      <RecordListControls label="Search provider directory" layout="single" className="mt-0"><RecordSearchField label="Find a synthetic clinician or practice" placeholder="Search the synthetic directory" value={query} onChange={setQuery} /></RecordListControls>
       <div className="space-y-2">{providers.map((provider) => <label key={provider.id} className="flex cursor-pointer items-start gap-3 rounded-xl border border-divider p-3 text-sm"><Radio className="mt-1"  name={`recipient-${report.id}`} checked={recipientId === provider.id} onChange={() => setRecipientId(provider.id)} /><span><span className="block font-semibold text-heading">{provider.clinicianName}</span><span className="text-text-secondary">{provider.practiceName} · {provider.messagingAddress} · Synthetic</span></span></label>)}</div>
       <Button disabled={!recipientId || busy} onClick={() => void prepare()}><ShieldCheck className="h-4 w-4" />{busy ? "Preparing..." : "Confirm recipient and prepare"}</Button>
     </div> : <div className="mt-4 space-y-4">

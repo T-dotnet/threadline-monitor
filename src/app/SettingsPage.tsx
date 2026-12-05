@@ -115,12 +115,12 @@ export function SettingsPage({ initialEvidenceKey = null, onEvidenceClose, secti
 
   const accountSections: SettingsSection[] = ["account", "notifications", user?.role === "clinician" ? "practice" : "connections", "security"];
   const navigationItems = (sections: SettingsSection[]) => sections.map((value) => ({ value, label: settingsSectionLabels[value], href: locationHref({ ...homeLocation, page: "settings", settingsSection: value }) }));
-  const showingPolicy = selectedSection === "legal" && Boolean(legalPolicyKey);
+  const showingPolicy = selectedSection === "legal" && Boolean(legalPolicyKey) && user?.role !== "clinician";
 
   return <PageContainer>
-    <SideMenuLayout title="Settings" showTitle={false} showGroupLabels={false} value={selectedSection} onChange={openSection} contentKey={`${selectedSection}/${legalPolicyKey ?? ""}`} groups={[
+    <SideMenuLayout title="Settings" showNavigation={user?.role !== "clinician" || !resourceSections.includes(selectedSection)} showTitle={false} showGroupLabels={false} value={selectedSection} onChange={openSection} contentKey={`${selectedSection}/${legalPolicyKey ?? ""}`} groups={[
       { label: "Account", showLabel: false, navigationLabel: "Account settings", items: navigationItems(accountSections) },
-      { label: "Help and resources", items: navigationItems(resourceSections) },
+      ...(user?.role === "clinician" ? [] : [{ label: "Help and resources", items: navigationItems(resourceSections) }]),
     ]}>
       {selectedSection !== "evidence" && !showingPolicy ? <PageHeader title={settingsSectionLabels[selectedSection]} description={sectionDescriptions[selectedSection]} /> : null}
       <FeedbackNotice tone={noticeKind}>{notice}</FeedbackNotice>
@@ -149,7 +149,7 @@ export function SettingsPage({ initialEvidenceKey = null, onEvidenceClose, secti
       </div>
       <div hidden={selectedSection !== "support"} className="space-y-6"><AccountOperationsPanel section="support" onNotice={setNotice} onError={setError} /></div>
       {selectedSection === "evidence" ? <EvidenceLibrary embedded initialExplanationKey={initialEvidenceKey} /> : null}
-      {selectedSection === "legal" ? showingPolicy ? <LegalDocumentView embedded withinSettings policyKey={legalPolicyKey} onBack={() => openSection("legal")} /> : <LegalCentre onOpenDocument={(key) => openSection("legal", key)} /> : null}
+      {selectedSection === "legal" ? user?.role === "clinician" ? <LegalCentre showHeader={false} presentation="tabs" policyKey={legalPolicyKey} onOpenDocument={(key) => openSection("legal", key)} /> : showingPolicy ? <LegalDocumentView embedded withinSettings policyKey={legalPolicyKey} onBack={() => openSection("legal")} /> : <LegalCentre onOpenDocument={(key) => openSection("legal", key)} /> : null}
     </SideMenuLayout>
   </PageContainer>;
 }

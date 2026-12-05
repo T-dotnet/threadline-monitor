@@ -42,15 +42,18 @@ export function useClinicianRecordActivity(state: DemoState, patientId: string, 
       queueMicrotask(() => { if (!mounted.current && view) remember(view); });
     };
   }, []);
-  return viewerId ? clinicianRecordActivity(state, patientId, {
-    story: sources.story.filter((id) => !seen?.story.has(id)).length,
+  const newStoryIds = new Set(viewerId ? sources.story.filter((id) => !seen?.story.has(id)) : []);
+  const activity = viewerId ? clinicianRecordActivity(state, patientId, {
+    story: newStoryIds.size,
     evidence: sources.evidence.filter((id) => !seen?.evidence.has(id)).length,
   }) : { story: [], evidence: [], reports: [], care: [] };
+  return { ...activity, newStoryIds };
+
 }
 
 export function RecordActivityBadges({ items, compact = false }: { items: readonly RecordActivityStatus[]; compact?: boolean }) {
   if (!items.length) return null;
-  return <span className="inline-flex min-w-0 flex-wrap items-center gap-1.5" aria-hidden={compact || undefined}>
+  return <span className={`inline-flex min-w-0 flex-wrap items-center ${compact ? "gap-1.5" : "gap-2"}`} aria-hidden={compact || undefined}>
     {items.map((item) => <Badge key={item.key} tone={item.tone} title={item.description} className={compact ? "min-w-5 justify-center px-1.5 py-0 text-xs leading-5 tabular-nums" : undefined}>{compact ? item.count > 99 ? "99+" : item.count : item.label}</Badge>)}
   </span>;
 }
