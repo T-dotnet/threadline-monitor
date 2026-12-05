@@ -7,6 +7,8 @@ import { parseVerifiedMeasurementImport } from '../../src/domain/measurement-imp
 import { seedEvidenceExamples } from './evidence-examples';
 import { exampleReport, exampleReviewConfiguration, seedReviewExamples } from './review-examples';
 import { examplePdfArtifacts } from './review-preview';
+import { seedLongitudinalPatient } from './longitudinal-patient';
+import { seedElliotResultsAndReviews } from './elliot-results-reviews';
 
 
 const id = 'ux-client-anika';
@@ -45,6 +47,8 @@ function fixture() {
  state.reviewInstances=[]; state.reviewReports=[];
  seedEvidenceExamples(state, id);
  seedReviewExamples(state, id, clinician.id);
+ seedLongitudinalPatient(state, clinician.id);
+ seedElliotResultsAndReviews(state, clinician.id);
  return state;
 }
 export function DemoProvider({children}:{children:ReactNode}) {

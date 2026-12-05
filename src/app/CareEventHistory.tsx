@@ -1,3 +1,5 @@
+import { useRevealSavedRecord } from "./saved-record-reveal";
+import { Badge } from "../ui/badge";
 import { pendingCareSetupItems } from "../domain/care-setup";
 import { CareSetupNotice } from "./CareSetupNotice";
 import { EmptyState } from "../ui/section";
@@ -5,11 +7,11 @@ import { ClipboardList, Search } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import type { DemoState } from "../domain/model";
 import { displayDate } from "../domain/longitudinal";
-import { storyDevelopments, sentenceLabel } from "../domain/story";
+import { currentChapterStart, storyDevelopments, sentenceLabel } from "../domain/story";
 import { displayGoalProgress, effectiveGoalStatus } from "../domain/thread-chapters";
-import { RecordGroup, RecordGroupingToggle } from "../ui/record-grouping";
+import { RecordGroup, RecordGroupingToggle, useRememberedGrouping } from "../ui/record-grouping";
 import { Button } from "../ui/button";
-import { RecordListControls, RecordSearchField } from "../ui/record-list-controls";
+import { RecordListControls, RecordSearchField, RecordResultsStatus } from "../ui/record-list-controls";
 import { RecordNarrative, RecordText, RecordTimeline, RecordTimelineEntry } from "../ui/record-timeline";
 import { LabelValue, LabelValueList } from "../ui/label-value";
 import { clinicalRecordLabels } from "./LongitudinalPanels";
@@ -31,17 +33,20 @@ type CareEvent = {
   informant?: string;
 };
 
-export function CareEventHistory({ patientId, topic = "records", recordFilter, headerAction, emptyAction, headingRef, onUpdateGoal, onGoalStatus, onOpenSetup, activityLabel }: {
-  patientId: string; topic?: CareRecordTopic; recordFilter?: ReactNode; headerAction?: ReactNode; emptyAction?: ReactNode; headingRef?: Ref<HTMLHeadingElement>; activityLabel?: ReactNode;
+export function CareEventHistory({ patientId, topic = "records", recordFilter, headerAction, emptyAction, headingRef, onUpdateGoal, onGoalStatus, onOpenSetup, activityLabel, focusRecordId }: {
+  focusRecordId?: string; patientId: string; topic?: CareRecordTopic; recordFilter?: ReactNode; headerAction?: ReactNode; emptyAction?: ReactNode; headingRef?: Ref<HTMLHeadingElement>; activityLabel?: ReactNode;
   onUpdateGoal?(goalId: string): void; onGoalStatus?(goalId: string): void; onOpenSetup?(): void;
 }) {
   const { state } = useDemo();
   const [query, setQuery] = useState("");
-  const [showAll, setShowAll] = useState(false);
-  const [groupByRecord, setGroupByRecord] = useState(false);
+  const [showAll, setShowAll] = useState(Boolean(focusRecordId));
+  useRevealSavedRecord(focusRecordId);
+  const [groupByRecord, setGroupByRecord] = useRememberedGrouping("care");
   const search = useRef<HTMLInputElement>(null);
   const events = careEvents(state, patientId).filter((item) => item.kind !== "Everyday observation" && !item.kind.startsWith("Goal"));
   const pendingSetup = pendingCareSetupItems(state, patientId);
+  const since = currentChapterStart(state, patientId);
+  const isUpdated = (item: CareEvent) => Boolean(item.date && item.date >= since);
   const category = careRecordTopics.find((item) => item.key === topic)!;
   const categoryEvents = events.filter((item) => topic === "records" ? item.kind !== "Goal" : eventTopic(item.kind) === topic);
   const term = query.trim().toLocaleLowerCase("en-AU");
@@ -53,11 +58,11 @@ export function CareEventHistory({ patientId, topic = "records", recordFilter, h
     label: group.key === "records" ? "Everyday observations" : group.label,
     items: visible.filter((item) => eventTopic(item.kind) === group.key),
   })).filter((group) => group.items.length);
-  useEffect(() => { setShowAll(false); }, [patientId, topic]);
+  useEffect(() => { setShowAll(Boolean(focusRecordId)); }, [patientId, topic, focusRecordId]);
   useEffect(() => { setQuery(""); }, [patientId]);
   function clearSearch() { setQuery(""); setShowAll(false); search.current?.focus(); }
 
-  const renderEntries = (items: CareEvent[]) => items.map((item) => <RecordTimelineEntry key={`${item.kind}-${item.id}`} title={item.title} date={item.date} kind={item.title.toLocaleLowerCase("en-AU") === (item.displayKind ?? item.kind).toLocaleLowerCase("en-AU") ? undefined : item.displayKind ?? item.kind} metadata={item.metadata} informant={item.informant} source={item.source} showSource={false}
+  const renderEntries = (items: CareEvent[]) => items.map((item) => <RecordTimelineEntry recordId={item.id} key={`${item.kind}-${item.id}`} title={item.title} date={item.date} kind={item.title.toLocaleLowerCase("en-AU") === (item.displayKind ?? item.kind).toLocaleLowerCase("en-AU") ? undefined : item.displayKind ?? item.kind} metadata={item.metadata} informant={item.informant} source={item.source} showSource={false} badgePlacement="metadata" badge={isUpdated(item) ? <Badge tone="warning" title={`Activity recorded since ${displayDate(since)}`}>Updated</Badge> : undefined}
       sourceLabel="Record details" sourceDetails={<LabelValueList><LabelValue label="Source">{sentenceLabel(item.source || "Recorded in Threadline")}</LabelValue>{item.sourceRecordKey ? <LabelValue label="Record reference"><span className="[overflow-wrap:anywhere]">{item.sourceRecordKey}</span></LabelValue> : null}{item.recordDetails?.map((field) => <LabelValue key={field.label} label={field.label}>{field.value}</LabelValue>)}</LabelValueList>}
       actions={item.goalId && (onUpdateGoal || onGoalStatus) ? <div className="flex flex-wrap gap-2">{onUpdateGoal ? <Button variant="secondary" onClick={() => onUpdateGoal(item.goalId!)}>Update goal</Button> : null}{onGoalStatus ? <Button variant="ghost" onClick={() => onGoalStatus(item.goalId!)}>Change goal status</Button> : null}</div> : undefined}>
       {item.details.filter((detail) => typeof detail === "string" && detail.trim()).map((detail, index) => /^(?:Correction of an earlier observation|Excluded from active summaries and charts)/.test(detail) ? <RecordText key={index}>{detail}</RecordText> : <RecordNarrative key={index} text={detail} label={`${item.title}${item.date ? `, ${displayDate(item.date)}` : ""}, detail ${index + 1}`} />)}
@@ -69,16 +74,16 @@ export function CareEventHistory({ patientId, topic = "records", recordFilter, h
         <div className="record-heading-row"><h2 ref={headingRef} tabIndex={-1} id="care-history-heading" className="font-serif text-2xl text-heading">{category.title}</h2><div className="record-heading-badges">{activityLabel}</div></div>
         {categoryEvents.length ? headerAction : null}
       </div>
-      <p className="mt-2 max-w-prose text-sm text-text-secondary">Dated care events, measurements and shared information. Configuration is available in {onOpenSetup ? <Button variant="link" aria-label="Open care setup" aria-haspopup="dialog" onClick={onOpenSetup}>Care setup</Button> : "Care setup"}.</p>
+      <p className="mt-2 text-sm text-text-secondary">Dated care events, measurements and shared information. Configuration is available in {onOpenSetup ? <Button variant="link" aria-label="Open care setup" aria-haspopup="dialog" onClick={onOpenSetup}>Care setup</Button> : "Care setup"}.</p>
     </header>
-    {onOpenSetup ? <CareSetupNotice pendingItems={pendingSetup} className="md:w-full" onContinue={onOpenSetup} /> : null}
-    {events.length || term ? <RecordListControls layout="grouped">
+    {onOpenSetup ? <CareSetupNotice pendingItems={pendingSetup} onContinue={onOpenSetup} /> : null}
+    {events.length || term ? <RecordListControls filterTitle="Filter care records" layout="grouped">
       {recordFilter}
       {events.length || term ? <RecordSearchField inputRef={search} label="Search records" placeholder="Search type, title or detail" value={query} onChange={(value) => { setQuery(value); setShowAll(false); }} /> : null}
       <RecordGroupingToggle label="Group by care record" checked={groupByRecord} onChange={setGroupByRecord} />
     </RecordListControls> : null}
-    {categoryEvents.length || term ? <p role="status" className="mt-4 text-sm text-text-secondary">Showing {visible.length} of {categoryEvents.length} care records{term ? ` matching “${query.trim()}”` : ""}.</p> : null}
-    {visible.length ? groupByRecord ? <div className="mt-5">{groups.map((group) => <RecordGroup key={`${patientId}-${topic}-${group.key}`} label={group.label} count={group.items.length}>
+    {categoryEvents.length || term ? <RecordResultsStatus>Showing {visible.length} of {categoryEvents.length} care records{term ? ` matching “${query.trim()}”` : ""}.</RecordResultsStatus> : null}
+    {visible.length ? groupByRecord ? <div>{groups.map((group) => <RecordGroup key={`${patientId}-${topic}-${group.key}`} label={group.label} count={group.items.length} updated={group.items.some(isUpdated)}>
       <RecordTimeline label={`${group.label} records`}>{renderEntries(group.items)}</RecordTimeline>
     </RecordGroup>)}</div> : <RecordTimeline label="Care records">{renderEntries(visible)}</RecordTimeline> : <EmptyState className={events.length || term ? "border-t-0" : "mt-5"} icon={term ? Search : ClipboardList} title={term ? "No matching care records" : topic === "records" ? "No care events recorded yet" : topic === "goals" ? "No goals recorded yet" : topic === "clinical" ? "No clinical information recorded yet" : topic === "child" ? "No child contributions yet" : `No ${category.title.toLocaleLowerCase("en-AU")} records yet`} description={term ? "Try another type, title or detail, or clear your search to see this category's records." : topic === "records" ? "Start with a care event. Observations and strengths are kept in Story. Each record keeps its date and source." : topic === "goals" ? "Set a goal that matters to the child and family. Updates will stay alongside the original goal." : topic === "child" ? "Review participation settings before adding the child's perspective. Contributions keep their own date and source." : "Add the first record in this category. Its date, source and detail will appear together here."} action={term ? <Button variant="secondary" onClick={clearSearch}>Clear search</Button> : emptyAction} />}
     {matching.length > visible.length ? <div className="mt-5 border-t border-divider pt-5"><p className="text-sm text-text-secondary">{matching.length - visible.length} earlier care records are available.</p><Button className="mt-3" variant="secondary" onClick={() => setShowAll(true)}>Show all care records ({matching.length})</Button></div> : null}

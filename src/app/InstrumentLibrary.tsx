@@ -28,7 +28,7 @@ export function InstrumentLibrary() {
       <div><p className="text-xs font-semibold uppercase tracking-label text-heading">Measurement governance</p><h1 className="mt-2 font-serif text-4xl font-light text-heading">Instrument Library</h1><p className="mt-3 max-w-3xl text-text-secondary">A controlled catalogue of definitions, permissions and availability. Questionnaire content remains versioned in code.</p></div>
       <Badge tone="info">{state.instrumentCatalogue.length} target families</Badge>
     </div>
-    <RecordListControls label="Search and filter instruments">
+    <RecordListControls filterTitle="Filter instruments" label="Search and filter instruments">
       <RecordSearchField label="Search instruments" placeholder="Search instruments" value={search} onChange={setSearch} />
       <RecordFilterField label="Filter instruments" value={filter} onChange={setFilter} options={[{value:"all",label:"All statuses"},{value:"validated",label:"Validated definitions"},{value:"planned",label:"Planned"},{value:"approved_with_limits",label:"Permission with limits"},{value:"synthetic_only",label:"Synthetic availability"},{value:"unavailable",label:"Unavailable"}]} />
     </RecordListControls>

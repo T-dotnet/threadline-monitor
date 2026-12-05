@@ -366,11 +366,11 @@ describe("Care workspace structure", () => {
     expect(within(dialog).getByRole("button", { name: "Close dialog" })).toBeDisabled();
     expect(hook.recordClinicalInformation).toHaveBeenCalledWith({ patientId, recordType: "medication_consent", status: "reported", title: "Saved synthetic clinical information", detail: "Synthetic factual detail\nRetained on a second line", observedOn: "2026-12-02", setting: "", structuredData: { provisionalConfiguration: true, interpretation: "none", externalConsentRecordOnly: true } });
     await act(async () => acknowledge());
-    expect(within(dialog).getByRole("status")).toHaveTextContent("Saved to the child's record.");
-    expect(within(dialog).getByRole("status")).toHaveFocus();
-    fireEvent.click(within(dialog).getByRole("button", { name: "Done" }));
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Saved synthetic clinical information" })).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    const savedRecord = screen.getByRole("heading", { name: "Saved synthetic clinical information" }).closest("li")!;
+    await waitFor(() => expect(savedRecord).toHaveAttribute("data-saved-record"));
+    expect(savedRecord).toHaveFocus();
+    expect(screen.getByRole("heading", { name: "Saved synthetic clinical information" })).toBeVisible();
     expect(screen.getByText("Synthetic factual detail Retained on a second line")).toBeInTheDocument();
   });
 

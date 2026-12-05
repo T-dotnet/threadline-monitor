@@ -9,7 +9,7 @@ import { FamilyWorkspaceShell } from "./FamilyWorkspaceShell";
 import { featureFlags } from "../lib/feature-flags";
 import { homeLocation, locationHref, type AppLocation } from "./app-navigation";
 
-export type AppPage = "home" | "patients" | "settings";
+export type AppPage = "home" | "patients" | "settings" | "messages";
 
 export function Shell({
   page,

@@ -23,8 +23,9 @@ export function RecordText({ as: Element = "p", variant = "body", className, ...
   return <Element data-ui="record-text" data-variant={variant} className={cn("min-w-0 whitespace-pre-wrap break-words", className)} {...props} />;
 }
 
-export function RecordTimelineEntry({ title, date, dateLabel, dateFallback = "No date recorded", kind, kindTone = "info", metadata, source, showSource = true, sourceRecordKey, sourceLabel = "Source", sourceDetails, sourceDisclosure, informant, badge, badgePlacement = "heading", headingLevel = 3, hidden = false, variant = "timeline", actions, children }: {
+export function RecordTimelineEntry({ recordId, title, date, dateLabel, dateFallback = "No date recorded", kind, kindTone = "info", metadata, source, showSource = true, sourceRecordKey, sourceLabel = "Source", sourceDetails, sourceDisclosure, informant, badge, badgePlacement = "heading", headingLevel = 3, hidden = false, variant = "timeline", actions, children }: {
   title: string;
+  recordId?: string;
   hidden?: boolean;
   date: string | null;
   dateLabel?: string;
@@ -54,7 +55,7 @@ export function RecordTimelineEntry({ title, date, dateLabel, dateFallback = "No
     {sourceRecordKey ? <p className="[overflow-wrap:anywhere]">Record reference: {sourceRecordKey}</p> : null}
     {sourceDetails ? <InlineDisclosure label={sourceLabel} accessibleLabel={`${sourceLabel} for ${title}${informant ? `, ${informant}` : ""}${date ? `, ${displayDate(date)}` : ""}`}>{sourceDetails}</InlineDisclosure> : null}
   </div>;
-  return <li data-ui="record-timeline-entry" hidden={hidden} className={hidden ? "hidden" : request ? "py-5" : "grid gap-2 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-3"}>
+  return <li data-ui="record-timeline-entry" data-record-id={recordId} hidden={hidden} className={hidden ? "hidden" : request ? "py-5" : "grid gap-2 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-3"}>
     {!request ? <div className="text-xs leading-[1.5] text-text-secondary sm:pt-1">{recordedDate}</div> : null}
     <article className="min-w-0">
       <div className="flex min-w-0 flex-wrap items-start justify-between gap-x-4 gap-y-3">

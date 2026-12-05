@@ -8,7 +8,7 @@ import { FormActions, FormField, FormIntro } from "../ui/form";
 
 export type RecordKind = "treatment" | "side_effects" | "physical" | "clinical" | "intervention" | "observation" | "goal";
 
-export function RecordSheet({ patientId, kind, onClose }: { patientId: string; kind: RecordKind; onClose(): void }) {
+export function RecordSheet({ patientId, kind, onClose, onSaved }: { patientId: string; kind: RecordKind; onClose(): void; onSaved?(): void }) {
   const demo = useDemo();
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -26,6 +26,7 @@ export function RecordSheet({ patientId, kind, onClose }: { patientId: string; k
     if (busyRef.current) return;
     busyRef.current = true;
     const form = event.currentTarget; const data = new FormData(form); setBusy(true); setUnconfirmed(false); setNotice("Saving...");
+    let confirmed = false;
     try {
       if (kind === "treatment") {
         const eventType = String(data.get("eventType"));
@@ -50,9 +51,10 @@ export function RecordSheet({ patientId, kind, onClose }: { patientId: string; k
       } else {
         await demo.createPersonalisedGoal({ patientId, title: String(data.get("title")), description: String(data.get("description")), measurementType: String(data.get("measurementType")), unit: String(data.get("unit")), targetDate: String(data.get("targetDate")) || null });
       }
-      setDirty(false); setSaved(true); setNotice("Saved to the child's record."); form.reset();
+      setDirty(false); setSaved(true); setNotice("Saved to the child's record."); form.reset(); confirmed = true;
     } catch (error) { setUnconfirmed(true); setNotice(`We could not confirm the save. Your entry is still here. Check the refreshed record before submitting again. ${error instanceof Error ? error.message : "The operation could not be completed."}`); }
     finally { busyRef.current = false; setBusy(false); }
+    if (confirmed) onSaved?.();
   }
   async function refreshRecord() {
     setBusy(true);

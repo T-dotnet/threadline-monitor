@@ -109,7 +109,7 @@ export function PatientEvidencePanel({ patientId, section, onSectionChange }: {
       actionLabel="View evidence collections" onAction={openQuestionnaires} triggerRef={questionnairesTrigger} className="mb-5" /> : null}
     <div className="min-w-0">
         {entries.length ? <>
-          <RecordListControls label="Search and filter results" layout="evidence">
+          <RecordListControls filterTitle="Filter evidence" label="Search and filter results" layout="evidence">
             <RecordSearchField inputRef={search} label="Search results" placeholder="Search measure, domain, person or date" value={query} onChange={(value) => { setQuery(value); setShowAll(false); }} />
             <RecordFilterField label="Measure" value={measureFilter} onChange={(value) => { setMeasureFilter(value); setShowAll(false); }} options={[{ value: "", label: "All measures" }, ...measureOptions]} />
             <RecordFilterField label="Person reporting" value={personFilter} onChange={(value) => { setPersonFilter(value); setShowAll(false); }} options={[{ value: "", label: "All people" }, ...personOptions]} />

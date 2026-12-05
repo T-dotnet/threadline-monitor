@@ -90,7 +90,7 @@ function FamilyMessageReceipt({ threadId }: { threadId: string }) {
   return <div>{error ? <p role="alert" className="mb-3 text-sm text-error">{error}</p> : null}<Button variant="secondary" disabled={pending} onClick={() => void markRead()}>{pending ? "Marking as read..." : "Mark as read"}</Button></div>;
 }
 
-function NewMessageDialog({ patientId, returnFocusRef, onClose, onCreated }: { patientId: string; returnFocusRef: RefObject<HTMLButtonElement | null>; onClose(): void; onCreated(): void }) {
+export function NewMessageDialog({ patientId, returnFocusRef, onClose, onCreated }: { patientId: string; returnFocusRef: RefObject<HTMLButtonElement | null>; onClose(): void; onCreated(): void }) {
   const demo = useDemo();
   const formId = useId();
   const [busy, setBusy] = useState(false);

@@ -1,3 +1,4 @@
+import { snapshotRecordSave, savedRecordTarget, type RecordSaveSnapshot } from "./saved-record-reveal";
 import { DividerList } from "../ui/section";
 import { Disclosure } from "../ui/disclosure";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
@@ -27,14 +28,16 @@ export type CareEntry = { type: "record"; kind: CareRecordEntry } | { type: "par
 const recordTopics = careRecordTopics.filter((item) => item.key !== "goals");
 const participationTitles: Record<CareParticipationEntry, string> = { sleep: "Add sleep observation", sleep_diary: "Add diary night", sleep_activation: "Set up a sleep diary", child_settings: "Child participation settings", child_contribution: "Add child's contribution" };
 
-export function CareWorkspace({ patientId, section = "records", onNavigate, externalEntry, onEntryConsumed, onViewQuestionnaires, onSetupComplete, setupReturnFocusRef, emptyRecordAction, activityLabel }: {
+export function CareWorkspace({ patientId, section = "records", onNavigate, externalEntry, onEntryConsumed, onViewQuestionnaires, onSetupComplete, setupReturnFocusRef, emptyRecordAction, activityLabel, onRevealGoal }: {
   patientId: string; section?: CareSection; onNavigate(section: CareSection): void;
   externalEntry?: CareEntry | null; onEntryConsumed?(): void; onViewQuestionnaires?(): void; onSetupComplete?(): void;
   setupReturnFocusRef?: RefObject<HTMLButtonElement | null>;
   emptyRecordAction?: ReactNode;
-  activityLabel?: ReactNode;
+  activityLabel?: ReactNode; onRevealGoal?(goalId: string): void;
 }) {
   const { state } = useDemo();
+  const saveSnapshot = useRef<RecordSaveSnapshot | null>(null);
+  const [reveal, setReveal] = useState<{ id: string; token: number } | null>(null);
   const [entry, setEntry] = useState<CareEntry | null>(null);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -47,7 +50,7 @@ export function CareWorkspace({ patientId, section = "records", onNavigate, exte
   const patient = state.patients.find((item) => item.id === patientId)!;
   const setupOpen = ["setup", "plan"].includes(section);
   const pendingSetup = pendingCareSetupItems(state, patientId);
-  const completingSetup = Boolean(onSetupComplete) && setupOpen && setupWasIncomplete && saved && pendingSetup.length === 0;
+  const completingSetup = Boolean(onSetupComplete) && setupOpen && setupWasIncomplete && !saveSnapshot.current && saved && pendingSetup.length === 0;
   useEffect(() => { if (completingSetup && !busy) onSetupComplete?.(); }, [completingSetup, busy, onSetupComplete]);
   const recordsSection = setupOpen ? setupReturnSection : section;
   useEffect(() => { if (!setupOpen && section !== "before") setSetupReturnSection(section); }, [section, setupOpen]);
@@ -55,11 +58,20 @@ export function CareWorkspace({ patientId, section = "records", onNavigate, exte
   const topic = (recordTopics.some((item) => item.key === recordsSection) ? recordsSection : "records") as CareRecordTopic;
   function openSetup() { checklistReturnFocus.current = setupReturnFocusRef?.current ?? careHeading.current; setChecklistOpen(false); if (section !== "before") setSetupReturnSection(section); onNavigate("setup"); }
   function closeDialog() { setEntry(null); setChecklistOpen(false); if (setupOpen || section === "before") onNavigate(setupReturnSection); }
-  function open(next: CareEntry) { setBusy(false); setSaved(false); setSetupWasIncomplete(pendingSetup.length > 0); setResetKey((value) => value + 1); setEntry(next); }
+  function open(next: CareEntry) { saveSnapshot.current = snapshotRecordSave(state, patientId, next); setBusy(false); setSaved(false); setSetupWasIncomplete(pendingSetup.length > 0); setResetKey((value) => value + 1); setEntry(next); }
   useEffect(() => { if (externalEntry) { open(externalEntry); onEntryConsumed?.(); } }, [externalEntry]);
   const goal = entry?.type === "goal" && entry.goalId ? state.personalisedGoals.find((item) => item.id === entry.goalId && item.patientId === patientId) : undefined;
   const title = entry?.type === "record" ? careRecordTitles[entry.kind] : entry?.type === "participation" ? participationTitles[entry.kind] : entry?.type === "plan" ? "Monitoring settings" : entry?.type === "diary" ? "Sleep diary" : entry?.type === "goal" ? (entry.kind === "create" ? "Set a goal" : entry.kind === "status" ? "Change goal status" : "Update goal") : setupOpen ? "Care setup" : "Recording checklist";
   function acknowledge() { setResetKey((value) => value + 1); setSaved(true); }
+  useEffect(() => {
+    if (!saved || busy || !entry || !saveSnapshot.current) return;
+    const target = savedRecordTarget(state, saveSnapshot.current);
+    if (!target || (target.panel === "goals" && !onRevealGoal)) return;
+    saveSnapshot.current = null;
+    setEntry(null); setSaved(false); setChecklistOpen(false);
+    if (target.panel === "goals") onRevealGoal?.(target.recordId);
+    else { setReveal((previous) => ({ id: target.recordId, token: (previous?.token ?? 0) + 1 })); onNavigate(target.section); }
+  }, [saved, busy, entry, state, onNavigate, onRevealGoal]);
   const recordFilter = <RecordFilterField label="Browse care records" value={topic} onChange={(value) => onNavigate(value as CareSection)} options={recordTopics.map((item) => ({ value: item.key, label: item.label }))} />;
   const categoryEntries: Partial<Record<CareRecordTopic, { label: string; entry: CareEntry }>> = {
     clinical: { label: "Add clinical information", entry: { type: "record", kind: "clinical" } },
@@ -78,12 +90,12 @@ export function CareWorkspace({ patientId, section = "records", onNavigate, exte
   const diaryContext = state.sleepLayerActivations.some((item) => item.patientId === patientId) || state.sleepDiaryEntries.some((item) => item.patientId === patientId);
 
   return <section aria-label="Care" className="flex min-w-0 flex-col gap-4">
-      <CareEventHistory patientId={patientId} topic={topic} activityLabel={activityLabel} recordFilter={recordFilter} headingRef={careHeading} headerAction={topicAction} emptyAction={emptyAction} onUpdateGoal={(goalId) => open({ type: "goal", kind: "update", goalId })} onGoalStatus={(goalId) => open({ type: "goal", kind: "status", goalId })} onOpenSetup={openSetup} />
+      <CareEventHistory key={`${patientId}-${reveal?.token ?? 0}`} focusRecordId={reveal?.id} patientId={patientId} topic={topic} activityLabel={activityLabel} recordFilter={recordFilter} headingRef={careHeading} headerAction={topicAction} emptyAction={emptyAction} onUpdateGoal={(goalId) => open({ type: "goal", kind: "update", goalId })} onGoalStatus={(goalId) => open({ type: "goal", kind: "status", goalId })} onOpenSetup={openSetup} />
       {topic === "physical" && physicalContext ? <Disclosure><summary>Monitoring and calculation details</summary><div className="mt-4"><LongitudinalCare patientId={patientId} section="physical" readOnly embedded /></div></Disclosure> : null}
       {topic === "sleep" && diaryContext ? <Disclosure><summary>Sleep diary details</summary><div className="mt-4"><SleepMonitoringPanel patientId={patientId} readOnly embedded /></div></Disclosure> : null}
       {topic === "child" ? <Disclosure><summary>Participation details</summary><div className="mt-4"><ChildParticipationPanel patientId={patientId} readOnly embedded /></div></Disclosure> : null}
 
-    {entry || checklistOpen || setupOpen ? <Modal key={entry ? "entry" : setupOpen ? "setup" : "checklist"} title={title} busy={busy} dirty={completingSetup ? false : undefined} resetKey={resetKey} returnFocusRef={checklistOpen ? checklistReturnFocus : setupOpen ? setupReturnFocusRef ?? careHeading : careHeading} onClose={closeDialog} onNavigateAway={() => { setEntry(null); setChecklistOpen(false); }} backAction={entry && checklistOpen ? { label: "Back to recording checklist", onBack: () => setEntry(null) } : entry && setupOpen ? { label: "Back to care setup", onBack: () => setEntry(null) } : checklistOpen ? { label: "Back to care setup", onBack: openSetup } : undefined} context={patient.givenName} description={entry?.type === "plan" ? "Each action is saved when you confirm it. Closing this window does not undo an applied change." : undefined}>
+    {entry || checklistOpen || setupOpen ? <Modal key={entry ? "entry" : setupOpen ? "setup" : "checklist"} title={title} busy={busy} dirty={saved || completingSetup ? false : undefined} resetKey={resetKey} returnFocusRef={checklistOpen ? checklistReturnFocus : setupOpen ? setupReturnFocusRef ?? careHeading : careHeading} onClose={closeDialog} onNavigateAway={() => { setEntry(null); setChecklistOpen(false); }} backAction={entry && checklistOpen ? { label: "Back to recording checklist", onBack: () => setEntry(null) } : entry && setupOpen ? { label: "Back to care setup", onBack: () => setEntry(null) } : checklistOpen ? { label: "Back to care setup", onBack: openSetup } : undefined} context={patient.givenName} description={entry?.type === "plan" ? "Each action is saved when you confirm it. Closing this window does not undo an applied change." : undefined}>
       {!entry ? setupOpen ? <CareSetup patientId={patientId} onOpen={open} onOpenChecklist={() => { setChecklistOpen(true); onNavigate("before"); }} /> : <RecordingChecklist patientId={patientId} onOpenSetup={openSetup} onOpen={open} /> : saved && entry.type !== "plan" ? <SavedEntry message={(entry.type === "participation" && ["child_settings", "sleep_activation"].includes(entry.kind)) || (entry.type === "record" && entry.kind === "physical_schedule") ? "Care settings saved." : "Saved to the child's record."} onDone={() => setEntry(null)} /> : <>
         {entry.type === "record" ? <CareRecordForm patientId={patientId} kind={entry.kind} onBusyChange={setBusy} onSaved={acknowledge} /> : null}
         {entry.type === "participation" ? <CareParticipationForm patientId={patientId} kind={entry.kind} onBusyChange={setBusy} onSaved={acknowledge} /> : null}

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { AppPage } from "./Shell";
 
-export const recordSections = ["overview", "story", "care", "goals", "evidence", "reports", "sharing"] as const;
+export const recordSections = ["overview", "story", "care", "goals", "evidence", "reports", "messages", "sharing"] as const;
 export type RecordSection = typeof recordSections[number];
 export const careSections = ["summary", "records", "setup", "plan", "goals", "before", "treatment", "interventions", "clinical", "physical", "tolerability", "sleep", "child", "measurement", "shared"] as const;
 export type CareSection = typeof careSections[number];
@@ -34,6 +34,7 @@ function mayNavigate() {
 export function readLocation(hash: string): AppLocation {
   try {
     const parts = hash.replace(/^#\/?/, "").split("?")[0].split("/").map(decodeURIComponent);
+    if (parts[0] === "messages") return { ...homeLocation, page: "messages" };
     if (parts[0] === "settings") {
       const explanationKey = new URLSearchParams(hash.split("?")[1] ?? "").get("explanation");
       const settingsSection = explanationKey ? "evidence" : settingsSections.includes(parts[1] as SettingsSection) ? parts[1] as SettingsSection : "account";
@@ -41,12 +42,13 @@ export function readLocation(hash: string): AppLocation {
     }
     if (parts[0] === "clients" || parts[0] === "family") {
       const family = parts[0] === "family";
+      if (!family && parts[1] && parts[2] === "sharing" && parts[3] === "messages") return { ...homeLocation, page: "patients", patientId: parts[1], panel: "messages" };
       if (!parts[1]) return { ...homeLocation, page: family ? "home" : "patients" };
       const requested = parts[2] === "reviews" || parts[2] === "review" ? "reports" : parts[2];
       const familyView = family && ["understanding", "priorities", "reviews"].includes(parts[2]) ? parts[2] as "understanding" | "priorities" | "reviews" : undefined;
       const panel = familyView === "understanding" ? "overview" : familyView === "priorities" ? "care" : recordSections.includes(requested as RecordSection) ? requested as RecordSection : family ? "story" : "overview";
       const careSection = careSections.includes(parts[3] as CareSection) ? (parts[3] === "summary" ? "records" : parts[3]) as CareSection : "records";
-      const sharingSection = sharingSections.includes(parts[3] as SharingSection) ? parts[3] as SharingSection : "messages";
+      const sharingSection = family ? sharingSections.includes(parts[3] as SharingSection) ? parts[3] as SharingSection : "messages" : parts[3] === "connections" ? "connections" : "permissions";
       const evidenceSection = parts[3] === "requests" || parts[3] === "history" || parts[3] === "trends" ? parts[3] : "results";
       const requestId = family && panel === "evidence" ? new URLSearchParams(hash.split("?")[1] ?? "").get("request") : null;
       return { page: family ? "home" : "patients", patientId: parts[1], family, panel, careSection, ...(familyView ? { familyView } : {}), ...(panel === "sharing" ? { sharingSection } : {}), ...(panel === "evidence" ? { evidenceSection } : {}), ...(requestId ? { requestId } : {}), reviewOpen: parts[2] === "review" };
@@ -64,7 +66,7 @@ export function locationHref(location: AppLocation): string {
     return `#/${location.page === "patients" ? "clients" : location.page}`;
   }
   const section = location.family && location.familyView ? location.familyView : location.reviewOpen ? "review" : location.panel === "reports" ? "reviews" : location.panel;
-  return `#/${location.family ? "family" : "clients"}/${encodeURIComponent(location.patientId)}/${section}${!location.reviewOpen && location.panel === "care" && !["summary", "records"].includes(location.careSection) ? `/${location.careSection}` : location.panel === "evidence" && location.evidenceSection && location.evidenceSection !== "results" ? `/${location.evidenceSection}` : location.panel === "sharing" && (!location.family || location.sharingSection) ? `/${location.sharingSection ?? "messages"}` : ""}${location.family && location.panel === "evidence" && location.requestId ? `?request=${encodeURIComponent(location.requestId)}` : ""}`;
+  return `#/${location.family ? "family" : "clients"}/${encodeURIComponent(location.patientId)}/${section}${!location.reviewOpen && location.panel === "care" && !["summary", "records"].includes(location.careSection) ? `/${location.careSection}` : location.panel === "evidence" && location.evidenceSection && location.evidenceSection !== "results" ? `/${location.evidenceSection}` : location.panel === "sharing" && location.family && location.sharingSection ? `/${location.sharingSection ?? (location.family ? "messages" : "permissions")}` : ""}${location.family && location.panel === "evidence" && location.requestId ? `?request=${encodeURIComponent(location.requestId)}` : ""}`;
 }
 
 export function useAppNavigation() {

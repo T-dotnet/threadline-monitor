@@ -23,8 +23,8 @@ import { Button } from "../ui/button";
 import { EmptyState, Section, SectionContent, SectionHeader } from "../ui/section";
 import { EvidenceInfo } from "../ui/evidence-info";
 import { Input, Textarea, Select } from "../ui/input";
-import { RecordFilterField, RecordListControls, RecordSearchField } from "../ui/record-list-controls";
-import { RecordGroup, RecordGroupingToggle } from "../ui/record-grouping";
+import { RecordFilterField, RecordListControls, RecordSearchField, RecordResultsStatus } from "../ui/record-list-controls";
+import { RecordGroup, RecordGroupingToggle, useRememberedGrouping } from "../ui/record-grouping";
 import { RecordTimeline } from "../ui/record-timeline";
 import { StoryContributionEntry } from "./StoryContributionEntry";
 import { ThreadLine } from "../ui/thread-line";
@@ -78,7 +78,7 @@ export function CurrentStoryChapter({ patientId, emptyAction, newContributionIds
   const { state } = useDemo();
   const [kind, setKind] = useState("all");
   const [query, setQuery] = useState("");
-  const [groupByType, setGroupByType] = useState(false);
+  const [groupByType, setGroupByType] = useRememberedGrouping("story");
   const search = useRef<HTMLInputElement>(null);
   const since = currentChapterStart(state, patientId);
   const developments = clinicianStoryDevelopments(state, patientId).filter((item) => item.date >= since);
@@ -90,18 +90,15 @@ export function CurrentStoryChapter({ patientId, emptyAction, newContributionIds
   return <section aria-labelledby="current-story-heading" className="min-w-0">
     <header><div className="record-heading-row"><h2 id="current-story-heading" className="font-serif text-2xl text-heading">Current chapter</h2></div><p className="mt-2 text-sm text-text-secondary">Since {displayDate(since)}. Contributions keep their dates and sources.</p></header>
     {developments.length ? <>
-      <RecordListControls layout="grouped">
+      <RecordListControls filterTitle="Filter story contributions" layout="grouped">
         <RecordFilterField label="Browse story contributions" value={kind} onChange={setKind} options={[{ value: "all", label: "All contributions" }, ...Object.entries(developmentKinds).filter(([value]) => ["observation", "strength"].includes(value)).map(([value, label]) => ({ value, label }))]} />
         <RecordSearchField inputRef={search} label="Search contributions" placeholder="Search type, title, detail or source" value={query} onChange={setQuery} />
         <RecordGroupingToggle label="Group by contribution type" checked={groupByType} onChange={setGroupByType} />
       </RecordListControls>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <p role="status" className="text-sm text-text-secondary">Showing {matching.length} of {developments.length} contributions{term ? ` for “${query.trim()}”` : ""}.</p>
-        {filtered ? <Button variant="ghost" onClick={clearFilters}>Clear filters</Button> : null}
-      </div>
-      {matching.length ? groupByType ? <div className="mt-5">{Object.entries(developmentKinds).map(([type, label]) => {
+      <RecordResultsStatus actions={filtered ? <Button variant="ghost" onClick={clearFilters}>Clear filters</Button> : undefined}>Showing {matching.length} of {developments.length} contributions{term ? ` for “${query.trim()}”` : ""}.</RecordResultsStatus>
+      {matching.length ? groupByType ? <div className="[&>details:last-child]:border-b-0">{Object.entries(developmentKinds).map(([type, label]) => {
         const items = matching.filter((item) => item.kind === type);
-        return items.length ? <RecordGroup key={`${patientId}-${type}`} label={label} count={items.length}><DevelopmentList items={items} newContributionIds={newContributionIds} /></RecordGroup> : null;
+        return items.length ? <RecordGroup key={`${patientId}-${type}`} label={label} count={items.length} updated={items.some((item) => newContributionIds?.has(item.id))}><DevelopmentList items={items} newContributionIds={newContributionIds} /></RecordGroup> : null;
       })}</div> : <DevelopmentList items={matching} newContributionIds={newContributionIds} /> : <EmptyState className="mt-5" icon={Search} title="No matching contributions" description="Try another contribution type or search, or clear the filters to see the current chapter." action={<Button variant="secondary" onClick={clearFilters}>Clear filters</Button>} />}
     </> : <EmptyState className="mt-5" icon={BookOpen} title="No contributions in this chapter yet" description="Start with an observation or a strength. Contributions build this chapter with their original dates and sources." action={emptyAction} />}
   </section>;

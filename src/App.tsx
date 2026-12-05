@@ -13,6 +13,7 @@ import { PageContainer } from "./ui/section";
 import type { ClientListView } from "./app/Patients";
 import { featureFlags } from "./lib/feature-flags";
 
+const ClinicianMessages = lazy(() => import("./app/ClinicianMessages").then((module) => ({ default: module.ClinicianMessages })));
 const ClinicianHome = lazy(() => import("./app/ClinicianHome").then((module) => ({ default: module.ClinicianHome })));
 const FamilyHome = lazy(() => import("./app/FamilyHome").then((module) => ({ default: module.FamilyHome })));
 const PatientWorkspace = lazy(() => import("./app/PatientWorkspace").then((module) => ({ default: module.PatientWorkspace })));
@@ -34,10 +35,10 @@ export default function App() {
   const visiblePatientId = identityChanged ? null : location.patientId;
   const settingsSection = (location.settingsSection === "practice" && user?.role !== "clinician") || (location.settingsSection === "connections" && user?.role === "clinician") ? "account" : location.settingsSection;
   const permittedLocation: AppLocation = user?.role === "family"
-    ? { ...location, settingsSection, page: location.page === "patients" ? "home" : location.page, family: true, reviewOpen: false, panel: ["story", "evidence", "sharing"].includes(location.panel) || (location.family && (location.panel === "overview" || Boolean(location.familyView))) ? location.panel : "story" }
+    ? { ...location, settingsSection, page: location.page === "patients" || location.page === "messages" ? "home" : location.page, family: true, reviewOpen: false, panel: ["story", "evidence", "sharing"].includes(location.panel) || (location.family && (location.panel === "overview" || Boolean(location.familyView))) ? location.panel : "story" }
     : { ...location, settingsSection, family: false, page: location.patientId ? "patients" : location.page };
   useEffect(() => {
-    if (!loading && user && !identityChanged && locationHref(permittedLocation) !== locationHref(location)) go(permittedLocation, true);
+    if (!loading && user && !identityChanged && (locationHref(permittedLocation) !== locationHref(location) || (user.role === "clinician" && /^#\/clients\/[^/]+\/sharing\/(?:messages|resources|connections|permissions)(?:[?]|$)/.test(window.location.hash)))) go(permittedLocation, true);
   }, [loading, user, identityChanged, location, go]);
   useEffect(() => {
     const section = user?.role === "family" && permittedLocation.familyView ? permittedLocation.familyView[0].toUpperCase() + permittedLocation.familyView.slice(1) : permittedLocation.reviewOpen ? "Review" : permittedLocation.panel === "reports" ? "Reviews" : permittedLocation.panel[0].toUpperCase() + permittedLocation.panel.slice(1);
@@ -45,6 +46,7 @@ export default function App() {
     else if (!user) document.title = "Threadline · Sign in";
     else if (user.role === "admin") document.title = "Threadline · Administration";
     else if (visiblePatientId) document.title = `Threadline · ${section}`;
+    else if (location.page === "messages") document.title = "Threadline · Messages";
     else if (location.page === "patients") document.title = "Threadline · Clients";
     else if (location.page === "settings" && (evidenceKey || location.settingsSection === "evidence")) document.title = "Threadline · Evidence Library";
     else if (location.page === "settings") document.title = `Threadline · ${settingsSectionLabels[location.settingsSection ?? "account"]} · Settings`;
@@ -78,6 +80,7 @@ export default function App() {
       {!accessible ? <PageContainer><h1 className="font-serif text-3xl text-heading">This record is unavailable</h1><p className="mt-3 text-text-secondary">Return to your available records to continue.</p><Button className="mt-5" onClick={() => navigate(user.role === "clinician" ? "patients" : "home")}>Back to {user.role === "clinician" ? "Clients" : "Home"}</Button></PageContainer> : null}
       {!visiblePatientId && permittedLocation.page === "home" && user.role === "clinician" ? <ClinicianHome onOpenPatient={openPatient} onOpenThread={() => navigate("settings")} /> : null}
       {accessible && (!visiblePatientId || familyArea) && permittedLocation.page === "home" && user.role === "family" ? <FamilyHome location={familyArea ? permittedLocation : undefined} onLocationChange={familyArea ? go : undefined} onOpenPatient={openPatient} onOpenQuestionnaire={(patientId, requestId) => go({ ...homeLocation, page: "home", patientId, family: true, panel: "evidence", requestId })} onOpenThread={() => navigate("settings")} /> : null}
+      {!visiblePatientId && permittedLocation.page === "messages" && user.role === "clinician" ? <PageContainer><ClinicianMessages key={user.id} /></PageContainer> : null}
       {!visiblePatientId && permittedLocation.page === "patients" && user.role === "clinician" ? <Patients onOpenPatient={openPatient} view={clientListView} onViewChange={setClientListView} /> : null}
       {!visiblePatientId && permittedLocation.page === "settings" ? <SettingsPage initialEvidenceKey={evidenceKey ?? undefined} section={permittedLocation.settingsSection ?? "account"} policyKey={permittedLocation.policyKey} onSectionChange={(settingsSection, policyKey) => go({ ...homeLocation, page: "settings", settingsSection, ...(policyKey ? { policyKey } : {}) })} /> : null}
     </Suspense></Shell></EvidenceNavigationProvider>

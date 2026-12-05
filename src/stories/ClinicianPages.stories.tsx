@@ -27,7 +27,7 @@ export const Questionnaires: Story = { render: () => <PagePreview route={`${reco
 export const MeasurementHistory: Story = { render: () => <PagePreview route={`${record}evidence/history`} /> };
 export const Reviews: Story = { render: () => <PagePreview route={`${record}reviews`} /> };
 export const ClinicalReview: Story = { render: () => <PagePreview route={`${record}review`} /> };
-export const Messages: Story = { render: () => <PagePreview route={`${record}sharing/messages`} /> };
+export const Messages: Story = { render: () => <PagePreview route={`${record}messages`} /> };
 export const Resources: Story = { render: () => <PagePreview route={`${record}sharing/resources`} /> };
 export const ConnectedProducts: Story = { render: () => <PagePreview route={`${record}sharing/connections`} /> };
 export const Permissions: Story = { render: () => <PagePreview route={`${record}sharing/permissions`} /> };
@@ -40,6 +40,10 @@ export const LegalAndPolicies: Story = { render: () => <PagePreview route="#/set
 export const EvidenceLibrary: Story = { render: () => <PagePreview route="#/settings?explanation=storybook-layout" /> };
 export const UnavailableRecord: Story = { render: () => <PagePreview route="#/clients/unavailable/overview" /> };
 
-export const MessagesWithThread: Story = { parameters: { sharingActivity: true }, render: () => <PagePreview route={`${record}sharing/messages`} /> };
+export const MessagesWithThread: Story = { parameters: { sharingActivity: true }, render: () => <PagePreview route={`${record}messages`} /> };
 export const ResourcesAvailable: Story = { parameters: { sharingActivity: true }, render: () => <PagePreview route={`${record}sharing/resources`} /> };
 export const ConnectedProductExample: Story = { parameters: { sharingActivity: true }, render: () => <PagePreview route={`${record}sharing/connections`} /> };
+
+export const Sharing: Story = { render: () => <PagePreview route={`${record}sharing`} /> };
+
+export const MessageInbox: Story = { render: () => <PagePreview route="#/messages" /> };

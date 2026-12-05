@@ -1,4 +1,4 @@
-import { BookOpen, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Home, LogOut, Menu, Settings, Users, X } from "lucide-react";
+import { BookOpen, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Home, LogOut, Menu, MessageSquareText, Settings, Users, X } from "lucide-react";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { ThreadlineLogo } from "../ui/brand";
 import { Button } from "../ui/button";
@@ -13,7 +13,7 @@ export function ClinicianWorkspaceShell({ page, onNavigate, location, onLocation
   onLocationChange?(next: AppLocation): void; children: ReactNode;
 }) {
   const { state, store, user, signOut } = useDemo();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   const wasMenuOpen = useRef(false);
@@ -61,13 +61,14 @@ export function ClinicianWorkspaceShell({ page, onNavigate, location, onLocation
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
     }}>
-      <a className="clinician-brand" aria-label="Threadline home" href="#/home" onClick={(event) => follow(event, homeLocation)}><ThreadlineLogo /></a>
+      <a className="clinician-brand" aria-label="Threadline home" href="#/home" onClick={(event) => follow(event, homeLocation)}><ThreadlineLogo mark={collapsed && !menuOpen} className={collapsed && !menuOpen ? "clinician-brand-mark" : undefined} /></a>
       <button type="button" className="clinician-sidebar-collapse" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>{collapsed ? <ChevronRight /> : <ChevronLeft />}</button>
       <button type="button" className="clinician-icon-button clinician-menu-close" aria-label="Close navigation" onClick={() => { setMenuOpen(false); }}><X /></button>
       <div className="clinician-sidebar-body">
       <nav className="clinician-primary-navigation" aria-label="Main navigation">
         {navItem("Home", Home, homeLocation, page === "home")}
         {navItem("Clients", Users, { ...homeLocation, page: "patients" }, page === "patients")}
+        {navItem("Messages", MessageSquareText, { ...homeLocation, page: "messages" }, page === "messages")}
       </nav>
       <nav className="clinician-utility-navigation" aria-label="Resources and account">
         {navItem("Evidence Library", BookOpen, settings("evidence"), activeSection === "evidence")}
@@ -94,6 +95,7 @@ export function ClinicianWorkspaceShell({ page, onNavigate, location, onLocation
     <nav className="clinician-mobile-navigation" aria-label="Clinician shortcuts" inert={menuOpen || undefined}>
       {navItem("Home", Home, homeLocation, page === "home")}
       {navItem("Clients", Users, { ...homeLocation, page: "patients" }, page === "patients")}
+        {navItem("Messages", MessageSquareText, { ...homeLocation, page: "messages" }, page === "messages")}
       {navItem("Settings", Settings, settings(), page === "settings")}
     </nav>
   </div>;

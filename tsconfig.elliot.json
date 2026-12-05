@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.json","include":["preview/ux/elliot-results-reviews.ts","preview/ux/longitudinal-patient.ts"]}

@@ -29,7 +29,7 @@ export function Patients({ onOpenPatient, view, onViewChange }: { onOpenPatient(
 
       {showForm ? <AddPatientModal onClose={() => setShowForm(false)} returnFocusRef={addPatientTrigger} /> : null}
 
-      <RecordListControls label="Search and filter clients" layout="clients">
+      <RecordListControls filterTitle="Filter clients" label="Search and filter clients" layout="clients">
         <RecordSearchField label="Search clients" placeholder="Search by name" value={listView.query} onChange={(query) => updateView({ query })} />
         <RecordFilterField label="Show" value={listView.filter} onChange={(filter) => updateView({ filter: filter as ClientListView["filter"] })} options={[{ value: "all", label: "All clients" }, { value: "open", label: "Open requests" }]} />
         <RecordFilterField label="Sort by" value={listView.sort} onChange={(sort) => updateView({ sort: sort as ClientListView["sort"] })} options={[{ value: "name", label: "Name" }, { value: "review", label: "Next review" }]} />

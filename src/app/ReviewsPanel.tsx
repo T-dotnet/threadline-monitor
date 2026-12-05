@@ -37,7 +37,7 @@ export function ReviewsPanel({ patientId, onOpenReview }: { patientId: string; o
   const reviewer = state.users.find((item) => item.id === current?.reviewerId)?.displayName;
   if (user?.role !== "clinician") return <ReviewHistory patientId={patientId} />;
 
-  return <div className="min-w-0 space-y-7">
+  return <div className="clinician-reviews-panel min-w-0">
     <section aria-labelledby="current-review-heading">
       <h2 id="current-review-heading" className="font-serif text-2xl text-heading">Current review</h2>
       {current ? <RecordTimeline label="Current review" className="mt-4 border-y border-divider">
