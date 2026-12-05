@@ -77,6 +77,30 @@ describe("Care participation views and modal forms", () => {
     expect(child.container.querySelector("form")).toBeNull();
   });
 
+  it.each([
+    ["sleep_diary", "Activate sleep diary", "sleep_activation"],
+    ["child_contribution", "Review participation settings", "child_settings"],
+  ])("offers the prerequisite action for %s", (kind, label, next) => {
+    const resolve = vi.fn();
+    render(<CareParticipationForm patientId="patient-priya" kind={kind as any} onResolvePrerequisite={resolve} />);
+    fireEvent.click(screen.getByRole("button", { name: label }));
+    expect(resolve).toHaveBeenCalledWith(next);
+  });
+
+  it("offers recording when the diary is already active", () => {
+    hook.state.sleepLayerActivations = [{ id: "diary", patientId: "patient-priya", layerKey: "seven_night_diary", status: "active" }];
+    const resolve = vi.fn();
+    render(<CareParticipationForm patientId="patient-priya" kind="sleep_activation" onResolvePrerequisite={resolve} />);
+    fireEvent.click(screen.getByRole("button", { name: "Record diary night" }));
+    expect(resolve).toHaveBeenCalledWith("sleep_diary");
+  });
+
+  it("does not offer clinician setup to a family user", () => {
+    hook.user.role = "family";
+    render(<CareParticipationForm patientId="patient-priya" kind="sleep_diary" onResolvePrerequisite={vi.fn()} />);
+    expect(screen.queryByRole("button", { name: "Activate sleep diary" })).not.toBeInTheDocument();
+  });
+
   it("preserves a child's text when the response type changes", () => {
     hook.state.childParticipationProfiles = [{ id: "profile", patientId: "patient-priya", status: "enabled", participationMode: "clinician_facilitated", guardianAuthority: "confirmed", assentStatus: "agreed", confidentialityScope: "shared_with_care_team", remoteCollectionEnabled: false, updatedAt: "2026-12-02" }];
     render(<CareParticipationForm patientId="patient-priya" kind="child_contribution" />);

@@ -6,11 +6,12 @@ import { useDemo } from "./use-demo";
 
 export type CareParticipationEntry = "sleep" | "sleep_diary" | "sleep_activation" | "child_settings" | "child_contribution";
 
-export function CareParticipationForm({ patientId, kind, onBusyChange, onSaved }: {
+export function CareParticipationForm({ patientId, kind, onBusyChange, onSaved, onResolvePrerequisite }: {
   patientId: string;
   kind: CareParticipationEntry;
   onBusyChange?(busy: boolean): void;
   onSaved?(): void;
+  onResolvePrerequisite?(kind: CareParticipationEntry): void;
 }) {
   const demo = useDemo();
   const [busy, setBusy] = useState(false);
@@ -38,6 +39,12 @@ export function CareParticipationForm({ patientId, kind, onBusyChange, onSaved }
           : kind === "sleep_activation" && activeDiary ? "A seven-night diary is already active. You can record a night in the existing diary."
             : kind === "child_contribution" && (profile?.status !== "enabled" || profile.assentStatus !== "agreed") ? "Enabled participation and recorded child assent are required before adding a contribution. Review participation settings first."
               : "";
+  const prerequisite = clinician && patient && onResolvePrerequisite ? (
+    kind === "sleep_diary" && !activeDiary ? { label: "Activate sleep diary", kind: "sleep_activation" as const }
+      : kind === "sleep_activation" && activeDiary ? { label: "Record diary night", kind: "sleep_diary" as const }
+        : kind === "child_contribution" && patient.age < 18 && (profile?.status !== "enabled" || profile.assentStatus !== "agreed") ? { label: "Review participation settings", kind: "child_settings" as const }
+          : null
+  ) : null;
   const reporting = () => clinician ? <Choice name="informant" label="Informant" values={["parent", "child", "clinician"]} /> : null;
   const date = (label: string, name = "date") => <Field name={name} label={label} type="date" required />;
   function saving(value: boolean) { setBusy(value); busyCallback.current?.(value); }
@@ -89,7 +96,7 @@ export function CareParticipationForm({ patientId, kind, onBusyChange, onSaved }
     finally { saving(false); }
   }
 
-  if (unavailable) return <div className="flex flex-col gap-3"><h3 className="font-semibold text-heading">This entry is unavailable</h3><p className="max-w-prose text-sm text-text-secondary">{unavailable}</p><Limit kind={kind} /></div>;
+  if (unavailable) return <div className="flex flex-col gap-3"><h3 className="font-semibold text-heading">This entry is unavailable</h3><p className="max-w-prose text-sm text-text-secondary">{unavailable}</p>{prerequisite ? <Button className="self-start" onClick={() => onResolvePrerequisite?.(prerequisite.kind)}>{prerequisite.label}</Button> : null}<Limit kind={kind} /></div>;
   return <div>
     <form onSubmit={submit} onChange={() => setValidationError("")} hidden={saved}>
       <FormIntro className="mb-5">Fields marked Required must be completed. Choose each response explicitly.</FormIntro>

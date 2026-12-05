@@ -214,7 +214,7 @@ export function DemoProvider({children}:{children:ReactNode}) {
   transitionGoalStatus:async(goalId:string,nextStatus:string,reason:string)=>setState((s:any)=>({...s,goalStatusEvents:[...(s.goalStatusEvents??[]),{id:crypto.randomUUID(),goalId,patientId:id,toStatus:nextStatus,reason,createdAt:new Date().toISOString()}]})),
   recordSleepObservation:async(input:any)=>append('sleepObservations',input),
   activateSleepLayer:async(input:any)=>append('sleepLayerActivations',input,{status:'active',governanceSnapshot:{}}),
-  recordSleepDiaryEntry:async(input:any)=>append('sleepDiaryEntries',input,{patientId:id}),
+  recordSleepDiaryEntry:async(input:any)=>{const activation=state.sleepLayerActivations.find((item:any)=>item.id===input.activationId&&item.status==='active');if(!activation)throw new Error('An active sleep diary is required.');return append('sleepDiaryEntries',input,{patientId:activation.patientId});},
   configureChildParticipation:async(input:any)=>{await new Promise(r=>setTimeout(r,500));setState((s:any)=>({...s,childParticipationProfiles:[...s.childParticipationProfiles.filter((p:any)=>p.patientId!==input.patientId),{...input,id:'ux-child-profile',createdAt:new Date().toISOString()}]}));},
   recordChildContribution:async(input:any)=>append('childStructuredContributions',input,{profileId:'ux-child-profile',ageAtContribution:10}),
   applyMeasurementProfileStage:async(planId:string,stageKey:string)=>setState((s:any)=>({...s,measurementPlanVersions:s.measurementPlanVersions.map((v:any)=>v.planId===planId?{...v,stageKey}:v)})),
